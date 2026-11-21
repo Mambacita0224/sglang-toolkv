@@ -155,6 +155,7 @@ from sglang.srt.managers.io_struct import (
     SetInternalStateReq,
     SlowDownReqInput,
     UnloadLoRAAdapterReqInput,
+    UpdateSessionRetentionReqInput,
     UpdateWeightFromDiskReqInput,
     UpdateWeightsFromDistributedReqInput,
     UpdateWeightsFromIPCReqInput,
@@ -1695,6 +1696,18 @@ async def close_session(obj: Annotated[CloseSessionReqInput, Body()], request: R
     """Close the session."""
     try:
         await _global_state.tokenizer_manager.close_session(obj, request)
+        return Response(status_code=200)
+    except Exception as e:
+        return _create_error_response(e)
+
+
+@app.api_route("/update_session_retention", methods=["POST"])
+async def update_session_retention(
+    obj: Annotated[UpdateSessionRetentionReqInput, Body()], request: Request
+):
+    """Set or clear a tool-aware KV retention hint for an active session."""
+    try:
+        await _global_state.tokenizer_manager.update_session_retention(obj, request)
         return Response(status_code=200)
     except Exception as e:
         return _create_error_response(e)

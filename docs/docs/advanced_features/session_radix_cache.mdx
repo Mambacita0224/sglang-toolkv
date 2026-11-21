@@ -44,13 +44,53 @@ curl -X POST http://localhost:30000/close_session \
 
 Closing removes the session's references but does not immediately free its KV. The KV remains reusable and returns to the normal eviction order.
 
+## Prioritize KV while a tool runs
+
+After the model selects a tool, you can tell SGLang how soon you expect the session to resume and how many prompt tokens would need to be recomputed after a cache miss:
+
+```bash Command
+curl -X POST http://localhost:30000/update_session_retention \
+  -H "Content-Type: application/json" \
+  -d '{
+    "session_id": "agent-42",
+    "expected_resume_seconds": 2.5,
+    "recompute_tokens": 8192
+  }'
+```
+
+The hint affects eviction order but does not pin memory. SGLang computes the session value when eviction starts:
+
+```text
+score = recompute_tokens / expected_resume_seconds
+        * exp(-elapsed_wait / expected_resume_seconds)
+```
+
+The score decays while the tool remains outstanding. Pass `"score_mode": "remaining"` to rank by time left instead, so a session gains value as its expected return approaches:
+
+```text
+score = recompute_tokens / max(expected_resume_seconds - elapsed_wait,
+                               0.05 * expected_resume_seconds)
+```
+
+The default is `"exp"`. Scores from sessions that share a prefix are added on that prefix, so shared-prefix fanout is included without a separate client hint. Lower-scored referenced Full-attention KV is evicted before higher-scored KV.
+
+Clear the hint immediately before resuming the model, or close the session when the task ends:
+
+```bash Command
+curl -X POST http://localhost:30000/update_session_retention \
+  -H "Content-Type: application/json" \
+  -d '{"session_id": "agent-42"}'
+```
+
+Retention hints currently refine Full-attention eviction. SWA and Mamba continue to use their session-reference eviction behavior.
+
 ## Eviction behavior
 
 The cache tracks references independently for each UnifiedRadixCache component. Device and host eviction use the same session preference.
 
 | Component | Referenced data | Eviction order |
 | --- | --- | --- |
-| Full attention | The reusable prefix path from the registered leaf to the root | Unreferenced nodes first, then referenced nodes with fewer session references, then the configured policy such as LRU |
+| Full attention | The reusable prefix path from the registered leaf to the root | Unreferenced nodes first, then lower tool-retention score, fewer session references, and the configured policy such as LRU |
 | Sliding-window attention (SWA) | The reusable tail covering the sliding window plus page-alignment allowance | Two LRU passes: unreferenced nodes first, then referenced nodes if more space is required |
 | Mamba | The reusable state on the registered leaf | Two LRU passes: unreferenced nodes first, then referenced nodes if more space is required |
 

@@ -6,10 +6,13 @@ tag each request's KV by session_id for each tree component; ``release_radix_ses
 from __future__ import annotations
 
 import logging
+import math
+import time
 from collections import OrderedDict
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Optional
 
+from sglang.srt.environ import envs
 from sglang.srt.mem_cache.unified_cache.unified_tree_core_interface import NodeId
 
 if TYPE_CHECKING:
@@ -25,6 +28,30 @@ logger = logging.getLogger(__name__)
 # out of this LRU after 8192 later closes, an extremely late finish can tag
 # again; explicit register_session clears the tombstone for intentional id reuse.
 _CLOSED_SESSION_TOMBSTONE_LIMIT = 8192
+
+
+@dataclass(frozen=True, kw_only=True)
+class SessionRetentionHint:
+    """A tool-wait retention hint supplied by the agent orchestrator.
+
+    The score is recomputation value per expected wait second, exponentially
+    decayed while the tool is outstanding.  It is recomputed when an eviction
+    walk starts, so no timer or heap mutation is needed while the tool runs.
+    """
+
+    expected_resume_seconds: float
+    recompute_tokens: int
+    created_at: float
+    score_mode: str = "exp"
+
+    def score(self, now: float) -> float:
+        elapsed = max(now - self.created_at, 0.0)
+        expected = self.expected_resume_seconds
+        if self.score_mode == "remaining":
+            # Floor at 5% of the estimate so an overdue tool stays finite and
+            # keeps its rank instead of overtaking every on-time session.
+            return self.recompute_tokens / max(expected - elapsed, 0.05 * expected)
+        return self.recompute_tokens / expected * math.exp(-elapsed / expected)
 
 
 @dataclass(kw_only=True)
@@ -44,6 +71,7 @@ class UnifiedSessionRefTracker:
         self._closed_session_ids: OrderedDict[str, None] = OrderedDict()
         self._session_incarnation_counter: int = 0
         self._session_generations: dict[str, int] = {}
+        self._retention_hints: dict[str, SessionRetentionHint] = {}
         for component in self.components:
             component.reset_session_state()
 
@@ -107,6 +135,7 @@ class UnifiedSessionRefTracker:
 
         self._remember_closed_session(session_id)
         self._session_generations.pop(session_id, None)
+        self._retention_hints.pop(session_id, None)
 
         indexed = 0
         for component in self.components:
@@ -118,3 +147,65 @@ class UnifiedSessionRefTracker:
             indexed,
         )
         return 0
+
+    def update_retention_hint(
+        self,
+        session_id: str,
+        expected_resume_seconds: Optional[float],
+        recompute_tokens: Optional[int],
+        *,
+        score_mode: str = "exp",
+    ) -> None:
+        """Set or clear the hint used to rank referenced session KV.
+
+        Passing ``None`` for either value clears the hint. Unknown sessions are
+        ignored so a late tool completion cannot resurrect closed-session state.
+        """
+        if expected_resume_seconds is None or recompute_tokens is None:
+            self._retention_hints.pop(session_id, None)
+            return
+        if session_id not in self._session_generations:
+            logger.warning("Ignoring retention hint for unknown session %s", session_id)
+            return
+        if expected_resume_seconds <= 0:
+            raise ValueError("expected_resume_seconds must be greater than 0")
+        if recompute_tokens < 0:
+            raise ValueError("recompute_tokens must be non-negative")
+        if score_mode not in ("exp", "remaining"):
+            raise ValueError("score_mode must be 'exp' or 'remaining'")
+        self._retention_hints[session_id] = SessionRetentionHint(
+            expected_resume_seconds=expected_resume_seconds,
+            recompute_tokens=recompute_tokens,
+            created_at=time.monotonic(),
+            score_mode=score_mode,
+        )
+
+    def build_retention_scores(self, component: TreeComponent) -> dict[object, float]:
+        """Aggregate tool-aware scores over every session covering each node.
+
+        Summation naturally accounts for shared-prefix fanout: a node useful to
+        several waiting sessions receives each session's value once.
+        """
+        use_max = envs.SGLANG_USE_RETENTION_MAX_AGGREGATION.get()
+        now = time.monotonic()
+        scores: dict[object, float] = {}
+        root = self.tree_core.root_node
+        for session_id, leaves in component._session_leaves.items():
+            hint = self._retention_hints.get(session_id)
+            if hint is None:
+                continue
+            session_score = hint.score(now)
+            visited = set()
+            for leaf in leaves:
+                node = leaf
+                while node is not None and node is not root:
+                    if node not in visited:
+                        previous = scores.get(node, 0.0)
+                        scores[node] = (
+                            max(previous, session_score)
+                            if use_max
+                            else previous + session_score
+                        )
+                        visited.add(node)
+                    node = node.parent
+        return scores

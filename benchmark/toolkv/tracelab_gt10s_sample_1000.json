@@ -1,0 +1,5002 @@
+[
+  {
+    "round_pk": 207435,
+    "pause_seconds": 170.529,
+    "recorded_context_tokens": 19323
+  },
+  {
+    "round_pk": 236941,
+    "pause_seconds": 10.032,
+    "recorded_context_tokens": 91290
+  },
+  {
+    "round_pk": 96889,
+    "pause_seconds": 20.071,
+    "recorded_context_tokens": 114016
+  },
+  {
+    "round_pk": 31107,
+    "pause_seconds": 119.548,
+    "recorded_context_tokens": 97690
+  },
+  {
+    "round_pk": 183144,
+    "pause_seconds": 25.769,
+    "recorded_context_tokens": 163487
+  },
+  {
+    "round_pk": 328124,
+    "pause_seconds": 30.007,
+    "recorded_context_tokens": 110180
+  },
+  {
+    "round_pk": 108570,
+    "pause_seconds": 20.001,
+    "recorded_context_tokens": 127680
+  },
+  {
+    "round_pk": 170269,
+    "pause_seconds": 30.014,
+    "recorded_context_tokens": 96624
+  },
+  {
+    "round_pk": 93753,
+    "pause_seconds": 30.009,
+    "recorded_context_tokens": 206298
+  },
+  {
+    "round_pk": 140034,
+    "pause_seconds": 30.007,
+    "recorded_context_tokens": 40913
+  },
+  {
+    "round_pk": 305414,
+    "pause_seconds": 30.006,
+    "recorded_context_tokens": 150854
+  },
+  {
+    "round_pk": 299472,
+    "pause_seconds": 12.498,
+    "recorded_context_tokens": 112975
+  },
+  {
+    "round_pk": 72343,
+    "pause_seconds": 44.891,
+    "recorded_context_tokens": 97877
+  },
+  {
+    "round_pk": 185753,
+    "pause_seconds": 152.752,
+    "recorded_context_tokens": 79561
+  },
+  {
+    "round_pk": 306449,
+    "pause_seconds": 19.74,
+    "recorded_context_tokens": 134119
+  },
+  {
+    "round_pk": 70207,
+    "pause_seconds": 180.001,
+    "recorded_context_tokens": 220410
+  },
+  {
+    "round_pk": 325689,
+    "pause_seconds": 120.016,
+    "recorded_context_tokens": 91002
+  },
+  {
+    "round_pk": 27301,
+    "pause_seconds": 146.788,
+    "recorded_context_tokens": 164287
+  },
+  {
+    "round_pk": 96420,
+    "pause_seconds": 19.979,
+    "recorded_context_tokens": 190367
+  },
+  {
+    "round_pk": 1276,
+    "pause_seconds": 180.141,
+    "recorded_context_tokens": 243586
+  },
+  {
+    "round_pk": 319398,
+    "pause_seconds": 30.011,
+    "recorded_context_tokens": 184879
+  },
+  {
+    "round_pk": 11000,
+    "pause_seconds": 64.283,
+    "recorded_context_tokens": 118686
+  },
+  {
+    "round_pk": 10048,
+    "pause_seconds": 14.654,
+    "recorded_context_tokens": 389970
+  },
+  {
+    "round_pk": 314587,
+    "pause_seconds": 60.02,
+    "recorded_context_tokens": 197020
+  },
+  {
+    "round_pk": 10441,
+    "pause_seconds": 43.783,
+    "recorded_context_tokens": 114418
+  },
+  {
+    "round_pk": 217317,
+    "pause_seconds": 105.564,
+    "recorded_context_tokens": 90573
+  },
+  {
+    "round_pk": 170063,
+    "pause_seconds": 30.012,
+    "recorded_context_tokens": 160718
+  },
+  {
+    "round_pk": 335308,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 155725
+  },
+  {
+    "round_pk": 120505,
+    "pause_seconds": 30.004,
+    "recorded_context_tokens": 148369
+  },
+  {
+    "round_pk": 313687,
+    "pause_seconds": 30.007,
+    "recorded_context_tokens": 135828
+  },
+  {
+    "round_pk": 49683,
+    "pause_seconds": 122.483,
+    "recorded_context_tokens": 864710
+  },
+  {
+    "round_pk": 343271,
+    "pause_seconds": 30.163,
+    "recorded_context_tokens": 225850
+  },
+  {
+    "round_pk": 59278,
+    "pause_seconds": 60.056,
+    "recorded_context_tokens": 192561
+  },
+  {
+    "round_pk": 328371,
+    "pause_seconds": 30.009,
+    "recorded_context_tokens": 126290
+  },
+  {
+    "round_pk": 213429,
+    "pause_seconds": 45.005,
+    "recorded_context_tokens": 69542
+  },
+  {
+    "round_pk": 339553,
+    "pause_seconds": 30.009,
+    "recorded_context_tokens": 89847
+  },
+  {
+    "round_pk": 331119,
+    "pause_seconds": 30.163,
+    "recorded_context_tokens": 184004
+  },
+  {
+    "round_pk": 27927,
+    "pause_seconds": 135.956,
+    "recorded_context_tokens": 84490
+  },
+  {
+    "round_pk": 176647,
+    "pause_seconds": 56.617,
+    "recorded_context_tokens": 205805
+  },
+  {
+    "round_pk": 39075,
+    "pause_seconds": 61.643,
+    "recorded_context_tokens": 38006
+  },
+  {
+    "round_pk": 254845,
+    "pause_seconds": 430.808,
+    "recorded_context_tokens": 633672
+  },
+  {
+    "round_pk": 256633,
+    "pause_seconds": 16.009,
+    "recorded_context_tokens": 323398
+  },
+  {
+    "round_pk": 77797,
+    "pause_seconds": 60.001,
+    "recorded_context_tokens": 70626
+  },
+  {
+    "round_pk": 37463,
+    "pause_seconds": 55.51,
+    "recorded_context_tokens": 943670
+  },
+  {
+    "round_pk": 99089,
+    "pause_seconds": 20.204,
+    "recorded_context_tokens": 83933
+  },
+  {
+    "round_pk": 310816,
+    "pause_seconds": 85.303,
+    "recorded_context_tokens": 117739
+  },
+  {
+    "round_pk": 192625,
+    "pause_seconds": 23.77,
+    "recorded_context_tokens": 114277
+  },
+  {
+    "round_pk": 277818,
+    "pause_seconds": 13.964,
+    "recorded_context_tokens": 77335
+  },
+  {
+    "round_pk": 107874,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 73956
+  },
+  {
+    "round_pk": 356920,
+    "pause_seconds": 14.053,
+    "recorded_context_tokens": 226009
+  },
+  {
+    "round_pk": 314539,
+    "pause_seconds": 66.679,
+    "recorded_context_tokens": 99251
+  },
+  {
+    "round_pk": 346037,
+    "pause_seconds": 17.326,
+    "recorded_context_tokens": 36696
+  },
+  {
+    "round_pk": 1910,
+    "pause_seconds": 72.74,
+    "recorded_context_tokens": 54127
+  },
+  {
+    "round_pk": 170064,
+    "pause_seconds": 30.013,
+    "recorded_context_tokens": 160871
+  },
+  {
+    "round_pk": 9850,
+    "pause_seconds": 26.913,
+    "recorded_context_tokens": 338119
+  },
+  {
+    "round_pk": 267417,
+    "pause_seconds": 148.751,
+    "recorded_context_tokens": 89710
+  },
+  {
+    "round_pk": 310141,
+    "pause_seconds": 17.584,
+    "recorded_context_tokens": 125484
+  },
+  {
+    "round_pk": 314252,
+    "pause_seconds": 20.011,
+    "recorded_context_tokens": 118039
+  },
+  {
+    "round_pk": 234086,
+    "pause_seconds": 145.501,
+    "recorded_context_tokens": 153812
+  },
+  {
+    "round_pk": 284160,
+    "pause_seconds": 83.862,
+    "recorded_context_tokens": 21378
+  },
+  {
+    "round_pk": 196573,
+    "pause_seconds": 11.948,
+    "recorded_context_tokens": 100427
+  },
+  {
+    "round_pk": 153218,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 187215
+  },
+  {
+    "round_pk": 133813,
+    "pause_seconds": 19.246,
+    "recorded_context_tokens": 48878
+  },
+  {
+    "round_pk": 127227,
+    "pause_seconds": 83.681,
+    "recorded_context_tokens": 185577
+  },
+  {
+    "round_pk": 325278,
+    "pause_seconds": 60.012,
+    "recorded_context_tokens": 120055
+  },
+  {
+    "round_pk": 79567,
+    "pause_seconds": 42.371,
+    "recorded_context_tokens": 24689
+  },
+  {
+    "round_pk": 176317,
+    "pause_seconds": 90.061,
+    "recorded_context_tokens": 143656
+  },
+  {
+    "round_pk": 34026,
+    "pause_seconds": 685.551,
+    "recorded_context_tokens": 288459
+  },
+  {
+    "round_pk": 326195,
+    "pause_seconds": 60.008,
+    "recorded_context_tokens": 172479
+  },
+  {
+    "round_pk": 105518,
+    "pause_seconds": 16.03,
+    "recorded_context_tokens": 219632
+  },
+  {
+    "round_pk": 27749,
+    "pause_seconds": 141.54,
+    "recorded_context_tokens": 147467
+  },
+  {
+    "round_pk": 186040,
+    "pause_seconds": 10.985,
+    "recorded_context_tokens": 102220
+  },
+  {
+    "round_pk": 118883,
+    "pause_seconds": 10.005,
+    "recorded_context_tokens": 183954
+  },
+  {
+    "round_pk": 294908,
+    "pause_seconds": 30.006,
+    "recorded_context_tokens": 82303
+  },
+  {
+    "round_pk": 313692,
+    "pause_seconds": 28.746,
+    "recorded_context_tokens": 137941
+  },
+  {
+    "round_pk": 162657,
+    "pause_seconds": 11.258,
+    "recorded_context_tokens": 152535
+  },
+  {
+    "round_pk": 197444,
+    "pause_seconds": 53.821,
+    "recorded_context_tokens": 90162
+  },
+  {
+    "round_pk": 17702,
+    "pause_seconds": 126.149,
+    "recorded_context_tokens": 164734
+  },
+  {
+    "round_pk": 80423,
+    "pause_seconds": 15.006,
+    "recorded_context_tokens": 133756
+  },
+  {
+    "round_pk": 115312,
+    "pause_seconds": 15.178,
+    "recorded_context_tokens": 203698
+  },
+  {
+    "round_pk": 82807,
+    "pause_seconds": 15.889,
+    "recorded_context_tokens": 143930
+  },
+  {
+    "round_pk": 344415,
+    "pause_seconds": 12.757,
+    "recorded_context_tokens": 132383
+  },
+  {
+    "round_pk": 348179,
+    "pause_seconds": 70.354,
+    "recorded_context_tokens": 170111
+  },
+  {
+    "round_pk": 59208,
+    "pause_seconds": 300.002,
+    "recorded_context_tokens": 211468
+  },
+  {
+    "round_pk": 305602,
+    "pause_seconds": 21.514,
+    "recorded_context_tokens": 152520
+  },
+  {
+    "round_pk": 57494,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 78339
+  },
+  {
+    "round_pk": 271599,
+    "pause_seconds": 600.87,
+    "recorded_context_tokens": 205441
+  },
+  {
+    "round_pk": 222087,
+    "pause_seconds": 59.302,
+    "recorded_context_tokens": 328723
+  },
+  {
+    "round_pk": 158951,
+    "pause_seconds": 20.155,
+    "recorded_context_tokens": 142069
+  },
+  {
+    "round_pk": 10280,
+    "pause_seconds": 104.494,
+    "recorded_context_tokens": 250494
+  },
+  {
+    "round_pk": 106552,
+    "pause_seconds": 30.19,
+    "recorded_context_tokens": 109503
+  },
+  {
+    "round_pk": 323176,
+    "pause_seconds": 30.007,
+    "recorded_context_tokens": 96370
+  },
+  {
+    "round_pk": 225444,
+    "pause_seconds": 15.111,
+    "recorded_context_tokens": 110044
+  },
+  {
+    "round_pk": 81951,
+    "pause_seconds": 20.024,
+    "recorded_context_tokens": 155282
+  },
+  {
+    "round_pk": 324645,
+    "pause_seconds": 180.007,
+    "recorded_context_tokens": 90926
+  },
+  {
+    "round_pk": 261837,
+    "pause_seconds": 86.777,
+    "recorded_context_tokens": 74261
+  },
+  {
+    "round_pk": 119688,
+    "pause_seconds": 30.003,
+    "recorded_context_tokens": 208507
+  },
+  {
+    "round_pk": 25718,
+    "pause_seconds": 70.806,
+    "recorded_context_tokens": 91666
+  },
+  {
+    "round_pk": 185707,
+    "pause_seconds": 105.255,
+    "recorded_context_tokens": 131763
+  },
+  {
+    "round_pk": 325932,
+    "pause_seconds": 30.006,
+    "recorded_context_tokens": 58645
+  },
+  {
+    "round_pk": 239657,
+    "pause_seconds": 26.365,
+    "recorded_context_tokens": 119550
+  },
+  {
+    "round_pk": 239355,
+    "pause_seconds": 10.738,
+    "recorded_context_tokens": 162472
+  },
+  {
+    "round_pk": 222189,
+    "pause_seconds": 123.249,
+    "recorded_context_tokens": 432033
+  },
+  {
+    "round_pk": 334433,
+    "pause_seconds": 30.01,
+    "recorded_context_tokens": 172353
+  },
+  {
+    "round_pk": 326776,
+    "pause_seconds": 60.012,
+    "recorded_context_tokens": 92995
+  },
+  {
+    "round_pk": 278714,
+    "pause_seconds": 272.638,
+    "recorded_context_tokens": 150553
+  },
+  {
+    "round_pk": 15624,
+    "pause_seconds": 202.147,
+    "recorded_context_tokens": 258099
+  },
+  {
+    "round_pk": 96207,
+    "pause_seconds": 30.065,
+    "recorded_context_tokens": 191070
+  },
+  {
+    "round_pk": 47262,
+    "pause_seconds": 53.634,
+    "recorded_context_tokens": 37304
+  },
+  {
+    "round_pk": 74450,
+    "pause_seconds": 31.505,
+    "recorded_context_tokens": 30115
+  },
+  {
+    "round_pk": 123198,
+    "pause_seconds": 90.001,
+    "recorded_context_tokens": 149980
+  },
+  {
+    "round_pk": 119524,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 50531
+  },
+  {
+    "round_pk": 319237,
+    "pause_seconds": 16.141,
+    "recorded_context_tokens": 129332
+  },
+  {
+    "round_pk": 310497,
+    "pause_seconds": 26.961,
+    "recorded_context_tokens": 142658
+  },
+  {
+    "round_pk": 176951,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 82382
+  },
+  {
+    "round_pk": 323154,
+    "pause_seconds": 43.504,
+    "recorded_context_tokens": 75223
+  },
+  {
+    "round_pk": 3687,
+    "pause_seconds": 23.733,
+    "recorded_context_tokens": 113232
+  },
+  {
+    "round_pk": 63423,
+    "pause_seconds": 10.001,
+    "recorded_context_tokens": 163761
+  },
+  {
+    "round_pk": 244508,
+    "pause_seconds": 160.585,
+    "recorded_context_tokens": 110665
+  },
+  {
+    "round_pk": 146633,
+    "pause_seconds": 30.004,
+    "recorded_context_tokens": 108872
+  },
+  {
+    "round_pk": 325237,
+    "pause_seconds": 240.015,
+    "recorded_context_tokens": 215741
+  },
+  {
+    "round_pk": 77763,
+    "pause_seconds": 60.007,
+    "recorded_context_tokens": 208558
+  },
+  {
+    "round_pk": 184847,
+    "pause_seconds": 24.991,
+    "recorded_context_tokens": 202611
+  },
+  {
+    "round_pk": 214351,
+    "pause_seconds": 10.435,
+    "recorded_context_tokens": 44750
+  },
+  {
+    "round_pk": 96080,
+    "pause_seconds": 30.043,
+    "recorded_context_tokens": 40424
+  },
+  {
+    "round_pk": 60060,
+    "pause_seconds": 120.002,
+    "recorded_context_tokens": 117100
+  },
+  {
+    "round_pk": 312759,
+    "pause_seconds": 30.007,
+    "recorded_context_tokens": 228483
+  },
+  {
+    "round_pk": 99377,
+    "pause_seconds": 10.169,
+    "recorded_context_tokens": 144370
+  },
+  {
+    "round_pk": 69270,
+    "pause_seconds": 60.001,
+    "recorded_context_tokens": 49538
+  },
+  {
+    "round_pk": 205605,
+    "pause_seconds": 12.139,
+    "recorded_context_tokens": 52714
+  },
+  {
+    "round_pk": 25595,
+    "pause_seconds": 289.539,
+    "recorded_context_tokens": 83880
+  },
+  {
+    "round_pk": 340100,
+    "pause_seconds": 26.863,
+    "recorded_context_tokens": 51241
+  },
+  {
+    "round_pk": 51806,
+    "pause_seconds": 15.611,
+    "recorded_context_tokens": 602549
+  },
+  {
+    "round_pk": 201381,
+    "pause_seconds": 10.76,
+    "recorded_context_tokens": 112031
+  },
+  {
+    "round_pk": 256985,
+    "pause_seconds": 16.596,
+    "recorded_context_tokens": 204604
+  },
+  {
+    "round_pk": 344442,
+    "pause_seconds": 23.644,
+    "recorded_context_tokens": 149481
+  },
+  {
+    "round_pk": 270409,
+    "pause_seconds": 60.053,
+    "recorded_context_tokens": 804581
+  },
+  {
+    "round_pk": 118653,
+    "pause_seconds": 10.002,
+    "recorded_context_tokens": 85398
+  },
+  {
+    "round_pk": 2522,
+    "pause_seconds": 27.215,
+    "recorded_context_tokens": 81965
+  },
+  {
+    "round_pk": 118405,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 208375
+  },
+  {
+    "round_pk": 147512,
+    "pause_seconds": 26.044,
+    "recorded_context_tokens": 43605
+  },
+  {
+    "round_pk": 271404,
+    "pause_seconds": 146.714,
+    "recorded_context_tokens": 26307
+  },
+  {
+    "round_pk": 219851,
+    "pause_seconds": 24.576,
+    "recorded_context_tokens": 404527
+  },
+  {
+    "round_pk": 36556,
+    "pause_seconds": 89.872,
+    "recorded_context_tokens": 185038
+  },
+  {
+    "round_pk": 215851,
+    "pause_seconds": 11.479,
+    "recorded_context_tokens": 121938
+  },
+  {
+    "round_pk": 249514,
+    "pause_seconds": 331.045,
+    "recorded_context_tokens": 147022
+  },
+  {
+    "round_pk": 173208,
+    "pause_seconds": 20.032,
+    "recorded_context_tokens": 197381
+  },
+  {
+    "round_pk": 194104,
+    "pause_seconds": 15.619,
+    "recorded_context_tokens": 114289
+  },
+  {
+    "round_pk": 109890,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 135730
+  },
+  {
+    "round_pk": 345774,
+    "pause_seconds": 21.572,
+    "recorded_context_tokens": 135998
+  },
+  {
+    "round_pk": 222088,
+    "pause_seconds": 213.64,
+    "recorded_context_tokens": 329305
+  },
+  {
+    "round_pk": 33883,
+    "pause_seconds": 18.028,
+    "recorded_context_tokens": 128752
+  },
+  {
+    "round_pk": 96664,
+    "pause_seconds": 10.055,
+    "recorded_context_tokens": 68370
+  },
+  {
+    "round_pk": 51916,
+    "pause_seconds": 38.493,
+    "recorded_context_tokens": 724275
+  },
+  {
+    "round_pk": 72907,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 171033
+  },
+  {
+    "round_pk": 69342,
+    "pause_seconds": 12.92,
+    "recorded_context_tokens": 148371
+  },
+  {
+    "round_pk": 153216,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 181438
+  },
+  {
+    "round_pk": 56216,
+    "pause_seconds": 90.02,
+    "recorded_context_tokens": 174464
+  },
+  {
+    "round_pk": 201049,
+    "pause_seconds": 19.765,
+    "recorded_context_tokens": 38662
+  },
+  {
+    "round_pk": 283191,
+    "pause_seconds": 31.542,
+    "recorded_context_tokens": 121109
+  },
+  {
+    "round_pk": 239493,
+    "pause_seconds": 19.566,
+    "recorded_context_tokens": 86018
+  },
+  {
+    "round_pk": 131716,
+    "pause_seconds": 20.001,
+    "recorded_context_tokens": 170629
+  },
+  {
+    "round_pk": 231096,
+    "pause_seconds": 10.01,
+    "recorded_context_tokens": 177503
+  },
+  {
+    "round_pk": 246495,
+    "pause_seconds": 10.833,
+    "recorded_context_tokens": 20463
+  },
+  {
+    "round_pk": 53364,
+    "pause_seconds": 10.076,
+    "recorded_context_tokens": 89508
+  },
+  {
+    "round_pk": 30389,
+    "pause_seconds": 53.06,
+    "recorded_context_tokens": 81447
+  },
+  {
+    "round_pk": 184508,
+    "pause_seconds": 19.934,
+    "recorded_context_tokens": 139071
+  },
+  {
+    "round_pk": 65534,
+    "pause_seconds": 300.066,
+    "recorded_context_tokens": 63413
+  },
+  {
+    "round_pk": 115721,
+    "pause_seconds": 15.865,
+    "recorded_context_tokens": 124082
+  },
+  {
+    "round_pk": 234424,
+    "pause_seconds": 11.835,
+    "recorded_context_tokens": 85502
+  },
+  {
+    "round_pk": 269358,
+    "pause_seconds": 15.174,
+    "recorded_context_tokens": 40876
+  },
+  {
+    "round_pk": 117750,
+    "pause_seconds": 120.001,
+    "recorded_context_tokens": 141890
+  },
+  {
+    "round_pk": 37419,
+    "pause_seconds": 52.046,
+    "recorded_context_tokens": 854722
+  },
+  {
+    "round_pk": 4772,
+    "pause_seconds": 62.988,
+    "recorded_context_tokens": 179038
+  },
+  {
+    "round_pk": 176903,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 234457
+  },
+  {
+    "round_pk": 123916,
+    "pause_seconds": 21.7,
+    "recorded_context_tokens": 186450
+  },
+  {
+    "round_pk": 145193,
+    "pause_seconds": 83.6,
+    "recorded_context_tokens": 163087
+  },
+  {
+    "round_pk": 343028,
+    "pause_seconds": 30.167,
+    "recorded_context_tokens": 107552
+  },
+  {
+    "round_pk": 4860,
+    "pause_seconds": 30.451,
+    "recorded_context_tokens": 313767
+  },
+  {
+    "round_pk": 347817,
+    "pause_seconds": 39.344,
+    "recorded_context_tokens": 107127
+  },
+  {
+    "round_pk": 93181,
+    "pause_seconds": 10.02,
+    "recorded_context_tokens": 87227
+  },
+  {
+    "round_pk": 278010,
+    "pause_seconds": 46.597,
+    "recorded_context_tokens": 133457
+  },
+  {
+    "round_pk": 99422,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 170090
+  },
+  {
+    "round_pk": 313200,
+    "pause_seconds": 30.007,
+    "recorded_context_tokens": 82083
+  },
+  {
+    "round_pk": 96831,
+    "pause_seconds": 20.066,
+    "recorded_context_tokens": 103041
+  },
+  {
+    "round_pk": 340111,
+    "pause_seconds": 40.325,
+    "recorded_context_tokens": 76989
+  },
+  {
+    "round_pk": 330221,
+    "pause_seconds": 30.005,
+    "recorded_context_tokens": 73689
+  },
+  {
+    "round_pk": 106179,
+    "pause_seconds": 26.199,
+    "recorded_context_tokens": 79735
+  },
+  {
+    "round_pk": 27732,
+    "pause_seconds": 69.882,
+    "recorded_context_tokens": 43005
+  },
+  {
+    "round_pk": 352890,
+    "pause_seconds": 15.023,
+    "recorded_context_tokens": 171579
+  },
+  {
+    "round_pk": 198359,
+    "pause_seconds": 126.232,
+    "recorded_context_tokens": 109652
+  },
+  {
+    "round_pk": 349475,
+    "pause_seconds": 15.012,
+    "recorded_context_tokens": 101551
+  },
+  {
+    "round_pk": 2298,
+    "pause_seconds": 601.46,
+    "recorded_context_tokens": 82394
+  },
+  {
+    "round_pk": 296538,
+    "pause_seconds": 15.97,
+    "recorded_context_tokens": 227314
+  },
+  {
+    "round_pk": 99436,
+    "pause_seconds": 10.166,
+    "recorded_context_tokens": 179984
+  },
+  {
+    "round_pk": 343065,
+    "pause_seconds": 106.593,
+    "recorded_context_tokens": 157506
+  },
+  {
+    "round_pk": 77767,
+    "pause_seconds": 60.001,
+    "recorded_context_tokens": 226459
+  },
+  {
+    "round_pk": 289983,
+    "pause_seconds": 11.379,
+    "recorded_context_tokens": 117315
+  },
+  {
+    "round_pk": 235638,
+    "pause_seconds": 80.113,
+    "recorded_context_tokens": 172719
+  },
+  {
+    "round_pk": 247676,
+    "pause_seconds": 14.309,
+    "recorded_context_tokens": 56169
+  },
+  {
+    "round_pk": 296019,
+    "pause_seconds": 30.007,
+    "recorded_context_tokens": 201847
+  },
+  {
+    "round_pk": 235719,
+    "pause_seconds": 435.407,
+    "recorded_context_tokens": 203592
+  },
+  {
+    "round_pk": 309191,
+    "pause_seconds": 16.01,
+    "recorded_context_tokens": 211874
+  },
+  {
+    "round_pk": 106825,
+    "pause_seconds": 30.228,
+    "recorded_context_tokens": 140363
+  },
+  {
+    "round_pk": 221371,
+    "pause_seconds": 127.091,
+    "recorded_context_tokens": 233182
+  },
+  {
+    "round_pk": 120093,
+    "pause_seconds": 10.002,
+    "recorded_context_tokens": 114561
+  },
+  {
+    "round_pk": 215857,
+    "pause_seconds": 13.129,
+    "recorded_context_tokens": 149172
+  },
+  {
+    "round_pk": 184201,
+    "pause_seconds": 16.599,
+    "recorded_context_tokens": 240978
+  },
+  {
+    "round_pk": 91036,
+    "pause_seconds": 10.166,
+    "recorded_context_tokens": 130880
+  },
+  {
+    "round_pk": 59501,
+    "pause_seconds": 65.002,
+    "recorded_context_tokens": 169681
+  },
+  {
+    "round_pk": 102169,
+    "pause_seconds": 10.223,
+    "recorded_context_tokens": 188869
+  },
+  {
+    "round_pk": 51817,
+    "pause_seconds": 22.477,
+    "recorded_context_tokens": 614230
+  },
+  {
+    "round_pk": 296180,
+    "pause_seconds": 70.011,
+    "recorded_context_tokens": 183864
+  },
+  {
+    "round_pk": 334979,
+    "pause_seconds": 30.159,
+    "recorded_context_tokens": 93141
+  },
+  {
+    "round_pk": 120511,
+    "pause_seconds": 30.003,
+    "recorded_context_tokens": 149180
+  },
+  {
+    "round_pk": 253230,
+    "pause_seconds": 248.271,
+    "recorded_context_tokens": 753029
+  },
+  {
+    "round_pk": 37020,
+    "pause_seconds": 20.527,
+    "recorded_context_tokens": 107340
+  },
+  {
+    "round_pk": 16531,
+    "pause_seconds": 11.91,
+    "recorded_context_tokens": 274998
+  },
+  {
+    "round_pk": 107289,
+    "pause_seconds": 20.002,
+    "recorded_context_tokens": 95318
+  },
+  {
+    "round_pk": 328457,
+    "pause_seconds": 30.007,
+    "recorded_context_tokens": 58938
+  },
+  {
+    "round_pk": 266526,
+    "pause_seconds": 600.574,
+    "recorded_context_tokens": 39927
+  },
+  {
+    "round_pk": 204837,
+    "pause_seconds": 14.344,
+    "recorded_context_tokens": 447988
+  },
+  {
+    "round_pk": 289851,
+    "pause_seconds": 22.824,
+    "recorded_context_tokens": 134790
+  },
+  {
+    "round_pk": 10295,
+    "pause_seconds": 24.221,
+    "recorded_context_tokens": 287163
+  },
+  {
+    "round_pk": 60714,
+    "pause_seconds": 31.176,
+    "recorded_context_tokens": 138216
+  },
+  {
+    "round_pk": 63510,
+    "pause_seconds": 30.182,
+    "recorded_context_tokens": 130150
+  },
+  {
+    "round_pk": 79298,
+    "pause_seconds": 30.069,
+    "recorded_context_tokens": 77420
+  },
+  {
+    "round_pk": 252060,
+    "pause_seconds": 10.695,
+    "recorded_context_tokens": 55640
+  },
+  {
+    "round_pk": 118491,
+    "pause_seconds": 10.003,
+    "recorded_context_tokens": 49581
+  },
+  {
+    "round_pk": 239210,
+    "pause_seconds": 14.669,
+    "recorded_context_tokens": 151965
+  },
+  {
+    "round_pk": 56240,
+    "pause_seconds": 90.021,
+    "recorded_context_tokens": 212116
+  },
+  {
+    "round_pk": 167192,
+    "pause_seconds": 23.617,
+    "recorded_context_tokens": 113473
+  },
+  {
+    "round_pk": 47343,
+    "pause_seconds": 17.863,
+    "recorded_context_tokens": 40877
+  },
+  {
+    "round_pk": 76759,
+    "pause_seconds": 120.003,
+    "recorded_context_tokens": 173758
+  },
+  {
+    "round_pk": 64956,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 63033
+  },
+  {
+    "round_pk": 207646,
+    "pause_seconds": 281.383,
+    "recorded_context_tokens": 19980
+  },
+  {
+    "round_pk": 244856,
+    "pause_seconds": 12.65,
+    "recorded_context_tokens": 73967
+  },
+  {
+    "round_pk": 118601,
+    "pause_seconds": 10.002,
+    "recorded_context_tokens": 77325
+  },
+  {
+    "round_pk": 329251,
+    "pause_seconds": 13.002,
+    "recorded_context_tokens": 171570
+  },
+  {
+    "round_pk": 204674,
+    "pause_seconds": 53.084,
+    "recorded_context_tokens": 182942
+  },
+  {
+    "round_pk": 224503,
+    "pause_seconds": 125.667,
+    "recorded_context_tokens": 23994
+  },
+  {
+    "round_pk": 16760,
+    "pause_seconds": 16.062,
+    "recorded_context_tokens": 334233
+  },
+  {
+    "round_pk": 72732,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 210638
+  },
+  {
+    "round_pk": 131249,
+    "pause_seconds": 25.755,
+    "recorded_context_tokens": 87866
+  },
+  {
+    "round_pk": 246962,
+    "pause_seconds": 169.73,
+    "recorded_context_tokens": 356785
+  },
+  {
+    "round_pk": 72991,
+    "pause_seconds": 30.004,
+    "recorded_context_tokens": 225756
+  },
+  {
+    "round_pk": 102382,
+    "pause_seconds": 10.179,
+    "recorded_context_tokens": 236315
+  },
+  {
+    "round_pk": 180413,
+    "pause_seconds": 60.001,
+    "recorded_context_tokens": 111663
+  },
+  {
+    "round_pk": 275978,
+    "pause_seconds": 52.092,
+    "recorded_context_tokens": 36174
+  },
+  {
+    "round_pk": 35950,
+    "pause_seconds": 107.781,
+    "recorded_context_tokens": 39968
+  },
+  {
+    "round_pk": 254390,
+    "pause_seconds": 360.135,
+    "recorded_context_tokens": 606204
+  },
+  {
+    "round_pk": 196067,
+    "pause_seconds": 36.427,
+    "recorded_context_tokens": 31079
+  },
+  {
+    "round_pk": 120085,
+    "pause_seconds": 20.001,
+    "recorded_context_tokens": 113111
+  },
+  {
+    "round_pk": 124884,
+    "pause_seconds": 60.001,
+    "recorded_context_tokens": 147523
+  },
+  {
+    "round_pk": 292244,
+    "pause_seconds": 10.052,
+    "recorded_context_tokens": 108696
+  },
+  {
+    "round_pk": 321801,
+    "pause_seconds": 60.001,
+    "recorded_context_tokens": 143958
+  },
+  {
+    "round_pk": 329664,
+    "pause_seconds": 32.932,
+    "recorded_context_tokens": 109419
+  },
+  {
+    "round_pk": 76322,
+    "pause_seconds": 180.007,
+    "recorded_context_tokens": 133406
+  },
+  {
+    "round_pk": 178484,
+    "pause_seconds": 30.006,
+    "recorded_context_tokens": 66587
+  },
+  {
+    "round_pk": 173850,
+    "pause_seconds": 10.009,
+    "recorded_context_tokens": 77201
+  },
+  {
+    "round_pk": 185729,
+    "pause_seconds": 255.165,
+    "recorded_context_tokens": 60213
+  },
+  {
+    "round_pk": 253792,
+    "pause_seconds": 360.166,
+    "recorded_context_tokens": 714093
+  },
+  {
+    "round_pk": 185034,
+    "pause_seconds": 17.159,
+    "recorded_context_tokens": 293000
+  },
+  {
+    "round_pk": 117774,
+    "pause_seconds": 120.002,
+    "recorded_context_tokens": 154450
+  },
+  {
+    "round_pk": 54026,
+    "pause_seconds": 15.946,
+    "recorded_context_tokens": 571324
+  },
+  {
+    "round_pk": 119698,
+    "pause_seconds": 60.003,
+    "recorded_context_tokens": 210097
+  },
+  {
+    "round_pk": 72109,
+    "pause_seconds": 180.001,
+    "recorded_context_tokens": 162328
+  },
+  {
+    "round_pk": 351713,
+    "pause_seconds": 10.006,
+    "recorded_context_tokens": 51268
+  },
+  {
+    "round_pk": 18741,
+    "pause_seconds": 35.65,
+    "recorded_context_tokens": 160193
+  },
+  {
+    "round_pk": 150919,
+    "pause_seconds": 30.018,
+    "recorded_context_tokens": 138874
+  },
+  {
+    "round_pk": 271283,
+    "pause_seconds": 30.941,
+    "recorded_context_tokens": 187810
+  },
+  {
+    "round_pk": 152476,
+    "pause_seconds": 30.017,
+    "recorded_context_tokens": 99111
+  },
+  {
+    "round_pk": 239363,
+    "pause_seconds": 10.356,
+    "recorded_context_tokens": 178391
+  },
+  {
+    "round_pk": 95851,
+    "pause_seconds": 20.049,
+    "recorded_context_tokens": 49133
+  },
+  {
+    "round_pk": 327854,
+    "pause_seconds": 30.006,
+    "recorded_context_tokens": 153592
+  },
+  {
+    "round_pk": 200069,
+    "pause_seconds": 18.423,
+    "recorded_context_tokens": 376157
+  },
+  {
+    "round_pk": 56440,
+    "pause_seconds": 60.118,
+    "recorded_context_tokens": 196322
+  },
+  {
+    "round_pk": 313489,
+    "pause_seconds": 34.929,
+    "recorded_context_tokens": 106531
+  },
+  {
+    "round_pk": 200021,
+    "pause_seconds": 48.616,
+    "recorded_context_tokens": 276440
+  },
+  {
+    "round_pk": 60473,
+    "pause_seconds": 19.702,
+    "recorded_context_tokens": 131441
+  },
+  {
+    "round_pk": 176915,
+    "pause_seconds": 300.002,
+    "recorded_context_tokens": 239159
+  },
+  {
+    "round_pk": 7174,
+    "pause_seconds": 66.783,
+    "recorded_context_tokens": 141910
+  },
+  {
+    "round_pk": 282746,
+    "pause_seconds": 48.238,
+    "recorded_context_tokens": 21563
+  },
+  {
+    "round_pk": 120032,
+    "pause_seconds": 10.001,
+    "recorded_context_tokens": 98251
+  },
+  {
+    "round_pk": 200789,
+    "pause_seconds": 22.718,
+    "recorded_context_tokens": 124675
+  },
+  {
+    "round_pk": 170165,
+    "pause_seconds": 30.013,
+    "recorded_context_tokens": 162274
+  },
+  {
+    "round_pk": 103825,
+    "pause_seconds": 180.002,
+    "recorded_context_tokens": 188347
+  },
+  {
+    "round_pk": 296359,
+    "pause_seconds": 70.016,
+    "recorded_context_tokens": 200693
+  },
+  {
+    "round_pk": 335196,
+    "pause_seconds": 30.007,
+    "recorded_context_tokens": 116738
+  },
+  {
+    "round_pk": 119594,
+    "pause_seconds": 60.005,
+    "recorded_context_tokens": 103487
+  },
+  {
+    "round_pk": 273075,
+    "pause_seconds": 32.895,
+    "recorded_context_tokens": 272050
+  },
+  {
+    "round_pk": 97478,
+    "pause_seconds": 22.661,
+    "recorded_context_tokens": 53213
+  },
+  {
+    "round_pk": 330400,
+    "pause_seconds": 10.189,
+    "recorded_context_tokens": 109626
+  },
+  {
+    "round_pk": 135530,
+    "pause_seconds": 20.001,
+    "recorded_context_tokens": 36524
+  },
+  {
+    "round_pk": 119670,
+    "pause_seconds": 60.001,
+    "recorded_context_tokens": 192924
+  },
+  {
+    "round_pk": 177103,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 216030
+  },
+  {
+    "round_pk": 96225,
+    "pause_seconds": 10.17,
+    "recorded_context_tokens": 198959
+  },
+  {
+    "round_pk": 102534,
+    "pause_seconds": 10.177,
+    "recorded_context_tokens": 216288
+  },
+  {
+    "round_pk": 71497,
+    "pause_seconds": 300.004,
+    "recorded_context_tokens": 202939
+  },
+  {
+    "round_pk": 99958,
+    "pause_seconds": 25.083,
+    "recorded_context_tokens": 90139
+  },
+  {
+    "round_pk": 16160,
+    "pause_seconds": 24.877,
+    "recorded_context_tokens": 125982
+  },
+  {
+    "round_pk": 5493,
+    "pause_seconds": 387.163,
+    "recorded_context_tokens": 271343
+  },
+  {
+    "round_pk": 342196,
+    "pause_seconds": 15.002,
+    "recorded_context_tokens": 98373
+  },
+  {
+    "round_pk": 272234,
+    "pause_seconds": 55.522,
+    "recorded_context_tokens": 105496
+  },
+  {
+    "round_pk": 330275,
+    "pause_seconds": 30.008,
+    "recorded_context_tokens": 144105
+  },
+  {
+    "round_pk": 39652,
+    "pause_seconds": 10.24,
+    "recorded_context_tokens": 814379
+  },
+  {
+    "round_pk": 185769,
+    "pause_seconds": 115.452,
+    "recorded_context_tokens": 78445
+  },
+  {
+    "round_pk": 38893,
+    "pause_seconds": 20.453,
+    "recorded_context_tokens": 30977
+  },
+  {
+    "round_pk": 322937,
+    "pause_seconds": 10.705,
+    "recorded_context_tokens": 79856
+  },
+  {
+    "round_pk": 323783,
+    "pause_seconds": 20.011,
+    "recorded_context_tokens": 193825
+  },
+  {
+    "round_pk": 329293,
+    "pause_seconds": 30.005,
+    "recorded_context_tokens": 66780
+  },
+  {
+    "round_pk": 214979,
+    "pause_seconds": 55.265,
+    "recorded_context_tokens": 16707
+  },
+  {
+    "round_pk": 56636,
+    "pause_seconds": 90.188,
+    "recorded_context_tokens": 234924
+  },
+  {
+    "round_pk": 208851,
+    "pause_seconds": 31.621,
+    "recorded_context_tokens": 57196
+  },
+  {
+    "round_pk": 120565,
+    "pause_seconds": 30.066,
+    "recorded_context_tokens": 162360
+  },
+  {
+    "round_pk": 209352,
+    "pause_seconds": 37.118,
+    "recorded_context_tokens": 36837
+  },
+  {
+    "round_pk": 199806,
+    "pause_seconds": 11.118,
+    "recorded_context_tokens": 722516
+  },
+  {
+    "round_pk": 200090,
+    "pause_seconds": 11.256,
+    "recorded_context_tokens": 425072
+  },
+  {
+    "round_pk": 297539,
+    "pause_seconds": 10.022,
+    "recorded_context_tokens": 96647
+  },
+  {
+    "round_pk": 147489,
+    "pause_seconds": 13.391,
+    "recorded_context_tokens": 195272
+  },
+  {
+    "round_pk": 208274,
+    "pause_seconds": 58.678,
+    "recorded_context_tokens": 22277
+  },
+  {
+    "round_pk": 249980,
+    "pause_seconds": 23.97,
+    "recorded_context_tokens": 140274
+  },
+  {
+    "round_pk": 296331,
+    "pause_seconds": 35.006,
+    "recorded_context_tokens": 173051
+  },
+  {
+    "round_pk": 199084,
+    "pause_seconds": 13.968,
+    "recorded_context_tokens": 233397
+  },
+  {
+    "round_pk": 121470,
+    "pause_seconds": 60.005,
+    "recorded_context_tokens": 180236
+  },
+  {
+    "round_pk": 5648,
+    "pause_seconds": 28.855,
+    "recorded_context_tokens": 256164
+  },
+  {
+    "round_pk": 103641,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 204785
+  },
+  {
+    "round_pk": 95923,
+    "pause_seconds": 20.051,
+    "recorded_context_tokens": 85748
+  },
+  {
+    "round_pk": 275464,
+    "pause_seconds": 200.083,
+    "recorded_context_tokens": 691446
+  },
+  {
+    "round_pk": 75313,
+    "pause_seconds": 300.002,
+    "recorded_context_tokens": 158963
+  },
+  {
+    "round_pk": 145373,
+    "pause_seconds": 30.013,
+    "recorded_context_tokens": 175302
+  },
+  {
+    "round_pk": 77772,
+    "pause_seconds": 60.001,
+    "recorded_context_tokens": 16842
+  },
+  {
+    "round_pk": 268565,
+    "pause_seconds": 60.199,
+    "recorded_context_tokens": 87532
+  },
+  {
+    "round_pk": 96954,
+    "pause_seconds": 10.011,
+    "recorded_context_tokens": 155615
+  },
+  {
+    "round_pk": 1178,
+    "pause_seconds": 395.927,
+    "recorded_context_tokens": 175469
+  },
+  {
+    "round_pk": 72321,
+    "pause_seconds": 180.001,
+    "recorded_context_tokens": 89250
+  },
+  {
+    "round_pk": 30179,
+    "pause_seconds": 32.624,
+    "recorded_context_tokens": 119385
+  },
+  {
+    "round_pk": 13761,
+    "pause_seconds": 32.135,
+    "recorded_context_tokens": 314101
+  },
+  {
+    "round_pk": 341326,
+    "pause_seconds": 23.435,
+    "recorded_context_tokens": 153989
+  },
+  {
+    "round_pk": 818,
+    "pause_seconds": 22.277,
+    "recorded_context_tokens": 102899
+  },
+  {
+    "round_pk": 184380,
+    "pause_seconds": 56.361,
+    "recorded_context_tokens": 226299
+  },
+  {
+    "round_pk": 350370,
+    "pause_seconds": 20.059,
+    "recorded_context_tokens": 207944
+  },
+  {
+    "round_pk": 335164,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 74024
+  },
+  {
+    "round_pk": 77846,
+    "pause_seconds": 60.003,
+    "recorded_context_tokens": 221394
+  },
+  {
+    "round_pk": 36371,
+    "pause_seconds": 18.636,
+    "recorded_context_tokens": 231203
+  },
+  {
+    "round_pk": 342693,
+    "pause_seconds": 21.212,
+    "recorded_context_tokens": 201875
+  },
+  {
+    "round_pk": 253096,
+    "pause_seconds": 239.989,
+    "recorded_context_tokens": 580729
+  },
+  {
+    "round_pk": 176458,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 86935
+  },
+  {
+    "round_pk": 93514,
+    "pause_seconds": 10.168,
+    "recorded_context_tokens": 38100
+  },
+  {
+    "round_pk": 23836,
+    "pause_seconds": 314.251,
+    "recorded_context_tokens": 76854
+  },
+  {
+    "round_pk": 334270,
+    "pause_seconds": 60.007,
+    "recorded_context_tokens": 109624
+  },
+  {
+    "round_pk": 250463,
+    "pause_seconds": 15.524,
+    "recorded_context_tokens": 75872
+  },
+  {
+    "round_pk": 192103,
+    "pause_seconds": 600.103,
+    "recorded_context_tokens": 163390
+  },
+  {
+    "round_pk": 35363,
+    "pause_seconds": 138.155,
+    "recorded_context_tokens": 77799
+  },
+  {
+    "round_pk": 184601,
+    "pause_seconds": 24.74,
+    "recorded_context_tokens": 270046
+  },
+  {
+    "round_pk": 189152,
+    "pause_seconds": 11.531,
+    "recorded_context_tokens": 350562
+  },
+  {
+    "round_pk": 284334,
+    "pause_seconds": 35.292,
+    "recorded_context_tokens": 27657
+  },
+  {
+    "round_pk": 183578,
+    "pause_seconds": 13.533,
+    "recorded_context_tokens": 35118
+  },
+  {
+    "round_pk": 47253,
+    "pause_seconds": 59.221,
+    "recorded_context_tokens": 28596
+  },
+  {
+    "round_pk": 184603,
+    "pause_seconds": 38.174,
+    "recorded_context_tokens": 271426
+  },
+  {
+    "round_pk": 323833,
+    "pause_seconds": 108.179,
+    "recorded_context_tokens": 38749
+  },
+  {
+    "round_pk": 295119,
+    "pause_seconds": 35.007,
+    "recorded_context_tokens": 70239
+  },
+  {
+    "round_pk": 343259,
+    "pause_seconds": 60.008,
+    "recorded_context_tokens": 219735
+  },
+  {
+    "round_pk": 52662,
+    "pause_seconds": 13.552,
+    "recorded_context_tokens": 182049
+  },
+  {
+    "round_pk": 294948,
+    "pause_seconds": 30.004,
+    "recorded_context_tokens": 107018
+  },
+  {
+    "round_pk": 77970,
+    "pause_seconds": 60.002,
+    "recorded_context_tokens": 47822
+  },
+  {
+    "round_pk": 183143,
+    "pause_seconds": 120.019,
+    "recorded_context_tokens": 151667
+  },
+  {
+    "round_pk": 348429,
+    "pause_seconds": 13.967,
+    "recorded_context_tokens": 61840
+  },
+  {
+    "round_pk": 352126,
+    "pause_seconds": 30.011,
+    "recorded_context_tokens": 196638
+  },
+  {
+    "round_pk": 278545,
+    "pause_seconds": 129.715,
+    "recorded_context_tokens": 149935
+  },
+  {
+    "round_pk": 203881,
+    "pause_seconds": 600.078,
+    "recorded_context_tokens": 513645
+  },
+  {
+    "round_pk": 308684,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 114171
+  },
+  {
+    "round_pk": 120077,
+    "pause_seconds": 10.002,
+    "recorded_context_tokens": 112072
+  },
+  {
+    "round_pk": 185612,
+    "pause_seconds": 111.858,
+    "recorded_context_tokens": 176095
+  },
+  {
+    "round_pk": 73139,
+    "pause_seconds": 60.005,
+    "recorded_context_tokens": 154763
+  },
+  {
+    "round_pk": 276116,
+    "pause_seconds": 96.065,
+    "recorded_context_tokens": 146158
+  },
+  {
+    "round_pk": 8419,
+    "pause_seconds": 183.863,
+    "recorded_context_tokens": 417093
+  },
+  {
+    "round_pk": 175889,
+    "pause_seconds": 15.714,
+    "recorded_context_tokens": 40223
+  },
+  {
+    "round_pk": 254023,
+    "pause_seconds": 300.129,
+    "recorded_context_tokens": 65368
+  },
+  {
+    "round_pk": 311989,
+    "pause_seconds": 46.639,
+    "recorded_context_tokens": 151527
+  },
+  {
+    "round_pk": 253593,
+    "pause_seconds": 12.979,
+    "recorded_context_tokens": 405462
+  },
+  {
+    "round_pk": 246946,
+    "pause_seconds": 286.686,
+    "recorded_context_tokens": 327690
+  },
+  {
+    "round_pk": 4744,
+    "pause_seconds": 61.56,
+    "recorded_context_tokens": 124093
+  },
+  {
+    "round_pk": 253668,
+    "pause_seconds": 30.91,
+    "recorded_context_tokens": 497418
+  },
+  {
+    "round_pk": 89590,
+    "pause_seconds": 123.594,
+    "recorded_context_tokens": 153410
+  },
+  {
+    "round_pk": 234594,
+    "pause_seconds": 10.587,
+    "recorded_context_tokens": 150456
+  },
+  {
+    "round_pk": 335355,
+    "pause_seconds": 59.864,
+    "recorded_context_tokens": 80467
+  },
+  {
+    "round_pk": 92984,
+    "pause_seconds": 10.169,
+    "recorded_context_tokens": 138522
+  },
+  {
+    "round_pk": 275907,
+    "pause_seconds": 24.836,
+    "recorded_context_tokens": 79763
+  },
+  {
+    "round_pk": 250772,
+    "pause_seconds": 16.851,
+    "recorded_context_tokens": 86112
+  },
+  {
+    "round_pk": 294629,
+    "pause_seconds": 10.908,
+    "recorded_context_tokens": 162876
+  },
+  {
+    "round_pk": 268680,
+    "pause_seconds": 60.221,
+    "recorded_context_tokens": 246351
+  },
+  {
+    "round_pk": 112021,
+    "pause_seconds": 10.174,
+    "recorded_context_tokens": 83599
+  },
+  {
+    "round_pk": 335791,
+    "pause_seconds": 30.024,
+    "recorded_context_tokens": 108971
+  },
+  {
+    "round_pk": 343031,
+    "pause_seconds": 20.738,
+    "recorded_context_tokens": 108867
+  },
+  {
+    "round_pk": 58477,
+    "pause_seconds": 61.058,
+    "recorded_context_tokens": 131916
+  },
+  {
+    "round_pk": 118803,
+    "pause_seconds": 10.002,
+    "recorded_context_tokens": 175373
+  },
+  {
+    "round_pk": 324437,
+    "pause_seconds": 300.004,
+    "recorded_context_tokens": 45552
+  },
+  {
+    "round_pk": 26231,
+    "pause_seconds": 16.435,
+    "recorded_context_tokens": 131341
+  },
+  {
+    "round_pk": 294415,
+    "pause_seconds": 51.855,
+    "recorded_context_tokens": 39032
+  },
+  {
+    "round_pk": 321292,
+    "pause_seconds": 10.009,
+    "recorded_context_tokens": 232773
+  },
+  {
+    "round_pk": 96018,
+    "pause_seconds": 20.072,
+    "recorded_context_tokens": 213454
+  },
+  {
+    "round_pk": 1234,
+    "pause_seconds": 90.219,
+    "recorded_context_tokens": 223909
+  },
+  {
+    "round_pk": 30707,
+    "pause_seconds": 301.471,
+    "recorded_context_tokens": 140671
+  },
+  {
+    "round_pk": 194303,
+    "pause_seconds": 30.167,
+    "recorded_context_tokens": 128443
+  },
+  {
+    "round_pk": 323099,
+    "pause_seconds": 30.005,
+    "recorded_context_tokens": 38848
+  },
+  {
+    "round_pk": 330558,
+    "pause_seconds": 30.166,
+    "recorded_context_tokens": 144021
+  },
+  {
+    "round_pk": 183133,
+    "pause_seconds": 13.696,
+    "recorded_context_tokens": 144078
+  },
+  {
+    "round_pk": 185757,
+    "pause_seconds": 23.657,
+    "recorded_context_tokens": 82113
+  },
+  {
+    "round_pk": 146671,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 182237
+  },
+  {
+    "round_pk": 108199,
+    "pause_seconds": 20.001,
+    "recorded_context_tokens": 207671
+  },
+  {
+    "round_pk": 209356,
+    "pause_seconds": 14.417,
+    "recorded_context_tokens": 39587
+  },
+  {
+    "round_pk": 60416,
+    "pause_seconds": 19.55,
+    "recorded_context_tokens": 202421
+  },
+  {
+    "round_pk": 73987,
+    "pause_seconds": 60.071,
+    "recorded_context_tokens": 192162
+  },
+  {
+    "round_pk": 247496,
+    "pause_seconds": 392.369,
+    "recorded_context_tokens": 77274
+  },
+  {
+    "round_pk": 224101,
+    "pause_seconds": 169.701,
+    "recorded_context_tokens": 34361
+  },
+  {
+    "round_pk": 36561,
+    "pause_seconds": 333.734,
+    "recorded_context_tokens": 203586
+  },
+  {
+    "round_pk": 325912,
+    "pause_seconds": 30.013,
+    "recorded_context_tokens": 212569
+  },
+  {
+    "round_pk": 123758,
+    "pause_seconds": 10.019,
+    "recorded_context_tokens": 36386
+  },
+  {
+    "round_pk": 279930,
+    "pause_seconds": 16.744,
+    "recorded_context_tokens": 340640
+  },
+  {
+    "round_pk": 186451,
+    "pause_seconds": 2330.486,
+    "recorded_context_tokens": 43157
+  },
+  {
+    "round_pk": 273031,
+    "pause_seconds": 148.067,
+    "recorded_context_tokens": 234945
+  },
+  {
+    "round_pk": 46287,
+    "pause_seconds": 16.705,
+    "recorded_context_tokens": 110990
+  },
+  {
+    "round_pk": 145267,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 103513
+  },
+  {
+    "round_pk": 325967,
+    "pause_seconds": 30.005,
+    "recorded_context_tokens": 80983
+  },
+  {
+    "round_pk": 273949,
+    "pause_seconds": 227.23,
+    "recorded_context_tokens": 307290
+  },
+  {
+    "round_pk": 342089,
+    "pause_seconds": 13.155,
+    "recorded_context_tokens": 159770
+  },
+  {
+    "round_pk": 197573,
+    "pause_seconds": 37.556,
+    "recorded_context_tokens": 236416
+  },
+  {
+    "round_pk": 80158,
+    "pause_seconds": 15.281,
+    "recorded_context_tokens": 86998
+  },
+  {
+    "round_pk": 25015,
+    "pause_seconds": 59.146,
+    "recorded_context_tokens": 106789
+  },
+  {
+    "round_pk": 335600,
+    "pause_seconds": 67.036,
+    "recorded_context_tokens": 105304
+  },
+  {
+    "round_pk": 222219,
+    "pause_seconds": 607.833,
+    "recorded_context_tokens": 457942
+  },
+  {
+    "round_pk": 296292,
+    "pause_seconds": 70.007,
+    "recorded_context_tokens": 135919
+  },
+  {
+    "round_pk": 312022,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 212952
+  },
+  {
+    "round_pk": 351848,
+    "pause_seconds": 21.209,
+    "recorded_context_tokens": 48699
+  },
+  {
+    "round_pk": 93523,
+    "pause_seconds": 10.159,
+    "recorded_context_tokens": 43145
+  },
+  {
+    "round_pk": 197549,
+    "pause_seconds": 522.974,
+    "recorded_context_tokens": 182528
+  },
+  {
+    "round_pk": 278534,
+    "pause_seconds": 375.64,
+    "recorded_context_tokens": 132370
+  },
+  {
+    "round_pk": 20936,
+    "pause_seconds": 75.376,
+    "recorded_context_tokens": 386781
+  },
+  {
+    "round_pk": 33955,
+    "pause_seconds": 13.923,
+    "recorded_context_tokens": 162716
+  },
+  {
+    "round_pk": 14423,
+    "pause_seconds": 53.603,
+    "recorded_context_tokens": 183040
+  },
+  {
+    "round_pk": 118917,
+    "pause_seconds": 10.005,
+    "recorded_context_tokens": 206613
+  },
+  {
+    "round_pk": 119111,
+    "pause_seconds": 30.006,
+    "recorded_context_tokens": 130100
+  },
+  {
+    "round_pk": 96970,
+    "pause_seconds": 10.002,
+    "recorded_context_tokens": 160203
+  },
+  {
+    "round_pk": 172351,
+    "pause_seconds": 300.001,
+    "recorded_context_tokens": 182571
+  },
+  {
+    "round_pk": 254455,
+    "pause_seconds": 420.174,
+    "recorded_context_tokens": 693149
+  },
+  {
+    "round_pk": 225934,
+    "pause_seconds": 69.899,
+    "recorded_context_tokens": 31566
+  },
+  {
+    "round_pk": 185315,
+    "pause_seconds": 12.842,
+    "recorded_context_tokens": 84322
+  },
+  {
+    "round_pk": 172147,
+    "pause_seconds": 120.002,
+    "recorded_context_tokens": 192270
+  },
+  {
+    "round_pk": 14522,
+    "pause_seconds": 61.337,
+    "recorded_context_tokens": 337571
+  },
+  {
+    "round_pk": 59226,
+    "pause_seconds": 300.126,
+    "recorded_context_tokens": 76650
+  },
+  {
+    "round_pk": 310784,
+    "pause_seconds": 81.245,
+    "recorded_context_tokens": 96090
+  },
+  {
+    "round_pk": 80056,
+    "pause_seconds": 15.203,
+    "recorded_context_tokens": 168467
+  },
+  {
+    "round_pk": 93734,
+    "pause_seconds": 30.06,
+    "recorded_context_tokens": 198127
+  },
+  {
+    "round_pk": 335785,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 82163
+  },
+  {
+    "round_pk": 197405,
+    "pause_seconds": 96.896,
+    "recorded_context_tokens": 58946
+  },
+  {
+    "round_pk": 172401,
+    "pause_seconds": 30.008,
+    "recorded_context_tokens": 199267
+  },
+  {
+    "round_pk": 320992,
+    "pause_seconds": 18.752,
+    "recorded_context_tokens": 147891
+  },
+  {
+    "round_pk": 324419,
+    "pause_seconds": 30.006,
+    "recorded_context_tokens": 40650
+  },
+  {
+    "round_pk": 239399,
+    "pause_seconds": 266.535,
+    "recorded_context_tokens": 223838
+  },
+  {
+    "round_pk": 189,
+    "pause_seconds": 13.944,
+    "recorded_context_tokens": 144591
+  },
+  {
+    "round_pk": 323131,
+    "pause_seconds": 35.002,
+    "recorded_context_tokens": 49652
+  },
+  {
+    "round_pk": 114336,
+    "pause_seconds": 10.001,
+    "recorded_context_tokens": 12892
+  },
+  {
+    "round_pk": 104460,
+    "pause_seconds": 130.002,
+    "recorded_context_tokens": 180068
+  },
+  {
+    "round_pk": 74254,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 185114
+  },
+  {
+    "round_pk": 354241,
+    "pause_seconds": 20.876,
+    "recorded_context_tokens": 64178
+  },
+  {
+    "round_pk": 184627,
+    "pause_seconds": 92.425,
+    "recorded_context_tokens": 295185
+  },
+  {
+    "round_pk": 271783,
+    "pause_seconds": 30.203,
+    "recorded_context_tokens": 371293
+  },
+  {
+    "round_pk": 250699,
+    "pause_seconds": 158.563,
+    "recorded_context_tokens": 198823
+  },
+  {
+    "round_pk": 231202,
+    "pause_seconds": 13.987,
+    "recorded_context_tokens": 96461
+  },
+  {
+    "round_pk": 119230,
+    "pause_seconds": 30.004,
+    "recorded_context_tokens": 175288
+  },
+  {
+    "round_pk": 346173,
+    "pause_seconds": 120.006,
+    "recorded_context_tokens": 102353
+  },
+  {
+    "round_pk": 72925,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 176772
+  },
+  {
+    "round_pk": 329150,
+    "pause_seconds": 10.208,
+    "recorded_context_tokens": 43222
+  },
+  {
+    "round_pk": 234099,
+    "pause_seconds": 26.828,
+    "recorded_context_tokens": 185020
+  },
+  {
+    "round_pk": 297917,
+    "pause_seconds": 30.006,
+    "recorded_context_tokens": 207910
+  },
+  {
+    "round_pk": 138843,
+    "pause_seconds": 35.401,
+    "recorded_context_tokens": 98546
+  },
+  {
+    "round_pk": 106834,
+    "pause_seconds": 300.003,
+    "recorded_context_tokens": 146814
+  },
+  {
+    "round_pk": 243534,
+    "pause_seconds": 90.228,
+    "recorded_context_tokens": 124652
+  },
+  {
+    "round_pk": 313354,
+    "pause_seconds": 43.684,
+    "recorded_context_tokens": 113319
+  },
+  {
+    "round_pk": 60257,
+    "pause_seconds": 15.002,
+    "recorded_context_tokens": 139798
+  },
+  {
+    "round_pk": 65038,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 76850
+  },
+  {
+    "round_pk": 256732,
+    "pause_seconds": 16.829,
+    "recorded_context_tokens": 432893
+  },
+  {
+    "round_pk": 265036,
+    "pause_seconds": 152.465,
+    "recorded_context_tokens": 94815
+  },
+  {
+    "round_pk": 96216,
+    "pause_seconds": 10.17,
+    "recorded_context_tokens": 195129
+  },
+  {
+    "round_pk": 295355,
+    "pause_seconds": 45.008,
+    "recorded_context_tokens": 129613
+  },
+  {
+    "round_pk": 219930,
+    "pause_seconds": 15.791,
+    "recorded_context_tokens": 463685
+  },
+  {
+    "round_pk": 294061,
+    "pause_seconds": 30.065,
+    "recorded_context_tokens": 183946
+  },
+  {
+    "round_pk": 197773,
+    "pause_seconds": 123.913,
+    "recorded_context_tokens": 48681
+  },
+  {
+    "round_pk": 237523,
+    "pause_seconds": 13.564,
+    "recorded_context_tokens": 81067
+  },
+  {
+    "round_pk": 123667,
+    "pause_seconds": 10.002,
+    "recorded_context_tokens": 172119
+  },
+  {
+    "round_pk": 282325,
+    "pause_seconds": 84.094,
+    "recorded_context_tokens": 154395
+  },
+  {
+    "round_pk": 71454,
+    "pause_seconds": 60.003,
+    "recorded_context_tokens": 175809
+  },
+  {
+    "round_pk": 277138,
+    "pause_seconds": 120.041,
+    "recorded_context_tokens": 168211
+  },
+  {
+    "round_pk": 219189,
+    "pause_seconds": 27.286,
+    "recorded_context_tokens": 118926
+  },
+  {
+    "round_pk": 212466,
+    "pause_seconds": 23.667,
+    "recorded_context_tokens": 49807
+  },
+  {
+    "round_pk": 58538,
+    "pause_seconds": 120.446,
+    "recorded_context_tokens": 197196
+  },
+  {
+    "round_pk": 71320,
+    "pause_seconds": 34.326,
+    "recorded_context_tokens": 200052
+  },
+  {
+    "round_pk": 331570,
+    "pause_seconds": 26.026,
+    "recorded_context_tokens": 183315
+  },
+  {
+    "round_pk": 62462,
+    "pause_seconds": 300.058,
+    "recorded_context_tokens": 161242
+  },
+  {
+    "round_pk": 330743,
+    "pause_seconds": 120.014,
+    "recorded_context_tokens": 141765
+  },
+  {
+    "round_pk": 225081,
+    "pause_seconds": 446.179,
+    "recorded_context_tokens": 224136
+  },
+  {
+    "round_pk": 145364,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 172434
+  },
+  {
+    "round_pk": 304907,
+    "pause_seconds": 15.162,
+    "recorded_context_tokens": 142501
+  },
+  {
+    "round_pk": 240008,
+    "pause_seconds": 24.658,
+    "recorded_context_tokens": 39056
+  },
+  {
+    "round_pk": 41573,
+    "pause_seconds": 21.131,
+    "recorded_context_tokens": 148610
+  },
+  {
+    "round_pk": 61143,
+    "pause_seconds": 180.002,
+    "recorded_context_tokens": 214284
+  },
+  {
+    "round_pk": 121857,
+    "pause_seconds": 30.003,
+    "recorded_context_tokens": 38741
+  },
+  {
+    "round_pk": 356718,
+    "pause_seconds": 10.001,
+    "recorded_context_tokens": 56696
+  },
+  {
+    "round_pk": 109171,
+    "pause_seconds": 19.069,
+    "recorded_context_tokens": 37874
+  },
+  {
+    "round_pk": 59527,
+    "pause_seconds": 180.002,
+    "recorded_context_tokens": 180969
+  },
+  {
+    "round_pk": 29774,
+    "pause_seconds": 38.094,
+    "recorded_context_tokens": 38432
+  },
+  {
+    "round_pk": 300555,
+    "pause_seconds": 10.366,
+    "recorded_context_tokens": 171549
+  },
+  {
+    "round_pk": 51237,
+    "pause_seconds": 121.842,
+    "recorded_context_tokens": 770610
+  },
+  {
+    "round_pk": 330648,
+    "pause_seconds": 10.022,
+    "recorded_context_tokens": 115505
+  },
+  {
+    "round_pk": 51173,
+    "pause_seconds": 93.677,
+    "recorded_context_tokens": 644398
+  },
+  {
+    "round_pk": 194353,
+    "pause_seconds": 20.578,
+    "recorded_context_tokens": 120922
+  },
+  {
+    "round_pk": 185204,
+    "pause_seconds": 93.382,
+    "recorded_context_tokens": 224653
+  },
+  {
+    "round_pk": 224932,
+    "pause_seconds": 12.591,
+    "recorded_context_tokens": 93795
+  },
+  {
+    "round_pk": 28018,
+    "pause_seconds": 21.936,
+    "recorded_context_tokens": 30483
+  },
+  {
+    "round_pk": 117090,
+    "pause_seconds": 60.002,
+    "recorded_context_tokens": 110832
+  },
+  {
+    "round_pk": 353016,
+    "pause_seconds": 14.73,
+    "recorded_context_tokens": 160832
+  },
+  {
+    "round_pk": 61421,
+    "pause_seconds": 60.001,
+    "recorded_context_tokens": 159352
+  },
+  {
+    "round_pk": 343575,
+    "pause_seconds": 66.187,
+    "recorded_context_tokens": 223557
+  },
+  {
+    "round_pk": 77910,
+    "pause_seconds": 60.001,
+    "recorded_context_tokens": 136372
+  },
+  {
+    "round_pk": 97673,
+    "pause_seconds": 26.548,
+    "recorded_context_tokens": 198658
+  },
+  {
+    "round_pk": 344004,
+    "pause_seconds": 17.153,
+    "recorded_context_tokens": 110887
+  },
+  {
+    "round_pk": 234040,
+    "pause_seconds": 20.064,
+    "recorded_context_tokens": 159095
+  },
+  {
+    "round_pk": 187801,
+    "pause_seconds": 54.568,
+    "recorded_context_tokens": 62333
+  },
+  {
+    "round_pk": 72183,
+    "pause_seconds": 60.001,
+    "recorded_context_tokens": 111104
+  },
+  {
+    "round_pk": 108336,
+    "pause_seconds": 300.002,
+    "recorded_context_tokens": 96625
+  },
+  {
+    "round_pk": 247622,
+    "pause_seconds": 1233.383,
+    "recorded_context_tokens": 92692
+  },
+  {
+    "round_pk": 80296,
+    "pause_seconds": 25.49,
+    "recorded_context_tokens": 140027
+  },
+  {
+    "round_pk": 119206,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 168746
+  },
+  {
+    "round_pk": 294618,
+    "pause_seconds": 124.355,
+    "recorded_context_tokens": 154718
+  },
+  {
+    "round_pk": 16682,
+    "pause_seconds": 18.554,
+    "recorded_context_tokens": 104586
+  },
+  {
+    "round_pk": 51168,
+    "pause_seconds": 30.159,
+    "recorded_context_tokens": 632405
+  },
+  {
+    "round_pk": 119582,
+    "pause_seconds": 60.002,
+    "recorded_context_tokens": 99224
+  },
+  {
+    "round_pk": 93845,
+    "pause_seconds": 30.043,
+    "recorded_context_tokens": 60866
+  },
+  {
+    "round_pk": 4390,
+    "pause_seconds": 29.827,
+    "recorded_context_tokens": 42306
+  },
+  {
+    "round_pk": 80091,
+    "pause_seconds": 112.182,
+    "recorded_context_tokens": 199628
+  },
+  {
+    "round_pk": 117287,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 146436
+  },
+  {
+    "round_pk": 46222,
+    "pause_seconds": 10.34,
+    "recorded_context_tokens": 392531
+  },
+  {
+    "round_pk": 34122,
+    "pause_seconds": 16.822,
+    "recorded_context_tokens": 395907
+  },
+  {
+    "round_pk": 207690,
+    "pause_seconds": 110.459,
+    "recorded_context_tokens": 21690
+  },
+  {
+    "round_pk": 14487,
+    "pause_seconds": 27.303,
+    "recorded_context_tokens": 280450
+  },
+  {
+    "round_pk": 123910,
+    "pause_seconds": 10.159,
+    "recorded_context_tokens": 182635
+  },
+  {
+    "round_pk": 199973,
+    "pause_seconds": 30.501,
+    "recorded_context_tokens": 150430
+  },
+  {
+    "round_pk": 23517,
+    "pause_seconds": 11.884,
+    "recorded_context_tokens": 100024
+  },
+  {
+    "round_pk": 38219,
+    "pause_seconds": 73.55,
+    "recorded_context_tokens": 34969
+  },
+  {
+    "round_pk": 310181,
+    "pause_seconds": 10.214,
+    "recorded_context_tokens": 183974
+  },
+  {
+    "round_pk": 231900,
+    "pause_seconds": 10.093,
+    "recorded_context_tokens": 51366
+  },
+  {
+    "round_pk": 7929,
+    "pause_seconds": 33.386,
+    "recorded_context_tokens": 70550
+  },
+  {
+    "round_pk": 354691,
+    "pause_seconds": 10.007,
+    "recorded_context_tokens": 55296
+  },
+  {
+    "round_pk": 176222,
+    "pause_seconds": 99.983,
+    "recorded_context_tokens": 92930
+  },
+  {
+    "round_pk": 144457,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 97656
+  },
+  {
+    "round_pk": 176796,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 156631
+  },
+  {
+    "round_pk": 56517,
+    "pause_seconds": 188.18,
+    "recorded_context_tokens": 203971
+  },
+  {
+    "round_pk": 351400,
+    "pause_seconds": 30.173,
+    "recorded_context_tokens": 188927
+  },
+  {
+    "round_pk": 219451,
+    "pause_seconds": 21.296,
+    "recorded_context_tokens": 182230
+  },
+  {
+    "round_pk": 72951,
+    "pause_seconds": 10.005,
+    "recorded_context_tokens": 190049
+  },
+  {
+    "round_pk": 4508,
+    "pause_seconds": 10.099,
+    "recorded_context_tokens": 223643
+  },
+  {
+    "round_pk": 146632,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 106533
+  },
+  {
+    "round_pk": 238989,
+    "pause_seconds": 22.475,
+    "recorded_context_tokens": 219219
+  },
+  {
+    "round_pk": 235052,
+    "pause_seconds": 38.106,
+    "recorded_context_tokens": 276541
+  },
+  {
+    "round_pk": 348741,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 185698
+  },
+  {
+    "round_pk": 273051,
+    "pause_seconds": 22.631,
+    "recorded_context_tokens": 257347
+  },
+  {
+    "round_pk": 118048,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 166340
+  },
+  {
+    "round_pk": 130860,
+    "pause_seconds": 10.016,
+    "recorded_context_tokens": 205215
+  },
+  {
+    "round_pk": 105841,
+    "pause_seconds": 20.392,
+    "recorded_context_tokens": 141769
+  },
+  {
+    "round_pk": 14666,
+    "pause_seconds": 64.41,
+    "recorded_context_tokens": 57238
+  },
+  {
+    "round_pk": 206901,
+    "pause_seconds": 100.257,
+    "recorded_context_tokens": 650610
+  },
+  {
+    "round_pk": 220929,
+    "pause_seconds": 290.51,
+    "recorded_context_tokens": 235852
+  },
+  {
+    "round_pk": 1907,
+    "pause_seconds": 10.214,
+    "recorded_context_tokens": 53413
+  },
+  {
+    "round_pk": 4662,
+    "pause_seconds": 122.315,
+    "recorded_context_tokens": 389982
+  },
+  {
+    "round_pk": 299166,
+    "pause_seconds": 19.593,
+    "recorded_context_tokens": 163785
+  },
+  {
+    "round_pk": 217633,
+    "pause_seconds": 120.938,
+    "recorded_context_tokens": 47400
+  },
+  {
+    "round_pk": 77390,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 100643
+  },
+  {
+    "round_pk": 71469,
+    "pause_seconds": 300.002,
+    "recorded_context_tokens": 183948
+  },
+  {
+    "round_pk": 99572,
+    "pause_seconds": 30.17,
+    "recorded_context_tokens": 149420
+  },
+  {
+    "round_pk": 324582,
+    "pause_seconds": 219.858,
+    "recorded_context_tokens": 204837
+  },
+  {
+    "round_pk": 334203,
+    "pause_seconds": 30.005,
+    "recorded_context_tokens": 192400
+  },
+  {
+    "round_pk": 145539,
+    "pause_seconds": 18.633,
+    "recorded_context_tokens": 181062
+  },
+  {
+    "round_pk": 326784,
+    "pause_seconds": 16.007,
+    "recorded_context_tokens": 105321
+  },
+  {
+    "round_pk": 96973,
+    "pause_seconds": 10.012,
+    "recorded_context_tokens": 160501
+  },
+  {
+    "round_pk": 74262,
+    "pause_seconds": 40.322,
+    "recorded_context_tokens": 205862
+  },
+  {
+    "round_pk": 74011,
+    "pause_seconds": 60.003,
+    "recorded_context_tokens": 208773
+  },
+  {
+    "round_pk": 204879,
+    "pause_seconds": 60.256,
+    "recorded_context_tokens": 536667
+  },
+  {
+    "round_pk": 1230,
+    "pause_seconds": 16.84,
+    "recorded_context_tokens": 222908
+  },
+  {
+    "round_pk": 96228,
+    "pause_seconds": 30.069,
+    "recorded_context_tokens": 199276
+  },
+  {
+    "round_pk": 125101,
+    "pause_seconds": 10.007,
+    "recorded_context_tokens": 215791
+  },
+  {
+    "round_pk": 177203,
+    "pause_seconds": 30.003,
+    "recorded_context_tokens": 63910
+  },
+  {
+    "round_pk": 46904,
+    "pause_seconds": 32.618,
+    "recorded_context_tokens": 26557
+  },
+  {
+    "round_pk": 31029,
+    "pause_seconds": 26.229,
+    "recorded_context_tokens": 111460
+  },
+  {
+    "round_pk": 70457,
+    "pause_seconds": 60.01,
+    "recorded_context_tokens": 143344
+  },
+  {
+    "round_pk": 320194,
+    "pause_seconds": 12.958,
+    "recorded_context_tokens": 79028
+  },
+  {
+    "round_pk": 196854,
+    "pause_seconds": 24.898,
+    "recorded_context_tokens": 49424
+  },
+  {
+    "round_pk": 292320,
+    "pause_seconds": 40.011,
+    "recorded_context_tokens": 127463
+  },
+  {
+    "round_pk": 99581,
+    "pause_seconds": 83.004,
+    "recorded_context_tokens": 153610
+  },
+  {
+    "round_pk": 220798,
+    "pause_seconds": 21.445,
+    "recorded_context_tokens": 62020
+  },
+  {
+    "round_pk": 128583,
+    "pause_seconds": 28.064,
+    "recorded_context_tokens": 85773
+  },
+  {
+    "round_pk": 312877,
+    "pause_seconds": 30.164,
+    "recorded_context_tokens": 175060
+  },
+  {
+    "round_pk": 306619,
+    "pause_seconds": 30.009,
+    "recorded_context_tokens": 118964
+  },
+  {
+    "round_pk": 99576,
+    "pause_seconds": 30.172,
+    "recorded_context_tokens": 151692
+  },
+  {
+    "round_pk": 145361,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 171292
+  },
+  {
+    "round_pk": 21112,
+    "pause_seconds": 38.71,
+    "recorded_context_tokens": 281646
+  },
+  {
+    "round_pk": 225945,
+    "pause_seconds": 12.976,
+    "recorded_context_tokens": 22143
+  },
+  {
+    "round_pk": 333557,
+    "pause_seconds": 30.014,
+    "recorded_context_tokens": 205977
+  },
+  {
+    "round_pk": 276391,
+    "pause_seconds": 21.163,
+    "recorded_context_tokens": 50906
+  },
+  {
+    "round_pk": 105024,
+    "pause_seconds": 300.002,
+    "recorded_context_tokens": 163699
+  },
+  {
+    "round_pk": 296081,
+    "pause_seconds": 70.007,
+    "recorded_context_tokens": 106574
+  },
+  {
+    "round_pk": 4919,
+    "pause_seconds": 63.363,
+    "recorded_context_tokens": 378714
+  },
+  {
+    "round_pk": 288198,
+    "pause_seconds": 16.007,
+    "recorded_context_tokens": 132105
+  },
+  {
+    "round_pk": 130037,
+    "pause_seconds": 30.017,
+    "recorded_context_tokens": 169273
+  },
+  {
+    "round_pk": 346559,
+    "pause_seconds": 24.281,
+    "recorded_context_tokens": 204332
+  },
+  {
+    "round_pk": 236745,
+    "pause_seconds": 31.521,
+    "recorded_context_tokens": 78738
+  },
+  {
+    "round_pk": 31325,
+    "pause_seconds": 17.749,
+    "recorded_context_tokens": 69302
+  },
+  {
+    "round_pk": 175847,
+    "pause_seconds": 208.355,
+    "recorded_context_tokens": 170628
+  },
+  {
+    "round_pk": 254597,
+    "pause_seconds": 10.168,
+    "recorded_context_tokens": 946888
+  },
+  {
+    "round_pk": 335948,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 119990
+  },
+  {
+    "round_pk": 282055,
+    "pause_seconds": 22.827,
+    "recorded_context_tokens": 92322
+  },
+  {
+    "round_pk": 272535,
+    "pause_seconds": 15.262,
+    "recorded_context_tokens": 45931
+  },
+  {
+    "round_pk": 345523,
+    "pause_seconds": 15.162,
+    "recorded_context_tokens": 196160
+  },
+  {
+    "round_pk": 100125,
+    "pause_seconds": 10.173,
+    "recorded_context_tokens": 172925
+  },
+  {
+    "round_pk": 2732,
+    "pause_seconds": 337.622,
+    "recorded_context_tokens": 355388
+  },
+  {
+    "round_pk": 75169,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 179544
+  },
+  {
+    "round_pk": 192762,
+    "pause_seconds": 11.493,
+    "recorded_context_tokens": 181791
+  },
+  {
+    "round_pk": 256685,
+    "pause_seconds": 16.024,
+    "recorded_context_tokens": 387725
+  },
+  {
+    "round_pk": 324510,
+    "pause_seconds": 30.004,
+    "recorded_context_tokens": 116963
+  },
+  {
+    "round_pk": 200471,
+    "pause_seconds": 12.558,
+    "recorded_context_tokens": 217394
+  },
+  {
+    "round_pk": 304481,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 142541
+  },
+  {
+    "round_pk": 280624,
+    "pause_seconds": 337.187,
+    "recorded_context_tokens": 109518
+  },
+  {
+    "round_pk": 170185,
+    "pause_seconds": 30.013,
+    "recorded_context_tokens": 38209
+  },
+  {
+    "round_pk": 304478,
+    "pause_seconds": 34.107,
+    "recorded_context_tokens": 114003
+  },
+  {
+    "round_pk": 276035,
+    "pause_seconds": 197.029,
+    "recorded_context_tokens": 86568
+  },
+  {
+    "round_pk": 30926,
+    "pause_seconds": 37.292,
+    "recorded_context_tokens": 145168
+  },
+  {
+    "round_pk": 94183,
+    "pause_seconds": 20.018,
+    "recorded_context_tokens": 224435
+  },
+  {
+    "round_pk": 288239,
+    "pause_seconds": 200.013,
+    "recorded_context_tokens": 177517
+  },
+  {
+    "round_pk": 16212,
+    "pause_seconds": 98.837,
+    "recorded_context_tokens": 260494
+  },
+  {
+    "round_pk": 207592,
+    "pause_seconds": 123.236,
+    "recorded_context_tokens": 22204
+  },
+  {
+    "round_pk": 108586,
+    "pause_seconds": 20.002,
+    "recorded_context_tokens": 130023
+  },
+  {
+    "round_pk": 65018,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 72923
+  },
+  {
+    "round_pk": 32727,
+    "pause_seconds": 150.6,
+    "recorded_context_tokens": 56547
+  },
+  {
+    "round_pk": 96822,
+    "pause_seconds": 10.064,
+    "recorded_context_tokens": 101752
+  },
+  {
+    "round_pk": 1719,
+    "pause_seconds": 58.91,
+    "recorded_context_tokens": 20855
+  },
+  {
+    "round_pk": 6287,
+    "pause_seconds": 105.795,
+    "recorded_context_tokens": 179912
+  },
+  {
+    "round_pk": 239524,
+    "pause_seconds": 11.699,
+    "recorded_context_tokens": 120018
+  },
+  {
+    "round_pk": 306099,
+    "pause_seconds": 30.01,
+    "recorded_context_tokens": 119797
+  },
+  {
+    "round_pk": 327186,
+    "pause_seconds": 32.339,
+    "recorded_context_tokens": 174710
+  },
+  {
+    "round_pk": 131034,
+    "pause_seconds": 20.024,
+    "recorded_context_tokens": 198357
+  },
+  {
+    "round_pk": 321402,
+    "pause_seconds": 99.461,
+    "recorded_context_tokens": 232516
+  },
+  {
+    "round_pk": 20734,
+    "pause_seconds": 93.695,
+    "recorded_context_tokens": 123889
+  },
+  {
+    "round_pk": 99105,
+    "pause_seconds": 14.063,
+    "recorded_context_tokens": 119793
+  },
+  {
+    "round_pk": 98160,
+    "pause_seconds": 12.671,
+    "recorded_context_tokens": 156121
+  },
+  {
+    "round_pk": 273968,
+    "pause_seconds": 228.579,
+    "recorded_context_tokens": 354670
+  },
+  {
+    "round_pk": 330476,
+    "pause_seconds": 120.005,
+    "recorded_context_tokens": 56438
+  },
+  {
+    "round_pk": 80968,
+    "pause_seconds": 30.012,
+    "recorded_context_tokens": 208932
+  },
+  {
+    "round_pk": 63408,
+    "pause_seconds": 60.002,
+    "recorded_context_tokens": 136627
+  },
+  {
+    "round_pk": 256640,
+    "pause_seconds": 15.375,
+    "recorded_context_tokens": 331488
+  },
+  {
+    "round_pk": 177190,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 60867
+  },
+  {
+    "round_pk": 335685,
+    "pause_seconds": 60.005,
+    "recorded_context_tokens": 225345
+  },
+  {
+    "round_pk": 74149,
+    "pause_seconds": 90.005,
+    "recorded_context_tokens": 159750
+  },
+  {
+    "round_pk": 331688,
+    "pause_seconds": 11.282,
+    "recorded_context_tokens": 235719
+  },
+  {
+    "round_pk": 100044,
+    "pause_seconds": 145.853,
+    "recorded_context_tokens": 163902
+  },
+  {
+    "round_pk": 334273,
+    "pause_seconds": 30.006,
+    "recorded_context_tokens": 115645
+  },
+  {
+    "round_pk": 144477,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 103792
+  },
+  {
+    "round_pk": 25654,
+    "pause_seconds": 78.329,
+    "recorded_context_tokens": 165616
+  },
+  {
+    "round_pk": 108222,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 204395
+  },
+  {
+    "round_pk": 248047,
+    "pause_seconds": 14.245,
+    "recorded_context_tokens": 95578
+  },
+  {
+    "round_pk": 115398,
+    "pause_seconds": 74.109,
+    "recorded_context_tokens": 105694
+  },
+  {
+    "round_pk": 349066,
+    "pause_seconds": 10.01,
+    "recorded_context_tokens": 87627
+  },
+  {
+    "round_pk": 28218,
+    "pause_seconds": 14.322,
+    "recorded_context_tokens": 143001
+  },
+  {
+    "round_pk": 4538,
+    "pause_seconds": 42.612,
+    "recorded_context_tokens": 253258
+  },
+  {
+    "round_pk": 39422,
+    "pause_seconds": 27.526,
+    "recorded_context_tokens": 171606
+  },
+  {
+    "round_pk": 110072,
+    "pause_seconds": 30.003,
+    "recorded_context_tokens": 66554
+  },
+  {
+    "round_pk": 145367,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 173574
+  },
+  {
+    "round_pk": 218597,
+    "pause_seconds": 180.242,
+    "recorded_context_tokens": 379533
+  },
+  {
+    "round_pk": 235298,
+    "pause_seconds": 43.665,
+    "recorded_context_tokens": 163653
+  },
+  {
+    "round_pk": 289777,
+    "pause_seconds": 30.049,
+    "recorded_context_tokens": 42728
+  },
+  {
+    "round_pk": 328495,
+    "pause_seconds": 60.009,
+    "recorded_context_tokens": 133373
+  },
+  {
+    "round_pk": 96135,
+    "pause_seconds": 30.05,
+    "recorded_context_tokens": 71296
+  },
+  {
+    "round_pk": 325417,
+    "pause_seconds": 60.013,
+    "recorded_context_tokens": 124510
+  },
+  {
+    "round_pk": 351776,
+    "pause_seconds": 15.007,
+    "recorded_context_tokens": 68251
+  },
+  {
+    "round_pk": 47549,
+    "pause_seconds": 602.544,
+    "recorded_context_tokens": 76409
+  },
+  {
+    "round_pk": 206856,
+    "pause_seconds": 90.337,
+    "recorded_context_tokens": 619920
+  },
+  {
+    "round_pk": 64801,
+    "pause_seconds": 300.002,
+    "recorded_context_tokens": 199745
+  },
+  {
+    "round_pk": 200765,
+    "pause_seconds": 59.121,
+    "recorded_context_tokens": 39238
+  },
+  {
+    "round_pk": 309109,
+    "pause_seconds": 12.762,
+    "recorded_context_tokens": 119036
+  },
+  {
+    "round_pk": 33223,
+    "pause_seconds": 300.598,
+    "recorded_context_tokens": 132242
+  },
+  {
+    "round_pk": 197661,
+    "pause_seconds": 58.955,
+    "recorded_context_tokens": 59359
+  },
+  {
+    "round_pk": 184083,
+    "pause_seconds": 104.257,
+    "recorded_context_tokens": 282476
+  },
+  {
+    "round_pk": 72367,
+    "pause_seconds": 90.002,
+    "recorded_context_tokens": 128142
+  },
+  {
+    "round_pk": 214272,
+    "pause_seconds": 19.616,
+    "recorded_context_tokens": 66528
+  },
+  {
+    "round_pk": 207591,
+    "pause_seconds": 77.415,
+    "recorded_context_tokens": 19929
+  },
+  {
+    "round_pk": 252615,
+    "pause_seconds": 14.124,
+    "recorded_context_tokens": 77599
+  },
+  {
+    "round_pk": 53693,
+    "pause_seconds": 49.328,
+    "recorded_context_tokens": 93384
+  },
+  {
+    "round_pk": 236973,
+    "pause_seconds": 30.04,
+    "recorded_context_tokens": 180656
+  },
+  {
+    "round_pk": 77587,
+    "pause_seconds": 33.244,
+    "recorded_context_tokens": 194173
+  },
+  {
+    "round_pk": 207337,
+    "pause_seconds": 233.56,
+    "recorded_context_tokens": 15887
+  },
+  {
+    "round_pk": 332850,
+    "pause_seconds": 30.163,
+    "recorded_context_tokens": 200728
+  },
+  {
+    "round_pk": 34362,
+    "pause_seconds": 16.998,
+    "recorded_context_tokens": 37527
+  },
+  {
+    "round_pk": 145396,
+    "pause_seconds": 23.024,
+    "recorded_context_tokens": 187651
+  },
+  {
+    "round_pk": 124893,
+    "pause_seconds": 60.002,
+    "recorded_context_tokens": 151642
+  },
+  {
+    "round_pk": 103718,
+    "pause_seconds": 240.003,
+    "recorded_context_tokens": 137853
+  },
+  {
+    "round_pk": 312378,
+    "pause_seconds": 10.099,
+    "recorded_context_tokens": 133974
+  },
+  {
+    "round_pk": 15038,
+    "pause_seconds": 15.029,
+    "recorded_context_tokens": 257329
+  },
+  {
+    "round_pk": 246757,
+    "pause_seconds": 14.882,
+    "recorded_context_tokens": 527886
+  },
+  {
+    "round_pk": 80207,
+    "pause_seconds": 90.009,
+    "recorded_context_tokens": 134938
+  },
+  {
+    "round_pk": 334455,
+    "pause_seconds": 21.463,
+    "recorded_context_tokens": 226399
+  },
+  {
+    "round_pk": 199463,
+    "pause_seconds": 16.728,
+    "recorded_context_tokens": 81235
+  },
+  {
+    "round_pk": 28199,
+    "pause_seconds": 91.368,
+    "recorded_context_tokens": 131145
+  },
+  {
+    "round_pk": 37724,
+    "pause_seconds": 10.116,
+    "recorded_context_tokens": 219661
+  },
+  {
+    "round_pk": 104459,
+    "pause_seconds": 130.001,
+    "recorded_context_tokens": 179595
+  },
+  {
+    "round_pk": 238875,
+    "pause_seconds": 649.214,
+    "recorded_context_tokens": 110006
+  },
+  {
+    "round_pk": 249622,
+    "pause_seconds": 40.517,
+    "recorded_context_tokens": 354318
+  },
+  {
+    "round_pk": 148589,
+    "pause_seconds": 30.015,
+    "recorded_context_tokens": 40068
+  },
+  {
+    "round_pk": 353260,
+    "pause_seconds": 10.009,
+    "recorded_context_tokens": 161411
+  },
+  {
+    "round_pk": 134193,
+    "pause_seconds": 101.198,
+    "recorded_context_tokens": 110266
+  },
+  {
+    "round_pk": 221362,
+    "pause_seconds": 14.752,
+    "recorded_context_tokens": 226107
+  },
+  {
+    "round_pk": 322051,
+    "pause_seconds": 60.02,
+    "recorded_context_tokens": 115272
+  },
+  {
+    "round_pk": 219255,
+    "pause_seconds": 21.296,
+    "recorded_context_tokens": 182230
+  },
+  {
+    "round_pk": 120194,
+    "pause_seconds": 10.001,
+    "recorded_context_tokens": 199013
+  },
+  {
+    "round_pk": 155619,
+    "pause_seconds": 30.019,
+    "recorded_context_tokens": 186677
+  },
+  {
+    "round_pk": 191562,
+    "pause_seconds": 25.463,
+    "recorded_context_tokens": 21118
+  },
+  {
+    "round_pk": 119207,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 169139
+  },
+  {
+    "round_pk": 60307,
+    "pause_seconds": 32.538,
+    "recorded_context_tokens": 199246
+  },
+  {
+    "round_pk": 28719,
+    "pause_seconds": 23.651,
+    "recorded_context_tokens": 149864
+  },
+  {
+    "round_pk": 103804,
+    "pause_seconds": 240.002,
+    "recorded_context_tokens": 186919
+  },
+  {
+    "round_pk": 236656,
+    "pause_seconds": 37.016,
+    "recorded_context_tokens": 76872
+  },
+  {
+    "round_pk": 170069,
+    "pause_seconds": 30.013,
+    "recorded_context_tokens": 180666
+  },
+  {
+    "round_pk": 341228,
+    "pause_seconds": 10.004,
+    "recorded_context_tokens": 93902
+  },
+  {
+    "round_pk": 81973,
+    "pause_seconds": 15.017,
+    "recorded_context_tokens": 184371
+  },
+  {
+    "round_pk": 145106,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 65796
+  },
+  {
+    "round_pk": 109896,
+    "pause_seconds": 10.209,
+    "recorded_context_tokens": 138503
+  },
+  {
+    "round_pk": 326128,
+    "pause_seconds": 60.004,
+    "recorded_context_tokens": 109644
+  },
+  {
+    "round_pk": 324793,
+    "pause_seconds": 30.009,
+    "recorded_context_tokens": 160435
+  },
+  {
+    "round_pk": 58563,
+    "pause_seconds": 30.424,
+    "recorded_context_tokens": 163248
+  },
+  {
+    "round_pk": 290550,
+    "pause_seconds": 28.869,
+    "recorded_context_tokens": 43376
+  },
+  {
+    "round_pk": 155550,
+    "pause_seconds": 30.192,
+    "recorded_context_tokens": 116933
+  },
+  {
+    "round_pk": 39123,
+    "pause_seconds": 55.2,
+    "recorded_context_tokens": 28884
+  },
+  {
+    "round_pk": 225976,
+    "pause_seconds": 10.219,
+    "recorded_context_tokens": 38987
+  },
+  {
+    "round_pk": 176721,
+    "pause_seconds": 120.002,
+    "recorded_context_tokens": 94730
+  },
+  {
+    "round_pk": 128193,
+    "pause_seconds": 30.009,
+    "recorded_context_tokens": 235546
+  },
+  {
+    "round_pk": 16571,
+    "pause_seconds": 115.058,
+    "recorded_context_tokens": 45381
+  },
+  {
+    "round_pk": 57109,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 143791
+  },
+  {
+    "round_pk": 64028,
+    "pause_seconds": 136.886,
+    "recorded_context_tokens": 236283
+  },
+  {
+    "round_pk": 34826,
+    "pause_seconds": 21.521,
+    "recorded_context_tokens": 10955
+  },
+  {
+    "round_pk": 353048,
+    "pause_seconds": 120.001,
+    "recorded_context_tokens": 164986
+  },
+  {
+    "round_pk": 225957,
+    "pause_seconds": 34.515,
+    "recorded_context_tokens": 18210
+  },
+  {
+    "round_pk": 346150,
+    "pause_seconds": 30.007,
+    "recorded_context_tokens": 84923
+  },
+  {
+    "round_pk": 12415,
+    "pause_seconds": 42.406,
+    "recorded_context_tokens": 53879
+  },
+  {
+    "round_pk": 246955,
+    "pause_seconds": 24.609,
+    "recorded_context_tokens": 350085
+  },
+  {
+    "round_pk": 207662,
+    "pause_seconds": 37.096,
+    "recorded_context_tokens": 20642
+  },
+  {
+    "round_pk": 349059,
+    "pause_seconds": 21.11,
+    "recorded_context_tokens": 85665
+  },
+  {
+    "round_pk": 254842,
+    "pause_seconds": 84.245,
+    "recorded_context_tokens": 629643
+  },
+  {
+    "round_pk": 15917,
+    "pause_seconds": 83.133,
+    "recorded_context_tokens": 38419
+  },
+  {
+    "round_pk": 176747,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 125365
+  },
+  {
+    "round_pk": 231772,
+    "pause_seconds": 26.234,
+    "recorded_context_tokens": 86817
+  },
+  {
+    "round_pk": 266573,
+    "pause_seconds": 173.126,
+    "recorded_context_tokens": 59133
+  },
+  {
+    "round_pk": 305246,
+    "pause_seconds": 21.817,
+    "recorded_context_tokens": 162406
+  },
+  {
+    "round_pk": 80185,
+    "pause_seconds": 64.002,
+    "recorded_context_tokens": 114107
+  },
+  {
+    "round_pk": 96578,
+    "pause_seconds": 10.048,
+    "recorded_context_tokens": 48575
+  },
+  {
+    "round_pk": 108075,
+    "pause_seconds": 20.009,
+    "recorded_context_tokens": 134081
+  },
+  {
+    "round_pk": 343325,
+    "pause_seconds": 30.164,
+    "recorded_context_tokens": 135812
+  },
+  {
+    "round_pk": 239402,
+    "pause_seconds": 260.412,
+    "recorded_context_tokens": 230050
+  },
+  {
+    "round_pk": 96972,
+    "pause_seconds": 10.01,
+    "recorded_context_tokens": 160416
+  },
+  {
+    "round_pk": 241750,
+    "pause_seconds": 90.584,
+    "recorded_context_tokens": 265690
+  },
+  {
+    "round_pk": 144728,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 140054
+  },
+  {
+    "round_pk": 215352,
+    "pause_seconds": 76.519,
+    "recorded_context_tokens": 132717
+  },
+  {
+    "round_pk": 324512,
+    "pause_seconds": 39.032,
+    "recorded_context_tokens": 117335
+  },
+  {
+    "round_pk": 96103,
+    "pause_seconds": 30.045,
+    "recorded_context_tokens": 52267
+  },
+  {
+    "round_pk": 323525,
+    "pause_seconds": 60.006,
+    "recorded_context_tokens": 88742
+  },
+  {
+    "round_pk": 276167,
+    "pause_seconds": 31.722,
+    "recorded_context_tokens": 63964
+  },
+  {
+    "round_pk": 312573,
+    "pause_seconds": 35.007,
+    "recorded_context_tokens": 175319
+  },
+  {
+    "round_pk": 55760,
+    "pause_seconds": 30.026,
+    "recorded_context_tokens": 105775
+  },
+  {
+    "round_pk": 246685,
+    "pause_seconds": 46.564,
+    "recorded_context_tokens": 334671
+  },
+  {
+    "round_pk": 239157,
+    "pause_seconds": 36.059,
+    "recorded_context_tokens": 115976
+  },
+  {
+    "round_pk": 312710,
+    "pause_seconds": 14.272,
+    "recorded_context_tokens": 146116
+  },
+  {
+    "round_pk": 313432,
+    "pause_seconds": 14.731,
+    "recorded_context_tokens": 195354
+  },
+  {
+    "round_pk": 37441,
+    "pause_seconds": 39.751,
+    "recorded_context_tokens": 906700
+  },
+  {
+    "round_pk": 207308,
+    "pause_seconds": 46.738,
+    "recorded_context_tokens": 15858
+  },
+  {
+    "round_pk": 117898,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 60110
+  },
+  {
+    "round_pk": 197377,
+    "pause_seconds": 18.369,
+    "recorded_context_tokens": 177674
+  },
+  {
+    "round_pk": 336620,
+    "pause_seconds": 18.868,
+    "recorded_context_tokens": 145219
+  },
+  {
+    "round_pk": 356937,
+    "pause_seconds": 53.032,
+    "recorded_context_tokens": 233687
+  },
+  {
+    "round_pk": 267081,
+    "pause_seconds": 147.615,
+    "recorded_context_tokens": 86366
+  },
+  {
+    "round_pk": 15719,
+    "pause_seconds": 218.051,
+    "recorded_context_tokens": 331202
+  },
+  {
+    "round_pk": 117946,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 86298
+  },
+  {
+    "round_pk": 7933,
+    "pause_seconds": 53.942,
+    "recorded_context_tokens": 74422
+  },
+  {
+    "round_pk": 144028,
+    "pause_seconds": 12.538,
+    "recorded_context_tokens": 112400
+  },
+  {
+    "round_pk": 49395,
+    "pause_seconds": 10.639,
+    "recorded_context_tokens": 498473
+  },
+  {
+    "round_pk": 821,
+    "pause_seconds": 21.137,
+    "recorded_context_tokens": 103925
+  },
+  {
+    "round_pk": 326245,
+    "pause_seconds": 60.002,
+    "recorded_context_tokens": 215306
+  },
+  {
+    "round_pk": 119585,
+    "pause_seconds": 60.003,
+    "recorded_context_tokens": 100914
+  },
+  {
+    "round_pk": 253840,
+    "pause_seconds": 121.027,
+    "recorded_context_tokens": 763713
+  },
+  {
+    "round_pk": 28650,
+    "pause_seconds": 38.666,
+    "recorded_context_tokens": 23261
+  },
+  {
+    "round_pk": 170298,
+    "pause_seconds": 19.361,
+    "recorded_context_tokens": 141732
+  },
+  {
+    "round_pk": 57094,
+    "pause_seconds": 30.02,
+    "recorded_context_tokens": 135408
+  },
+  {
+    "round_pk": 11432,
+    "pause_seconds": 64.136,
+    "recorded_context_tokens": 307513
+  },
+  {
+    "round_pk": 108605,
+    "pause_seconds": 20.002,
+    "recorded_context_tokens": 135317
+  },
+  {
+    "round_pk": 71112,
+    "pause_seconds": 10.565,
+    "recorded_context_tokens": 111267
+  },
+  {
+    "round_pk": 60715,
+    "pause_seconds": 30.733,
+    "recorded_context_tokens": 141622
+  },
+  {
+    "round_pk": 323113,
+    "pause_seconds": 30.006,
+    "recorded_context_tokens": 43886
+  },
+  {
+    "round_pk": 239656,
+    "pause_seconds": 32.531,
+    "recorded_context_tokens": 118012
+  },
+  {
+    "round_pk": 348675,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 146487
+  },
+  {
+    "round_pk": 93917,
+    "pause_seconds": 30.049,
+    "recorded_context_tokens": 79773
+  },
+  {
+    "round_pk": 330599,
+    "pause_seconds": 28.617,
+    "recorded_context_tokens": 226968
+  },
+  {
+    "round_pk": 291072,
+    "pause_seconds": 45.013,
+    "recorded_context_tokens": 129354
+  },
+  {
+    "round_pk": 171487,
+    "pause_seconds": 10.176,
+    "recorded_context_tokens": 138658
+  },
+  {
+    "round_pk": 96253,
+    "pause_seconds": 10.169,
+    "recorded_context_tokens": 216903
+  },
+  {
+    "round_pk": 55656,
+    "pause_seconds": 11.909,
+    "recorded_context_tokens": 93973
+  },
+  {
+    "round_pk": 221832,
+    "pause_seconds": 21.445,
+    "recorded_context_tokens": 62020
+  },
+  {
+    "round_pk": 151060,
+    "pause_seconds": 30.019,
+    "recorded_context_tokens": 130719
+  },
+  {
+    "round_pk": 118409,
+    "pause_seconds": 30.003,
+    "recorded_context_tokens": 209102
+  },
+  {
+    "round_pk": 108009,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 180792
+  },
+  {
+    "round_pk": 235765,
+    "pause_seconds": 31.506,
+    "recorded_context_tokens": 258162
+  },
+  {
+    "round_pk": 206293,
+    "pause_seconds": 80.382,
+    "recorded_context_tokens": 311521
+  },
+  {
+    "round_pk": 108311,
+    "pause_seconds": 300.003,
+    "recorded_context_tokens": 92080
+  },
+  {
+    "round_pk": 353577,
+    "pause_seconds": 30.005,
+    "recorded_context_tokens": 120844
+  },
+  {
+    "round_pk": 266122,
+    "pause_seconds": 60.199,
+    "recorded_context_tokens": 24977
+  },
+  {
+    "round_pk": 330988,
+    "pause_seconds": 28.52,
+    "recorded_context_tokens": 75919
+  },
+  {
+    "round_pk": 107406,
+    "pause_seconds": 60.008,
+    "recorded_context_tokens": 190756
+  },
+  {
+    "round_pk": 170506,
+    "pause_seconds": 30.013,
+    "recorded_context_tokens": 40745
+  },
+  {
+    "round_pk": 317559,
+    "pause_seconds": 30.013,
+    "recorded_context_tokens": 155483
+  },
+  {
+    "round_pk": 46235,
+    "pause_seconds": 10.2,
+    "recorded_context_tokens": 421482
+  },
+  {
+    "round_pk": 335777,
+    "pause_seconds": 168.44,
+    "recorded_context_tokens": 235090
+  },
+  {
+    "round_pk": 103728,
+    "pause_seconds": 30.186,
+    "recorded_context_tokens": 145717
+  },
+  {
+    "round_pk": 73096,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 155453
+  },
+  {
+    "round_pk": 91234,
+    "pause_seconds": 10.168,
+    "recorded_context_tokens": 145915
+  },
+  {
+    "round_pk": 103626,
+    "pause_seconds": 10.177,
+    "recorded_context_tokens": 198149
+  },
+  {
+    "round_pk": 10999,
+    "pause_seconds": 78.593,
+    "recorded_context_tokens": 113892
+  },
+  {
+    "round_pk": 72425,
+    "pause_seconds": 240.003,
+    "recorded_context_tokens": 170793
+  },
+  {
+    "round_pk": 339611,
+    "pause_seconds": 15.698,
+    "recorded_context_tokens": 194028
+  },
+  {
+    "round_pk": 302655,
+    "pause_seconds": 10.017,
+    "recorded_context_tokens": 172371
+  },
+  {
+    "round_pk": 202122,
+    "pause_seconds": 62.154,
+    "recorded_context_tokens": 53299
+  },
+  {
+    "round_pk": 70696,
+    "pause_seconds": 300.01,
+    "recorded_context_tokens": 132937
+  },
+  {
+    "round_pk": 9984,
+    "pause_seconds": 739.64,
+    "recorded_context_tokens": 258361
+  },
+  {
+    "round_pk": 306929,
+    "pause_seconds": 18.738,
+    "recorded_context_tokens": 60942
+  },
+  {
+    "round_pk": 152428,
+    "pause_seconds": 67.61,
+    "recorded_context_tokens": 136089
+  },
+  {
+    "round_pk": 175949,
+    "pause_seconds": 817.323,
+    "recorded_context_tokens": 116176
+  },
+  {
+    "round_pk": 132913,
+    "pause_seconds": 54.811,
+    "recorded_context_tokens": 196010
+  },
+  {
+    "round_pk": 335110,
+    "pause_seconds": 60.005,
+    "recorded_context_tokens": 131801
+  },
+  {
+    "round_pk": 11734,
+    "pause_seconds": 190.43,
+    "recorded_context_tokens": 231314
+  },
+  {
+    "round_pk": 304177,
+    "pause_seconds": 11.588,
+    "recorded_context_tokens": 172336
+  },
+  {
+    "round_pk": 16974,
+    "pause_seconds": 88.754,
+    "recorded_context_tokens": 349222
+  },
+  {
+    "round_pk": 240081,
+    "pause_seconds": 45.702,
+    "recorded_context_tokens": 34689
+  },
+  {
+    "round_pk": 144527,
+    "pause_seconds": 13.981,
+    "recorded_context_tokens": 155184
+  },
+  {
+    "round_pk": 123172,
+    "pause_seconds": 30.009,
+    "recorded_context_tokens": 141667
+  },
+  {
+    "round_pk": 266464,
+    "pause_seconds": 30.195,
+    "recorded_context_tokens": 58091
+  },
+  {
+    "round_pk": 242981,
+    "pause_seconds": 26.356,
+    "recorded_context_tokens": 181807
+  },
+  {
+    "round_pk": 5647,
+    "pause_seconds": 61.581,
+    "recorded_context_tokens": 255743
+  },
+  {
+    "round_pk": 47565,
+    "pause_seconds": 78.246,
+    "recorded_context_tokens": 22909
+  },
+  {
+    "round_pk": 73605,
+    "pause_seconds": 60.002,
+    "recorded_context_tokens": 90190
+  },
+  {
+    "round_pk": 354693,
+    "pause_seconds": 30.007,
+    "recorded_context_tokens": 55724
+  },
+  {
+    "round_pk": 342295,
+    "pause_seconds": 24.086,
+    "recorded_context_tokens": 74911
+  },
+  {
+    "round_pk": 153327,
+    "pause_seconds": 30.01,
+    "recorded_context_tokens": 37106
+  },
+  {
+    "round_pk": 354150,
+    "pause_seconds": 30.013,
+    "recorded_context_tokens": 49660
+  },
+  {
+    "round_pk": 2138,
+    "pause_seconds": 30.795,
+    "recorded_context_tokens": 51660
+  },
+  {
+    "round_pk": 111863,
+    "pause_seconds": 317.186,
+    "recorded_context_tokens": 198293
+  },
+  {
+    "round_pk": 312986,
+    "pause_seconds": 30.165,
+    "recorded_context_tokens": 213176
+  },
+  {
+    "round_pk": 263539,
+    "pause_seconds": 152.317,
+    "recorded_context_tokens": 73867
+  },
+  {
+    "round_pk": 254729,
+    "pause_seconds": 12.228,
+    "recorded_context_tokens": 355157
+  },
+  {
+    "round_pk": 1735,
+    "pause_seconds": 438.286,
+    "recorded_context_tokens": 60962
+  },
+  {
+    "round_pk": 108168,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 194139
+  },
+  {
+    "round_pk": 306123,
+    "pause_seconds": 18.67,
+    "recorded_context_tokens": 141907
+  },
+  {
+    "round_pk": 266720,
+    "pause_seconds": 208.107,
+    "recorded_context_tokens": 90459
+  },
+  {
+    "round_pk": 335319,
+    "pause_seconds": 40.134,
+    "recorded_context_tokens": 173790
+  },
+  {
+    "round_pk": 252412,
+    "pause_seconds": 30.211,
+    "recorded_context_tokens": 104183
+  },
+  {
+    "round_pk": 232355,
+    "pause_seconds": 30.006,
+    "recorded_context_tokens": 36594
+  },
+  {
+    "round_pk": 207846,
+    "pause_seconds": 17.148,
+    "recorded_context_tokens": 23987
+  },
+  {
+    "round_pk": 350879,
+    "pause_seconds": 10.002,
+    "recorded_context_tokens": 123875
+  },
+  {
+    "round_pk": 106663,
+    "pause_seconds": 10.189,
+    "recorded_context_tokens": 68787
+  },
+  {
+    "round_pk": 97024,
+    "pause_seconds": 10.011,
+    "recorded_context_tokens": 170511
+  },
+  {
+    "round_pk": 267189,
+    "pause_seconds": 225.918,
+    "recorded_context_tokens": 115650
+  },
+  {
+    "round_pk": 289874,
+    "pause_seconds": 30.026,
+    "recorded_context_tokens": 163712
+  },
+  {
+    "round_pk": 274324,
+    "pause_seconds": 12.917,
+    "recorded_context_tokens": 880668
+  },
+  {
+    "round_pk": 350434,
+    "pause_seconds": 15.011,
+    "recorded_context_tokens": 80185
+  },
+  {
+    "round_pk": 115394,
+    "pause_seconds": 23.474,
+    "recorded_context_tokens": 104090
+  },
+  {
+    "round_pk": 74272,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 224934
+  },
+  {
+    "round_pk": 326220,
+    "pause_seconds": 60.009,
+    "recorded_context_tokens": 207035
+  },
+  {
+    "round_pk": 304479,
+    "pause_seconds": 60.005,
+    "recorded_context_tokens": 114672
+  },
+  {
+    "round_pk": 158924,
+    "pause_seconds": 15.022,
+    "recorded_context_tokens": 137271
+  },
+  {
+    "round_pk": 147502,
+    "pause_seconds": 30.018,
+    "recorded_context_tokens": 216771
+  },
+  {
+    "round_pk": 170191,
+    "pause_seconds": 30.016,
+    "recorded_context_tokens": 39805
+  },
+  {
+    "round_pk": 297333,
+    "pause_seconds": 10.012,
+    "recorded_context_tokens": 103884
+  },
+  {
+    "round_pk": 289776,
+    "pause_seconds": 30.021,
+    "recorded_context_tokens": 42461
+  },
+  {
+    "round_pk": 901,
+    "pause_seconds": 10.445,
+    "recorded_context_tokens": 170466
+  },
+  {
+    "round_pk": 337098,
+    "pause_seconds": 10.012,
+    "recorded_context_tokens": 96912
+  },
+  {
+    "round_pk": 279244,
+    "pause_seconds": 610.991,
+    "recorded_context_tokens": 42916
+  },
+  {
+    "round_pk": 123560,
+    "pause_seconds": 120.002,
+    "recorded_context_tokens": 74058
+  },
+  {
+    "round_pk": 334063,
+    "pause_seconds": 31.245,
+    "recorded_context_tokens": 201381
+  },
+  {
+    "round_pk": 341380,
+    "pause_seconds": 15.661,
+    "recorded_context_tokens": 190664
+  },
+  {
+    "round_pk": 64773,
+    "pause_seconds": 10.002,
+    "recorded_context_tokens": 186969
+  },
+  {
+    "round_pk": 184562,
+    "pause_seconds": 145.073,
+    "recorded_context_tokens": 223984
+  },
+  {
+    "round_pk": 39159,
+    "pause_seconds": 33.44,
+    "recorded_context_tokens": 45453
+  },
+  {
+    "round_pk": 48705,
+    "pause_seconds": 13.62,
+    "recorded_context_tokens": 443691
+  },
+  {
+    "round_pk": 15708,
+    "pause_seconds": 17.083,
+    "recorded_context_tokens": 319539
+  },
+  {
+    "round_pk": 191088,
+    "pause_seconds": 14.524,
+    "recorded_context_tokens": 432786
+  },
+  {
+    "round_pk": 214908,
+    "pause_seconds": 10.028,
+    "recorded_context_tokens": 113275
+  },
+  {
+    "round_pk": 62480,
+    "pause_seconds": 267.846,
+    "recorded_context_tokens": 188928
+  },
+  {
+    "round_pk": 62131,
+    "pause_seconds": 300.002,
+    "recorded_context_tokens": 202164
+  },
+  {
+    "round_pk": 280055,
+    "pause_seconds": 17.095,
+    "recorded_context_tokens": 475480
+  },
+  {
+    "round_pk": 24331,
+    "pause_seconds": 263.573,
+    "recorded_context_tokens": 83636
+  },
+  {
+    "round_pk": 224692,
+    "pause_seconds": 15.444,
+    "recorded_context_tokens": 36038
+  },
+  {
+    "round_pk": 276799,
+    "pause_seconds": 54.409,
+    "recorded_context_tokens": 36950
+  },
+  {
+    "round_pk": 276449,
+    "pause_seconds": 101.1,
+    "recorded_context_tokens": 39575
+  },
+  {
+    "round_pk": 153147,
+    "pause_seconds": 15.124,
+    "recorded_context_tokens": 228784
+  },
+  {
+    "round_pk": 118550,
+    "pause_seconds": 10.001,
+    "recorded_context_tokens": 68051
+  },
+  {
+    "round_pk": 330656,
+    "pause_seconds": 12.771,
+    "recorded_context_tokens": 142619
+  },
+  {
+    "round_pk": 56706,
+    "pause_seconds": 30.059,
+    "recorded_context_tokens": 203702
+  },
+  {
+    "round_pk": 79337,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 140747
+  },
+  {
+    "round_pk": 216322,
+    "pause_seconds": 56.47,
+    "recorded_context_tokens": 122464
+  },
+  {
+    "round_pk": 235539,
+    "pause_seconds": 70.285,
+    "recorded_context_tokens": 87487
+  },
+  {
+    "round_pk": 80026,
+    "pause_seconds": 60.007,
+    "recorded_context_tokens": 129284
+  },
+  {
+    "round_pk": 295229,
+    "pause_seconds": 35.007,
+    "recorded_context_tokens": 197429
+  },
+  {
+    "round_pk": 122643,
+    "pause_seconds": 10.001,
+    "recorded_context_tokens": 161889
+  },
+  {
+    "round_pk": 60674,
+    "pause_seconds": 30.003,
+    "recorded_context_tokens": 237038
+  },
+  {
+    "round_pk": 60063,
+    "pause_seconds": 60.002,
+    "recorded_context_tokens": 120171
+  },
+  {
+    "round_pk": 249453,
+    "pause_seconds": 27.522,
+    "recorded_context_tokens": 140993
+  },
+  {
+    "round_pk": 318557,
+    "pause_seconds": 18.973,
+    "recorded_context_tokens": 113701
+  },
+  {
+    "round_pk": 247217,
+    "pause_seconds": 122.604,
+    "recorded_context_tokens": 88711
+  },
+  {
+    "round_pk": 296586,
+    "pause_seconds": 110.002,
+    "recorded_context_tokens": 93653
+  },
+  {
+    "round_pk": 134983,
+    "pause_seconds": 23.706,
+    "recorded_context_tokens": 85618
+  },
+  {
+    "round_pk": 59267,
+    "pause_seconds": 30.057,
+    "recorded_context_tokens": 161989
+  },
+  {
+    "round_pk": 351781,
+    "pause_seconds": 60.008,
+    "recorded_context_tokens": 70540
+  },
+  {
+    "round_pk": 10407,
+    "pause_seconds": 600.611,
+    "recorded_context_tokens": 67589
+  },
+  {
+    "round_pk": 324916,
+    "pause_seconds": 113.462,
+    "recorded_context_tokens": 145685
+  },
+  {
+    "round_pk": 4843,
+    "pause_seconds": 282.773,
+    "recorded_context_tokens": 292011
+  },
+  {
+    "round_pk": 133647,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 46165
+  },
+  {
+    "round_pk": 96042,
+    "pause_seconds": 30.041,
+    "recorded_context_tokens": 18890
+  },
+  {
+    "round_pk": 108128,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 169946
+  },
+  {
+    "round_pk": 1702,
+    "pause_seconds": 362.961,
+    "recorded_context_tokens": 29185
+  },
+  {
+    "round_pk": 337434,
+    "pause_seconds": 11.972,
+    "recorded_context_tokens": 80612
+  },
+  {
+    "round_pk": 105919,
+    "pause_seconds": 11.189,
+    "recorded_context_tokens": 226009
+  },
+  {
+    "round_pk": 295226,
+    "pause_seconds": 35.013,
+    "recorded_context_tokens": 196054
+  },
+  {
+    "round_pk": 347085,
+    "pause_seconds": 53.088,
+    "recorded_context_tokens": 61611
+  },
+  {
+    "round_pk": 106505,
+    "pause_seconds": 120.001,
+    "recorded_context_tokens": 63871
+  },
+  {
+    "round_pk": 321686,
+    "pause_seconds": 19.279,
+    "recorded_context_tokens": 155806
+  },
+  {
+    "round_pk": 21325,
+    "pause_seconds": 119.751,
+    "recorded_context_tokens": 117707
+  },
+  {
+    "round_pk": 281083,
+    "pause_seconds": 31.14,
+    "recorded_context_tokens": 150275
+  },
+  {
+    "round_pk": 28489,
+    "pause_seconds": 20.736,
+    "recorded_context_tokens": 129702
+  },
+  {
+    "round_pk": 185224,
+    "pause_seconds": 36.852,
+    "recorded_context_tokens": 265347
+  },
+  {
+    "round_pk": 97008,
+    "pause_seconds": 20.01,
+    "recorded_context_tokens": 167916
+  },
+  {
+    "round_pk": 96733,
+    "pause_seconds": 10.059,
+    "recorded_context_tokens": 83762
+  },
+  {
+    "round_pk": 324261,
+    "pause_seconds": 30.003,
+    "recorded_context_tokens": 60110
+  },
+  {
+    "round_pk": 311515,
+    "pause_seconds": 30.007,
+    "recorded_context_tokens": 55351
+  },
+  {
+    "round_pk": 196934,
+    "pause_seconds": 12.228,
+    "recorded_context_tokens": 103627
+  },
+  {
+    "round_pk": 213471,
+    "pause_seconds": 28.792,
+    "recorded_context_tokens": 37455
+  },
+  {
+    "round_pk": 341241,
+    "pause_seconds": 38.058,
+    "recorded_context_tokens": 126304
+  },
+  {
+    "round_pk": 301343,
+    "pause_seconds": 15.004,
+    "recorded_context_tokens": 210898
+  },
+  {
+    "round_pk": 281290,
+    "pause_seconds": 120.318,
+    "recorded_context_tokens": 151160
+  },
+  {
+    "round_pk": 104989,
+    "pause_seconds": 300.001,
+    "recorded_context_tokens": 151364
+  },
+  {
+    "round_pk": 97055,
+    "pause_seconds": 10.011,
+    "recorded_context_tokens": 177549
+  },
+  {
+    "round_pk": 74256,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 186820
+  },
+  {
+    "round_pk": 292125,
+    "pause_seconds": 10.051,
+    "recorded_context_tokens": 136381
+  },
+  {
+    "round_pk": 224941,
+    "pause_seconds": 142.146,
+    "recorded_context_tokens": 98844
+  },
+  {
+    "round_pk": 354780,
+    "pause_seconds": 60.006,
+    "recorded_context_tokens": 67528
+  },
+  {
+    "round_pk": 73129,
+    "pause_seconds": 60.002,
+    "recorded_context_tokens": 153071
+  },
+  {
+    "round_pk": 15565,
+    "pause_seconds": 31.601,
+    "recorded_context_tokens": 375248
+  },
+  {
+    "round_pk": 26182,
+    "pause_seconds": 25.32,
+    "recorded_context_tokens": 158982
+  },
+  {
+    "round_pk": 290878,
+    "pause_seconds": 40.053,
+    "recorded_context_tokens": 135625
+  },
+  {
+    "round_pk": 39077,
+    "pause_seconds": 18.653,
+    "recorded_context_tokens": 39228
+  },
+  {
+    "round_pk": 354217,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 45781
+  },
+  {
+    "round_pk": 33951,
+    "pause_seconds": 36.295,
+    "recorded_context_tokens": 157972
+  },
+  {
+    "round_pk": 65075,
+    "pause_seconds": 30.001,
+    "recorded_context_tokens": 92044
+  },
+  {
+    "round_pk": 297968,
+    "pause_seconds": 100.004,
+    "recorded_context_tokens": 127918
+  },
+  {
+    "round_pk": 118924,
+    "pause_seconds": 10.004,
+    "recorded_context_tokens": 207849
+  },
+  {
+    "round_pk": 849,
+    "pause_seconds": 58.7,
+    "recorded_context_tokens": 119479
+  },
+  {
+    "round_pk": 335318,
+    "pause_seconds": 30.004,
+    "recorded_context_tokens": 173646
+  },
+  {
+    "round_pk": 119600,
+    "pause_seconds": 60.001,
+    "recorded_context_tokens": 104300
+  },
+  {
+    "round_pk": 108156,
+    "pause_seconds": 30.01,
+    "recorded_context_tokens": 188955
+  },
+  {
+    "round_pk": 119,
+    "pause_seconds": 18.707,
+    "recorded_context_tokens": 170816
+  },
+  {
+    "round_pk": 314528,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 93396
+  },
+  {
+    "round_pk": 273206,
+    "pause_seconds": 46.707,
+    "recorded_context_tokens": 21961
+  },
+  {
+    "round_pk": 215742,
+    "pause_seconds": 52.394,
+    "recorded_context_tokens": 172291
+  },
+  {
+    "round_pk": 246535,
+    "pause_seconds": 24.24,
+    "recorded_context_tokens": 88707
+  },
+  {
+    "round_pk": 108001,
+    "pause_seconds": 10.182,
+    "recorded_context_tokens": 179163
+  },
+  {
+    "round_pk": 97065,
+    "pause_seconds": 10.002,
+    "recorded_context_tokens": 179486
+  },
+  {
+    "round_pk": 93886,
+    "pause_seconds": 30.045,
+    "recorded_context_tokens": 68764
+  },
+  {
+    "round_pk": 311796,
+    "pause_seconds": 30.005,
+    "recorded_context_tokens": 48108
+  },
+  {
+    "round_pk": 237820,
+    "pause_seconds": 123.723,
+    "recorded_context_tokens": 125166
+  },
+  {
+    "round_pk": 192352,
+    "pause_seconds": 80.935,
+    "recorded_context_tokens": 116981
+  },
+  {
+    "round_pk": 24090,
+    "pause_seconds": 34.869,
+    "recorded_context_tokens": 171858
+  },
+  {
+    "round_pk": 238974,
+    "pause_seconds": 215.552,
+    "recorded_context_tokens": 203220
+  },
+  {
+    "round_pk": 296264,
+    "pause_seconds": 35.012,
+    "recorded_context_tokens": 119625
+  },
+  {
+    "round_pk": 218403,
+    "pause_seconds": 44.38,
+    "recorded_context_tokens": 204900
+  },
+  {
+    "round_pk": 144491,
+    "pause_seconds": 30.002,
+    "recorded_context_tokens": 129091
+  },
+  {
+    "round_pk": 147496,
+    "pause_seconds": 30.018,
+    "recorded_context_tokens": 201253
+  },
+  {
+    "round_pk": 333853,
+    "pause_seconds": 17.619,
+    "recorded_context_tokens": 153875
+  },
+  {
+    "round_pk": 96629,
+    "pause_seconds": 10.051,
+    "recorded_context_tokens": 59624
+  },
+  {
+    "round_pk": 256642,
+    "pause_seconds": 30.255,
+    "recorded_context_tokens": 332653
+  },
+  {
+    "round_pk": 134335,
+    "pause_seconds": 13.277,
+    "recorded_context_tokens": 161502
+  },
+  {
+    "round_pk": 70765,
+    "pause_seconds": 36.291,
+    "recorded_context_tokens": 178562
+  },
+  {
+    "round_pk": 1167,
+    "pause_seconds": 10.445,
+    "recorded_context_tokens": 170466
+  },
+  {
+    "round_pk": 119107,
+    "pause_seconds": 60.003,
+    "recorded_context_tokens": 129465
+  },
+  {
+    "round_pk": 40636,
+    "pause_seconds": 13.594,
+    "recorded_context_tokens": 487670
+  },
+  {
+    "round_pk": 79255,
+    "pause_seconds": 236.321,
+    "recorded_context_tokens": 194559
+  },
+  {
+    "round_pk": 317300,
+    "pause_seconds": 60.017,
+    "recorded_context_tokens": 124597
+  },
+  {
+    "round_pk": 335802,
+    "pause_seconds": 60.007,
+    "recorded_context_tokens": 116817
+  },
+  {
+    "round_pk": 173091,
+    "pause_seconds": 20.063,
+    "recorded_context_tokens": 128482
+  }
+]

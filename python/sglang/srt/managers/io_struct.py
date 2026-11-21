@@ -2512,6 +2512,17 @@ class CloseSessionReqInput(BaseReq, kw_only=True):
     session_id: str
 
 
+class UpdateSessionRetentionReqInput(BaseReq, kw_only=True):
+    """Set a tool-wait retention hint, or clear it when values are omitted."""
+
+    session_id: str
+    expected_resume_seconds: Optional[float] = None
+    recompute_tokens: Optional[int] = None
+    # "exp" decays value while the tool runs; "remaining" grows it as the
+    # expected return approaches. None means "exp".
+    score_mode: Optional[str] = None
+
+
 class ReleaseUocrDocReqInput(BaseReq, kw_only=True):
     """Free the KV a split document retained for its next window."""
 

@@ -776,6 +776,9 @@ class Envs:
     SGLANG_OPT_UNIFIED_CACHE_FREE_OUT_OF_WINDOW_SLOTS = EnvBool(True)
     # Decode batches between SWA out-of-window evictions.
     SGLANG_SWA_EVICTION_INTERVAL = EnvInt(128)
+    # Ablation: rank a shared radix node by its best waiting session's
+    # retention score instead of the sum over all sessions that cover it.
+    SGLANG_USE_RETENTION_MAX_AGGREGATION = EnvBool(False)
     # The tree-core registry falls back to Python for:
     # - Session-aware caching.
     # - C128 or other unsupported components.

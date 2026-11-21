@@ -1,0 +1,20 @@
+{
+  "database": "trace/syfi_coding_trace.duckdb",
+  "excluded_human_tools": [
+    "askuserquestion",
+    "request_user_input"
+  ],
+  "kv_memory_time_proxy": "(input_tokens_total + output_tokens) * pause_seconds",
+  "long_pause_count_pct": 11.342119393705312,
+  "long_pause_kv_memory_time_pct": 92.3837780238722,
+  "long_pause_time_pct": 91.43097617246569,
+  "long_pauses": 36120,
+  "long_threshold_seconds": 10.0,
+  "maximum_pause_seconds": 3600.0,
+  "pause_definition": "earliest tool emission to latest tool result in one LLM round",
+  "pause_p50_s": 0.24,
+  "pause_p90_s": 11.662400000000023,
+  "pause_p99_s": 194.97063999999932,
+  "pauses": 318459,
+  "positive_pauses": 308278
+}

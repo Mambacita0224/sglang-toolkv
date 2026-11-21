@@ -78,6 +78,7 @@ from sglang.srt.managers.io_struct import (
     SlowDownReqOutput,
     UnloadLoRAAdapterReqInput,
     UnloadLoRAAdapterReqOutput,
+    UpdateSessionRetentionReqInput,
     UpdateWeightsFromDistributedReqInput,
     UpdateWeightsFromDistributedReqOutput,
     UpdateWeightsFromIPCReqInput,
@@ -91,6 +92,7 @@ from sglang.srt.managers.load_snapshot import LoadSnapshot
 from sglang.srt.runtime_context import (
     get_disagg,
     get_lora,
+    get_memory,
     get_parallel,
     get_serving,
     get_spec,
@@ -1061,6 +1063,29 @@ class TokenizerControlMixin:
         obj: CloseSessionReqInput,
         request: Optional[fastapi.Request] = None,
     ):
+        await self._async_dispatch_to_scheduler(obj)
+
+    async def update_session_retention(
+        self: TokenizerManager,
+        obj: UpdateSessionRetentionReqInput,
+        request: Optional[fastapi.Request] = None,
+    ):
+        if not get_memory().enable_session_radix_cache:
+            raise ValueError(
+                "Session retention hints require --enable-session-radix-cache"
+            )
+        has_resume = obj.expected_resume_seconds is not None
+        has_tokens = obj.recompute_tokens is not None
+        if has_resume != has_tokens:
+            raise ValueError(
+                "expected_resume_seconds and recompute_tokens must be set together"
+            )
+        if has_resume and obj.expected_resume_seconds <= 0:
+            raise ValueError("expected_resume_seconds must be greater than 0")
+        if has_tokens and obj.recompute_tokens < 0:
+            raise ValueError("recompute_tokens must be non-negative")
+        if obj.score_mode not in (None, "exp", "remaining"):
+            raise ValueError("score_mode must be 'exp' or 'remaining'")
         await self._async_dispatch_to_scheduler(obj)
 
     def release_uocr_doc(self: TokenizerManager, doc_id: str) -> None:

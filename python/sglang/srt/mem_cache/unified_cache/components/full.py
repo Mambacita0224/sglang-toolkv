@@ -56,6 +56,7 @@ class FullComponent(TreeComponent):
             if cache.enable_session_radix_cache
             else None
         )
+        self._session_retention_scores = {}
 
     def _ensure_eviction_strategy(self) -> None:
         if self.session_ref_eviction_strategy is None:
@@ -202,10 +203,20 @@ class FullComponent(TreeComponent):
 
     def _session_ref_eviction_strategy(self, node: UnifiedTreeNode):
         ref = self.session_ref(node)
-        return ref > 0, ref, self.tree_core.eviction_strategy.get_priority(node)
+        return (
+            ref > 0,
+            self._session_retention_scores.get(node, 0.0),
+            ref,
+            self.tree_core.eviction_strategy.get_priority(node),
+        )
 
     def _evict_device_start(self, request_cnt: int) -> None:
         self._ensure_eviction_strategy()
+        self._session_retention_scores = (
+            self.cache.session_refs.build_retention_scores(self)
+            if self.cache.enable_session_radix_cache
+            else {}
+        )
         self._evict_device_request_cnt = request_cnt
         self._evict_device_last_node = None
         self._evict_device_heap = [
@@ -244,6 +255,7 @@ class FullComponent(TreeComponent):
     def _evict_device_end(self) -> None:
         self._evict_device_heap = []
         self._evict_device_last_node = None
+        self._session_retention_scores = {}
 
     def drive_host_eviction(
         self,
@@ -255,6 +267,11 @@ class FullComponent(TreeComponent):
     ) -> None:
         """Evict host leaves to free KV host pool space."""
         self._ensure_eviction_strategy()
+        self._session_retention_scores = (
+            self.cache.session_refs.build_retention_scores(self)
+            if self.cache.enable_session_radix_cache
+            else {}
+        )
         heap = [
             (self.session_ref_eviction_strategy(n), n)
             for n in self.tree_core.evictable_host_leaves
@@ -276,6 +293,7 @@ class FullComponent(TreeComponent):
                     heap,
                     (self.session_ref_eviction_strategy(x.parent), x.parent),
                 )
+        self._session_retention_scores = {}
 
     def acquire_component_lock(
         self,

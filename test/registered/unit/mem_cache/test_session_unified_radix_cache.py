@@ -21,6 +21,7 @@ from sglang.srt.mem_cache.cache_init_params import CacheInitParams
 from sglang.srt.mem_cache.memory_pool import MHATokenToKVPool, ReqToTokenPool
 from sglang.srt.mem_cache.radix_cache import RadixKey
 from sglang.srt.mem_cache.unified_cache.components import ComponentType
+from sglang.srt.mem_cache.unified_cache.session_ref_tracker import SessionRetentionHint
 from sglang.srt.mem_cache.unified_cache.unified_tree_core import UnifiedTreeCore
 from sglang.srt.mem_cache.unified_radix_cache import UnifiedRadixCache
 from sglang.test.test_utils import CustomTestCase
@@ -149,6 +150,98 @@ class TestSessionUnifiedRadixCache(CustomTestCase):
         self.assertEqual(match_len(self.cache, [7, 8, 9]), 0)
         self.assertEqual(match_len(self.cache, [1, 2, 3, 4]), 4)
         self.assertEqual(self.full.session_ref(referenced), 1)
+
+    def test_tool_retention_hint_orders_referenced_sessions(self):
+        insert(self.cache, [1, 2, 3])
+        insert(self.cache, [7, 8, 9])
+        register(self.cache, [1, 2, 3], "slow-low-value")
+        register(self.cache, [7, 8, 9], "soon-high-value")
+        self.cache.update_session_retention("slow-low-value", 30.0, 3)
+        self.cache.update_session_retention("soon-high-value", 1.0, 3000)
+
+        self.cache.evict(EvictParams(num_tokens=3))
+
+        self.assertEqual(match_len(self.cache, [1, 2, 3]), 0)
+        self.assertEqual(match_len(self.cache, [7, 8, 9]), 3)
+
+    def test_retention_hint_clear_restores_default_ordering(self):
+        insert(self.cache, [1, 2, 3])
+        register(self.cache, [1, 2, 3], "s1")
+        self.cache.update_session_retention("s1", 1.0, 3000)
+        self.assertTrue(self.cache.session_refs._retention_hints)
+
+        self.cache.update_session_retention("s1", None, None)
+
+        self.assertFalse(self.cache.session_refs._retention_hints)
+
+    def test_remaining_score_grows_toward_expected_return(self):
+        exp_hint = SessionRetentionHint(
+            expected_resume_seconds=10.0, recompute_tokens=1000, created_at=0.0
+        )
+        remaining_hint = SessionRetentionHint(
+            expected_resume_seconds=10.0,
+            recompute_tokens=1000,
+            created_at=0.0,
+            score_mode="remaining",
+        )
+
+        self.assertAlmostEqual(exp_hint.score(0.0), remaining_hint.score(0.0))
+        self.assertLess(exp_hint.score(8.0), exp_hint.score(0.0))
+        self.assertAlmostEqual(remaining_hint.score(8.0), 500.0)
+        # Overdue tools are capped at the 5% floor instead of diverging.
+        self.assertAlmostEqual(remaining_hint.score(30.0), 2000.0)
+
+    def test_remaining_mode_keeps_session_about_to_return(self):
+        insert(self.cache, [1, 2, 3])
+        insert(self.cache, [7, 8, 9])
+        register(self.cache, [1, 2, 3], "fresh-long-wait")
+        register(self.cache, [7, 8, 9], "almost-back")
+        self.cache.update_session_retention(
+            "fresh-long-wait", 100.0, 3000, score_mode="remaining"
+        )
+        self.cache.update_session_retention(
+            "almost-back", 100.0, 3000, score_mode="remaining"
+        )
+        tracker = self.cache.session_refs
+        hint = tracker._retention_hints["almost-back"]
+        tracker._retention_hints["almost-back"] = SessionRetentionHint(
+            expected_resume_seconds=hint.expected_resume_seconds,
+            recompute_tokens=hint.recompute_tokens,
+            created_at=hint.created_at - 90.0,
+            score_mode="remaining",
+        )
+
+        self.cache.evict(EvictParams(num_tokens=3))
+
+        self.assertEqual(match_len(self.cache, [1, 2, 3]), 0)
+        self.assertEqual(match_len(self.cache, [7, 8, 9]), 3)
+
+    def test_shared_prefix_score_sums_sessions_unless_max_ablation(self):
+        insert(self.cache, [1, 2, 3, 4, 5])
+        insert(self.cache, [1, 2, 3, 6, 7])
+        register(self.cache, [1, 2, 3, 4, 5], "a")
+        register(self.cache, [1, 2, 3, 6, 7], "b")
+        self.cache.update_session_retention("a", 1.0, 100)
+        self.cache.update_session_retention("b", 1.0, 300)
+        shared = self.cache.tree_core.node_by_id(
+            self.cache.match_prefix(
+                MatchPrefixParams(key=RadixKey(array("q", [1, 2, 3])))
+            ).last_device_node
+        )
+        tracker = self.cache.session_refs
+
+        summed = tracker.build_retention_scores(self.full)
+        with envs.SGLANG_USE_RETENTION_MAX_AGGREGATION.override(True):
+            maxed = tracker.build_retention_scores(self.full)
+
+        self.assertAlmostEqual(summed[shared], 400.0, delta=1.0)
+        self.assertAlmostEqual(maxed[shared], 300.0, delta=1.0)
+
+    def test_invalid_score_mode_is_rejected(self):
+        insert(self.cache, [1, 2, 3])
+        register(self.cache, [1, 2, 3], "s1")
+        with self.assertRaises(ValueError):
+            self.cache.update_session_retention("s1", 1.0, 10, score_mode="bogus")
 
 
 if __name__ == "__main__":

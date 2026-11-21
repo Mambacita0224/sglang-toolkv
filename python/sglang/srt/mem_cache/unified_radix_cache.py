@@ -4178,6 +4178,21 @@ class UnifiedRadixCache(BasePrefixCache):
     def release_radix_session(self, session_id: str) -> int:
         return self.session_refs.release_radix_session(session_id)
 
+    def update_session_retention(
+        self,
+        session_id: str,
+        expected_resume_seconds: Optional[float],
+        recompute_tokens: Optional[int],
+        *,
+        score_mode: str = "exp",
+    ) -> None:
+        self.session_refs.update_retention_hint(
+            session_id,
+            expected_resume_seconds,
+            recompute_tokens,
+            score_mode=score_mode,
+        )
+
     # ---- Streaming session API (delegates to self.session) ----
 
     def release_session(self, session_id: str) -> None:

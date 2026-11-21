@@ -201,6 +201,7 @@ from sglang.srt.managers.io_struct import (
     TokenizedGenerateReqInput,
     UnloadLoRAAdapterReqInput,
     UnloadLoRAAdapterReqOutput,
+    UpdateSessionRetentionReqInput,
     UpdateWeightFromDiskReqInput,
     UpdateWeightsFromDistributedReqInput,
     UpdateWeightsFromIPCReqInput,
@@ -1911,6 +1912,7 @@ class Scheduler(
                 (AbortReq, self.abort_request),
                 (OpenSessionReqInput, self.open_session),
                 (CloseSessionReqInput, self.close_session),
+                (UpdateSessionRetentionReqInput, self.update_session_retention),
                 (ReleaseUocrDocReqInput, self.release_uocr_doc),
                 (
                     UpdateWeightFromDiskReqInput,
@@ -6444,6 +6446,19 @@ class Scheduler(
             or not self.enable_session_radix_cache
         ):
             self.session_controller.close(recv_req)
+
+    def update_session_retention(self, recv_req: UpdateSessionRetentionReqInput):
+        if not self.enable_session_radix_cache:
+            logger.warning(
+                "Ignoring session retention hint because session radix cache is disabled"
+            )
+            return
+        self.tree_cache.update_session_retention(
+            recv_req.session_id,
+            recv_req.expected_resume_seconds,
+            recv_req.recompute_tokens,
+            score_mode=recv_req.score_mode or "exp",
+        )
 
     def release_uocr_doc(self, recv_req: ReleaseUocrDocReqInput):
         """Free the window a split document retained for its next window."""
