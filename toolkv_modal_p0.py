@@ -56,8 +56,11 @@ REPO_ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = REPO_ROOT / "toolkv_p0_results"
 
 POLICIES = ("lru", "tlru", "session_refs", "toolkv")
-HINT_MODES = ("oracle", "noisy", "predicted", "prior_p90", "constant")
-SCORE_MODES = ("exp", "remaining")
+HINT_MODES = (
+    "oracle", "noisy", "predicted", "prior_p90", "constant",
+    "lgbm_p50", "lgbm_p90", "tooldist_p50", "tooldist_p90",
+)
+SCORE_MODES = ("exp", "remaining", "survival")
 SEEDS = (1, 2, 3)
 
 image = (
@@ -262,6 +265,7 @@ def run_job(
     namespace: str,
     shared_prefix: str = "none",
     server_env: str = "",
+    quantiles_name: str = "",
 ) -> dict:
     environment = {**os.environ, "HF_HOME": HF_CACHE, "PYTHONPATH": f"{REMOTE_REPO}/python"}
     extra_env = dict(item.split("=", 1) for item in server_env.split(",") if item)
@@ -287,6 +291,8 @@ def run_job(
         replay += ["--hint-mode", job["hint_mode"], "--score-mode", job.get("score_mode", "exp")]
     if prior_name:
         replay += ["--latency-prior", f"benchmark/toolkv/{prior_name}"]
+    if quantiles_name:
+        replay += ["--phase-quantiles", f"benchmark/toolkv/{quantiles_name}"]
     try:
         wait_for_server(process)
         started = time.time()
@@ -349,6 +355,7 @@ def main(
     prior_name: str = "",
     shared_prefix: str = "none",
     server_env: str = "",
+    quantiles_name: str = "",
     skip_existing: bool = True,
     dry_run: bool = False,
 ) -> None:
@@ -375,7 +382,8 @@ def main(
     if dry_run or not selected:
         return
     arguments = [
-        (job, time_scale, trace_name, stagger_s, prior_name, namespace, shared_prefix, server_env)
+        (job, time_scale, trace_name, stagger_s, prior_name, namespace, shared_prefix, server_env,
+         quantiles_name)
         for job in selected
     ]
     for result in run_job.starmap(arguments, return_exceptions=True, order_outputs=False):

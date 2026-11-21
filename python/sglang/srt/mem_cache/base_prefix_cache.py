@@ -727,6 +727,7 @@ class BasePrefixCache(ABC, PrefixCacheTrait):
         recompute_tokens: Optional[int],
         *,
         score_mode: str = "exp",
+        resume_quantiles: Optional[list[list[float]]] = None,
     ) -> None:
         pass
 

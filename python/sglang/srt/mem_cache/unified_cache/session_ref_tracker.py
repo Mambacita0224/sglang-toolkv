@@ -28,6 +28,61 @@ logger = logging.getLogger(__name__)
 # out of this LRU after 8192 later closes, an extremely late finish can tag
 # again; explicit register_session clears the tombstone for intentional id reuse.
 _CLOSED_SESSION_TOMBSTONE_LIMIT = 8192
+SCORE_MODES = ("exp", "remaining", "survival")
+
+
+def expected_remaining_wait(
+    quantiles: tuple[tuple[float, float], ...], elapsed: float
+) -> float:
+    """E[T - elapsed | T > elapsed] for a wait T given as (probability, seconds) knots.
+
+    The CDF is piecewise linear through (0, 0) and the knots, with an
+    exponential tail past the last knot fitted to the last two knots, so a
+    heavy-tailed tool's expected remaining wait grows as it stays outstanding.
+    """
+    xs = [0.0] + [seconds for _, seconds in quantiles]
+    survival = [1.0] + [1.0 - p for p, _ in quantiles]
+    tail_s = survival[-1]
+    if len(xs) >= 3 and survival[-2] > tail_s > 0:
+        theta = max(xs[-1] - xs[-2], 1e-3) / math.log(survival[-2] / tail_s)
+    else:
+        theta = max(xs[-1], 1e-3)
+    if elapsed >= xs[-1]:
+        return theta
+    area = tail_s * theta
+    s_now = tail_s
+    for k in range(len(xs) - 1, 0, -1):
+        left, right = xs[k - 1], xs[k]
+        if right <= elapsed:
+            break
+        start = max(left, elapsed)
+        width = right - left
+        s_start = (
+            survival[k - 1] + (survival[k] - survival[k - 1]) * (start - left) / width
+            if width > 0
+            else survival[k]
+        )
+        area += (s_start + survival[k]) * (right - start) / 2
+        s_now = s_start
+    return area / max(s_now, 1e-9)
+
+
+def validate_resume_quantiles(
+    quantiles: Optional[list[list[float]]],
+) -> tuple[tuple[float, float], ...]:
+    """Knots must be strictly increasing in probability within (0, 1) and non-decreasing in seconds."""
+    if not quantiles:
+        return ()
+    knots = tuple((float(p), float(seconds)) for p, seconds in quantiles)
+    probabilities = [p for p, _ in knots]
+    seconds = [s for _, s in knots]
+    if not all(0.0 < p < 1.0 for p in probabilities):
+        raise ValueError("resume_quantiles probabilities must lie in (0, 1)")
+    if any(b <= a for a, b in zip(probabilities, probabilities[1:])):
+        raise ValueError("resume_quantiles probabilities must be strictly increasing")
+    if seconds[0] < 0 or any(b < a for a, b in zip(seconds, seconds[1:])):
+        raise ValueError("resume_quantiles seconds must be non-negative and non-decreasing")
+    return knots
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -43,10 +98,14 @@ class SessionRetentionHint:
     recompute_tokens: int
     created_at: float
     score_mode: str = "exp"
+    resume_quantiles: tuple[tuple[float, float], ...] = ()
 
     def score(self, now: float) -> float:
         elapsed = max(now - self.created_at, 0.0)
         expected = self.expected_resume_seconds
+        if self.score_mode == "survival":
+            remaining = expected_remaining_wait(self.resume_quantiles, elapsed)
+            return self.recompute_tokens / max(remaining, 1e-3)
         if self.score_mode == "remaining":
             # Floor at 5% of the estimate so an overdue tool stays finite and
             # keeps its rank instead of overtaking every on-time session.
@@ -155,6 +214,7 @@ class UnifiedSessionRefTracker:
         recompute_tokens: Optional[int],
         *,
         score_mode: str = "exp",
+        resume_quantiles: Optional[list[list[float]]] = None,
     ) -> None:
         """Set or clear the hint used to rank referenced session KV.
 
@@ -171,13 +231,17 @@ class UnifiedSessionRefTracker:
             raise ValueError("expected_resume_seconds must be greater than 0")
         if recompute_tokens < 0:
             raise ValueError("recompute_tokens must be non-negative")
-        if score_mode not in ("exp", "remaining"):
-            raise ValueError("score_mode must be 'exp' or 'remaining'")
+        if score_mode not in SCORE_MODES:
+            raise ValueError(f"score_mode must be one of {SCORE_MODES}")
+        knots = validate_resume_quantiles(resume_quantiles)
+        if score_mode == "survival" and not knots:
+            raise ValueError("score_mode 'survival' needs resume_quantiles")
         self._retention_hints[session_id] = SessionRetentionHint(
             expected_resume_seconds=expected_resume_seconds,
             recompute_tokens=recompute_tokens,
             created_at=time.monotonic(),
             score_mode=score_mode,
+            resume_quantiles=knots,
         )
 
     def build_retention_scores(self, component: TreeComponent) -> dict[object, float]:

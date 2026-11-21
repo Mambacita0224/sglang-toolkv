@@ -4,6 +4,7 @@ from sglang.test.ci.ci_register import register_cpu_ci
 
 register_cpu_ci(est_time=12, suite="base-a-test-cpu")
 
+import math
 import unittest
 from array import array
 from types import SimpleNamespace
@@ -21,7 +22,10 @@ from sglang.srt.mem_cache.cache_init_params import CacheInitParams
 from sglang.srt.mem_cache.memory_pool import MHATokenToKVPool, ReqToTokenPool
 from sglang.srt.mem_cache.radix_cache import RadixKey
 from sglang.srt.mem_cache.unified_cache.components import ComponentType
-from sglang.srt.mem_cache.unified_cache.session_ref_tracker import SessionRetentionHint
+from sglang.srt.mem_cache.unified_cache.session_ref_tracker import (
+    SessionRetentionHint,
+    expected_remaining_wait,
+)
 from sglang.srt.mem_cache.unified_cache.unified_tree_core import UnifiedTreeCore
 from sglang.srt.mem_cache.unified_radix_cache import UnifiedRadixCache
 from sglang.test.test_utils import CustomTestCase
@@ -236,6 +240,57 @@ class TestSessionUnifiedRadixCache(CustomTestCase):
 
         self.assertAlmostEqual(summed[shared], 400.0, delta=1.0)
         self.assertAlmostEqual(maxed[shared], 300.0, delta=1.0)
+
+    def test_expected_remaining_wait_tracks_tail_shape(self):
+        # Exponential waits are memoryless: remaining wait stays near the mean.
+        memoryless = tuple(
+            (p, -10.0 * math.log(1.0 - p)) for p in (0.1, 0.25, 0.5, 0.75, 0.9)
+        )
+        for elapsed in (0.0, 5.0, 30.0):
+            self.assertAlmostEqual(
+                expected_remaining_wait(memoryless, elapsed), 10.0, delta=0.5
+            )
+        # Heavy-tailed waits: the longer a tool has run, the longer it will run.
+        heavy = ((0.1, 0.2), (0.25, 0.5), (0.5, 2.0), (0.75, 20.0), (0.9, 120.0))
+        waits = [expected_remaining_wait(heavy, t) for t in (0.0, 1.0, 5.0, 30.0)]
+        self.assertEqual(waits, sorted(waits))
+        self.assertGreater(waits[-1], 2 * waits[0])
+
+    def test_survival_mode_demotes_long_outstanding_heavy_tail_session(self):
+        heavy = [[0.1, 0.2], [0.25, 0.5], [0.5, 2.0], [0.75, 20.0], [0.9, 120.0]]
+        insert(self.cache, [1, 2, 3])
+        insert(self.cache, [7, 8, 9])
+        register(self.cache, [1, 2, 3], "just-started")
+        register(self.cache, [7, 8, 9], "running-long")
+        for session_id in ("just-started", "running-long"):
+            self.cache.update_session_retention(
+                session_id, 2.0, 3000, score_mode="survival", resume_quantiles=heavy
+            )
+        tracker = self.cache.session_refs
+        hint = tracker._retention_hints["running-long"]
+        tracker._retention_hints["running-long"] = SessionRetentionHint(
+            expected_resume_seconds=hint.expected_resume_seconds,
+            recompute_tokens=hint.recompute_tokens,
+            created_at=hint.created_at - 60.0,
+            score_mode="survival",
+            resume_quantiles=hint.resume_quantiles,
+        )
+
+        self.cache.evict(EvictParams(num_tokens=3))
+
+        self.assertEqual(match_len(self.cache, [7, 8, 9]), 0)
+        self.assertEqual(match_len(self.cache, [1, 2, 3]), 3)
+
+    def test_survival_mode_requires_valid_quantiles(self):
+        insert(self.cache, [1, 2, 3])
+        register(self.cache, [1, 2, 3], "s1")
+        with self.assertRaises(ValueError):
+            self.cache.update_session_retention("s1", 1.0, 10, score_mode="survival")
+        with self.assertRaises(ValueError):
+            self.cache.update_session_retention(
+                "s1", 1.0, 10, score_mode="survival",
+                resume_quantiles=[[0.5, 2.0], [0.25, 1.0]],
+            )
 
     def test_invalid_score_mode_is_rejected(self):
         insert(self.cache, [1, 2, 3])

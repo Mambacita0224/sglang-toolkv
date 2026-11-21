@@ -4185,12 +4185,14 @@ class UnifiedRadixCache(BasePrefixCache):
         recompute_tokens: Optional[int],
         *,
         score_mode: str = "exp",
+        resume_quantiles: Optional[list[list[float]]] = None,
     ) -> None:
         self.session_refs.update_retention_hint(
             session_id,
             expected_resume_seconds,
             recompute_tokens,
             score_mode=score_mode,
+            resume_quantiles=resume_quantiles,
         )
 
     # ---- Streaming session API (delegates to self.session) ----

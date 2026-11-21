@@ -72,6 +72,8 @@ score = recompute_tokens / max(expected_resume_seconds - elapsed_wait,
                                0.05 * expected_resume_seconds)
 ```
 
+With `"score_mode": "survival"`, send the wait distribution instead of a single estimate as `"resume_quantiles": [[0.1, 0.5], [0.5, 4.0], [0.9, 60.0]]` (probability, seconds). SGLang ranks by `recompute_tokens / E[wait - elapsed | wait > elapsed]`, using a piecewise-linear CDF through the knots with an exponential tail, so a heavy-tailed tool that has already run long loses priority while a memoryless one keeps it. `expected_resume_seconds` is still required.
+
 The default is `"exp"`. Scores from sessions that share a prefix are added on that prefix, so shared-prefix fanout is included without a separate client hint. Lower-scored referenced Full-attention KV is evicted before higher-scored KV.
 
 Clear the hint immediately before resuming the model, or close the session when the task ends:

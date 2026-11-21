@@ -1591,17 +1591,20 @@ class Engine(EngineScoreMixin, EngineBase):
         expected_resume_seconds: Optional[float] = None,
         recompute_tokens: Optional[int] = None,
         score_mode: Optional[str] = None,
+        resume_quantiles: Optional[List[List[float]]] = None,
     ) -> None:
         """Set or clear a tool-aware KV retention hint for a session.
 
-        ``score_mode`` is ``"exp"`` (default) or ``"remaining"``; see the
-        session radix cache docs for the two formulas.
+        ``score_mode`` is ``"exp"`` (default), ``"remaining"`` or
+        ``"survival"``; the last needs ``resume_quantiles`` as
+        ``[[probability, seconds], ...]``. See the session radix cache docs.
         """
         obj = UpdateSessionRetentionReqInput(
             session_id=session_id,
             expected_resume_seconds=expected_resume_seconds,
             recompute_tokens=recompute_tokens,
             score_mode=score_mode,
+            resume_quantiles=resume_quantiles,
         )
         self.loop.run_until_complete(
             self.tokenizer_manager.update_session_retention(obj, None)

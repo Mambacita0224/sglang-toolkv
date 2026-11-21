@@ -149,7 +149,7 @@ async def simulate_tool_phase(tools: list[dict], time_scale: float) -> dict:
     }
 
 
-async def set_retention_hint(http, args, session_id, wait_s, recompute_tokens):
+async def set_retention_hint(http, args, session_id, wait_s, recompute_tokens, quantiles=None):
     await json_request(
         http,
         "POST",
@@ -159,6 +159,7 @@ async def set_retention_hint(http, args, session_id, wait_s, recompute_tokens):
             "expected_resume_seconds": max(wait_s, 0.001),
             "recompute_tokens": recompute_tokens,
             "score_mode": args.score_mode,
+            **({"resume_quantiles": quantiles} if quantiles else {}),
         },
     )
 
@@ -268,13 +269,14 @@ async def run_trajectory(
             should_hint = args.policy == "toolkv" and round_row["has_next_round"]
             hinted_wait_s = None
             if should_hint:
-                hinted_wait_s = hints.expected_wait_s(tools)
+                hinted_wait_s = hints.expected_wait_s(tools, round_row["round_pk"])
                 await set_retention_hint(
                     http,
                     args,
                     session_id,
                     hinted_wait_s,
                     len(previous_full),
+                    hints.wait_quantiles(round_row["round_pk"]),
                 )
             phase_start_s = time.perf_counter() - run_start
             phase = await simulate_tool_phase(tools, args.time_scale)
@@ -424,6 +426,7 @@ async def run(args):
             noise_sigma=args.noise_sigma,
             constant_s=args.constant_wait_s,
             prior_path=args.latency_prior,
+            phase_quantiles_path=args.phase_quantiles,
         )
         plan = arrival_plan(
             len(trajectories), seed=args.seed, stagger_s=args.arrival_stagger_s
@@ -492,7 +495,7 @@ def parse_args():
     )
     parser.add_argument(
         "--score-mode",
-        choices=("exp", "remaining"),
+        choices=("exp", "remaining", "survival"),
         default="exp",
         help="Server-side ToolKV score formula sent with each hint.",
     )
@@ -525,7 +528,16 @@ def parse_args():
         default=None,
         help="Held-out per-tool latency prior from export_latency_prior.py.",
     )
+    parser.add_argument(
+        "--phase-quantiles",
+        type=Path,
+        default=None,
+        help="Per-round wait quantiles from train_latency_model.py (lgbm_*/tooldist_* modes).",
+    )
     args = parser.parse_args()
+    if args.score_mode == "survival" and args.policy == "toolkv":
+        if args.hint_mode not in ("lgbm_p50", "lgbm_p90", "tooldist_p50", "tooldist_p90"):
+            parser.error("--score-mode survival needs a quantile hint mode")
     args.base_url = args.base_url.rstrip("/")
     if args.time_scale <= 0:
         parser.error("--time-scale must be positive")

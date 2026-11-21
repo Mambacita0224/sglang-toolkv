@@ -6458,6 +6458,7 @@ class Scheduler(
             recv_req.expected_resume_seconds,
             recv_req.recompute_tokens,
             score_mode=recv_req.score_mode or "exp",
+            resume_quantiles=recv_req.resume_quantiles,
         )
 
     def release_uocr_doc(self, recv_req: ReleaseUocrDocReqInput):

@@ -9,15 +9,16 @@ ToolKV 的思路：agent 调用工具、session 暂停时，根据"预计多久�
 
 | 路径 | 内容 |
 |---|---|
-| `python/sglang/srt/mem_cache/unified_cache/session_ref_tracker.py`、`components/full.py` | ToolKV 打分（`score_mode`：exp 或 remaining）、共享前缀上的分数聚合，以及驱逐顺序 |
+| `python/sglang/srt/mem_cache/unified_cache/session_ref_tracker.py`、`components/full.py` | ToolKV 打分（`score_mode`：exp、remaining 或 survival）、共享前缀上的分数聚合，以及驱逐顺序 |
 | `python/sglang/srt/{entrypoints,managers}/…` | `/update_session_retention` 接口，以及请求一路传到 cache 的代码 |
 | `python/sglang/srt/environ.py` | 消融开关 `SGLANG_USE_RETENTION_MAX_AGGREGATION`：把共享节点的分数从求和改成取 max |
-| `test/registered/unit/mem_cache/test_session_unified_radix_cache.py` | 单元测试，共 10 个 |
+| `test/registered/unit/mem_cache/test_session_unified_radix_cache.py` | 单元测试，共 13 个 |
 | `benchmark/toolkv/trajectory_replay.py` | 回放 TraceLab trajectory，支持 hint 模式、seed、到达时间错开、共享前缀 |
-| `benchmark/toolkv/latency_predictor.py` | 工具等待时间的 hint 来源：oracle / noisy / predicted / prior_p90 / constant |
+| `benchmark/toolkv/latency_predictor.py` | 工具等待时间的 hint 来源：oracle / noisy / predicted / prior_p90 / constant，以及 lgbm_* / tooldist_*（读取模型导出的分位数） |
 | `benchmark/toolkv/analyze_p0.py` | 跨 seed 汇总，给出置信区间和配对 bootstrap，并检查输出一致性 |
 | `benchmark/toolkv/offline_sim.py`、`predictor_screen.py` | CPU 模拟器（含 Belady 离线最优），以及预测器离线筛选 |
 | `benchmark/toolkv/bench_retention_overhead.py` | 打分和驱逐的 CPU 开销测量 |
+| `benchmark/toolkv/train_latency_model.py`、`toolkv_modal_latency_model.py` | 在 TraceLab 上训练 LightGBM 分位数模型预测工具耗时，并为 replay 导出每轮的等待时间分位数（`tracelab_phase_quantiles.json`） |
 | `toolkv_modal_p0.py` | Modal 实验矩阵：单元测试、smoke 测试、实验矩阵、开销测试 |
 | `toolkv_modal_prior.py` | 在 Modal 里下载 TraceLab 并导出每个工具的延迟先验 |
 | `toolkv_p0_results/` | 11 月 20 日的全部结果（119 次 GPU 运行）和报告 |

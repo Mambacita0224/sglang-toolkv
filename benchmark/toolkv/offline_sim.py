@@ -22,6 +22,8 @@ import json
 import math
 from pathlib import Path
 
+from latency_predictor import expected_remaining_wait
+
 POLICIES = (
     "lru",
     "session_lru",
@@ -29,6 +31,7 @@ POLICIES = (
     "toolkv_oracle",
     "toolkv_flat",
     "toolkv_remaining",
+    "toolkv_survival",
     "belady",
 )
 SCOPES = ("all_rounds", "all_resumes", "long_tool_resumes")
@@ -117,6 +120,11 @@ class Cache:
             return recompute / wait
         if self.policy == "toolkv_remaining":
             return recompute / max(wait - elapsed, 0.05 * wait)
+        if self.policy == "toolkv_survival":
+            quantiles = upcoming.get("wait_quantiles")
+            if not quantiles:
+                return recompute / wait
+            return recompute / max(expected_remaining_wait(quantiles, elapsed), 1e-3)
         return float(recompute)  # toolkv_r_only: drops the timing signal
 
     def _upcoming(self, index: int) -> dict | None:

@@ -1084,8 +1084,10 @@ class TokenizerControlMixin:
             raise ValueError("expected_resume_seconds must be greater than 0")
         if has_tokens and obj.recompute_tokens < 0:
             raise ValueError("recompute_tokens must be non-negative")
-        if obj.score_mode not in (None, "exp", "remaining"):
-            raise ValueError("score_mode must be 'exp' or 'remaining'")
+        if obj.score_mode not in (None, "exp", "remaining", "survival"):
+            raise ValueError("score_mode must be 'exp', 'remaining' or 'survival'")
+        if obj.score_mode == "survival" and not obj.resume_quantiles:
+            raise ValueError("score_mode 'survival' needs resume_quantiles")
         await self._async_dispatch_to_scheduler(obj)
 
     def release_uocr_doc(self: TokenizerManager, doc_id: str) -> None:

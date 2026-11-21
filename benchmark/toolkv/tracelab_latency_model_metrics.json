@@ -1,0 +1,39 @@
+{
+  "train_calls": 355617,
+  "holdout_calls": 75043,
+  "holdout_sessions": 741,
+  "results": [
+    {
+      "predictor": "lgbm_features",
+      "p50_mean_abs_log_error": 0.8970402849944655,
+      "p50_within_2x": 0.6308383193635649,
+      "p90_coverage": 0.8929280545820396,
+      "spearman_p50": 0.7671676608035958,
+      "mean_log_pinball": 0.31949712482257586
+    },
+    {
+      "predictor": "tool_empirical",
+      "p50_mean_abs_log_error": 1.4741722774558341,
+      "p50_within_2x": 0.31067521287794997,
+      "p90_coverage": 0.8912490172301214,
+      "spearman_p50": 0.4880618189100499,
+      "mean_log_pinball": 0.502234082249765
+    }
+  ],
+  "feature_importance_p50": {
+    "log_input_chars": 94257.61174225807,
+    "log_context_tokens": 15952.49815940857,
+    "n_tools_in_round": 22265.76284313202,
+    "tool_index": 6149.239812850952,
+    "round_position": 40657.01271557808,
+    "n_prev_same": 115663.3372926712,
+    "prev_same_log": 773668.2990028858,
+    "mean_prev_same_log": 582617.2468988895,
+    "prev_any_log": 61229.82885193825,
+    "n_prev_any": 31084.20279097557,
+    "tool_name": 313375.50221180916,
+    "provider": 2440.3151960372925,
+    "model": 340990.40016531944
+  },
+  "replay_tool_calls_missing_features": 1
+}

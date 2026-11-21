@@ -2519,8 +2519,11 @@ class UpdateSessionRetentionReqInput(BaseReq, kw_only=True):
     expected_resume_seconds: Optional[float] = None
     recompute_tokens: Optional[int] = None
     # "exp" decays value while the tool runs; "remaining" grows it as the
-    # expected return approaches. None means "exp".
+    # expected return approaches; "survival" uses resume_quantiles to rank by
+    # expected remaining wait given time already waited. None means "exp".
     score_mode: Optional[str] = None
+    # [[probability, seconds], ...] knots of the wait distribution; required by "survival".
+    resume_quantiles: Optional[List[List[float]]] = None
 
 
 class ReleaseUocrDocReqInput(BaseReq, kw_only=True):

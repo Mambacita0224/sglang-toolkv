@@ -28,7 +28,10 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
-HINT_MODES = ("oracle", "noisy", "predicted", "prior_p90", "constant")
+# Model modes read phase quantiles exported by train_latency_model.py:
+# "lgbm" uses session-history features, "tooldist" only the tool name.
+QUANTILE_MODES = ("lgbm_p50", "lgbm_p90", "tooldist_p50", "tooldist_p90")
+HINT_MODES = ("oracle", "noisy", "predicted", "prior_p90", "constant", *QUANTILE_MODES)
 
 
 def tool_latency_s(tool: dict) -> float:
@@ -133,6 +136,7 @@ class HintSource:
         noise_sigma: float = 1.0,
         constant_s: float = 10.0,
         prior_path: Path | None = None,
+        phase_quantiles_path: Path | None = None,
     ) -> None:
         if mode not in HINT_MODES:
             raise ValueError(f"unknown hint mode {mode!r}")
@@ -148,8 +152,21 @@ class HintSource:
             raise ValueError("--hint-mode prior_p90 needs --latency-prior")
         values = sorted(self.prior_p90.values())
         self.prior_p90_fallback = values[len(values) // 2] if values else constant_s
+        self.phase_quantiles = (
+            json.loads(Path(phase_quantiles_path).read_text()) if phase_quantiles_path else {}
+        )
+        if mode in QUANTILE_MODES and not self.phase_quantiles:
+            raise ValueError(f"--hint-mode {mode} needs --phase-quantiles")
 
-    def expected_wait_s(self, tools: list[dict]) -> float:
+    def wait_quantiles(self, round_pk) -> list[list[float]] | None:
+        """[[p, seconds], ...] for the round's tool phase, in replay seconds."""
+        if self.mode not in QUANTILE_MODES:
+            return None
+        source = "lgbm" if self.mode.startswith("lgbm") else "tool_empirical"
+        knots = self.phase_quantiles[str(round_pk)][source]
+        return [[p, max(seconds, 0.001) * self.time_scale] for p, seconds in knots]
+
+    def expected_wait_s(self, tools: list[dict], round_pk=None) -> float:
         true_wait = phase_wait_s(tools) * self.time_scale
         if self.mode == "oracle":
             value = true_wait
@@ -157,6 +174,9 @@ class HintSource:
             value = true_wait * math.exp(self.rng.gauss(0.0, self.noise_sigma))
         elif self.mode == "predicted":
             value = self.predictor.predict_phase_s(tools, self.time_scale)
+        elif self.mode in QUANTILE_MODES:
+            target = 0.9 if self.mode.endswith("p90") else 0.5
+            value = next(s for p, s in self.wait_quantiles(round_pk) if abs(p - target) < 1e-9)
         elif self.mode == "prior_p90":
             value = max(
                 float(tool.get("emitted_offset_ms") or 0.0) / 1000.0 * self.time_scale
@@ -172,6 +192,34 @@ class HintSource:
         """Feed completed tool latencies back (only used by ``predicted``)."""
         for tool in tools:
             self.predictor.observe(str(tool.get("tool_name")), tool_latency_s(tool))
+
+
+def expected_remaining_wait(quantiles, elapsed: float) -> float:
+    """Mirror of the server's session_ref_tracker.expected_remaining_wait for the offline sim."""
+    xs = [0.0] + [seconds for _, seconds in quantiles]
+    survival = [1.0] + [1.0 - p for p, _ in quantiles]
+    tail_s = survival[-1]
+    if len(xs) >= 3 and survival[-2] > tail_s > 0:
+        theta = max(xs[-1] - xs[-2], 1e-3) / math.log(survival[-2] / tail_s)
+    else:
+        theta = max(xs[-1], 1e-3)
+    if elapsed >= xs[-1]:
+        return theta
+    area, s_now = tail_s * theta, tail_s
+    for k in range(len(xs) - 1, 0, -1):
+        left, right = xs[k - 1], xs[k]
+        if right <= elapsed:
+            break
+        start = max(left, elapsed)
+        width = right - left
+        s_start = (
+            survival[k - 1] + (survival[k] - survival[k - 1]) * (start - left) / width
+            if width > 0
+            else survival[k]
+        )
+        area += (s_start + survival[k]) * (right - start) / 2
+        s_now = s_start
+    return area / max(s_now, 1e-9)
 
 
 def log_error(predicted_s: float, true_s: float) -> float:

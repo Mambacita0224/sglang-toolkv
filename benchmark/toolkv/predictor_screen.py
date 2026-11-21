@@ -22,7 +22,7 @@ from pathlib import Path
 from latency_predictor import ToolLatencyPredictor, phase_wait_s
 from offline_sim import Cache, simulate  # noqa: F401  (Cache documents the model)
 
-POLICIES = ("toolkv_oracle", "toolkv_remaining")
+POLICIES = ("toolkv_oracle", "toolkv_remaining", "toolkv_survival")
 
 
 def load_rows(path: Path) -> tuple[list[dict], list[dict]]:
@@ -46,14 +46,28 @@ def timeline_with_tools(sessions: list[dict]) -> tuple[list[dict], list[tuple[fl
                      "result_offset_ms": t["planned_result_offset_ms"]}
                     for t in phase["tools"]
                 ]
-                phases.append((start, index, position, tools))
+                # The phase was emitted by the previous round, which keys the quantiles.
+                emitting_round = session["rounds"][position - 1]["round_pk"]
+                phases.append((start, index, position, tools, emitting_round))
         timeline.append(built)
     phases.sort(key=lambda item: item[0])
     return timeline, phases
 
 
-def make_predictors(prior_path: Path | None) -> dict:
+def make_predictors(prior_path: Path | None, quantiles_path: Path | None = None) -> dict:
     prior = json.loads(prior_path.read_text()) if prior_path else None
+    phase_quantiles = json.loads(quantiles_path.read_text()) if quantiles_path else {}
+
+    def quantile_model(source: str, target: float):
+        # Returns (point estimate, quantile knots); the knots feed survival scoring.
+        def predict(tools, observe, round_pk=None):
+            if observe:
+                return None
+            knots = phase_quantiles[str(round_pk)][source]
+            point = next(s for p, s in knots if abs(p - target) < 1e-9)
+            return point, knots
+
+        return predict
 
     def quantile_predictor(key: str):
         table = {name: stats[key] for name, stats in (prior or {}).get("tools", {}).items()}
@@ -84,6 +98,10 @@ def make_predictors(prior_path: Path | None) -> dict:
         "constant_10s": lambda tools, _o: 10.0,
         "gm_online": online(5.0, use_prior=False),
     }
+    if phase_quantiles:
+        for source, label in (("lgbm", "lgbm"), ("tool_empirical", "tooldist")):
+            for target in (0.5, 0.9):
+                predictors[f"{label}_p{int(target * 100)}"] = quantile_model(source, target)
     if prior:
         predictors.update(
             {
@@ -99,12 +117,21 @@ def make_predictors(prior_path: Path | None) -> dict:
 def hinted_timeline(timeline, phases, predictor) -> tuple[list[dict], float]:
     hinted = copy.deepcopy(timeline)
     errors = []
-    for _, index, position, tools in phases:
-        guess = max(predictor(tools, False), 0.001)
+    for _, index, position, tools, round_pk in phases:
+        try:
+            output = predictor(tools, False, round_pk)
+        except TypeError:
+            output = predictor(tools, False)
+        guess, knots = output if isinstance(output, tuple) else (output, None)
+        guess = max(guess, 0.001)
         truth = max(phase_wait_s(tools), 0.001)
         hinted[index]["rounds"][position]["wait_s"] = guess
+        hinted[index]["rounds"][position]["wait_quantiles"] = knots
         errors.append(abs(math.log(guess / truth)))
-        predictor(tools, True)
+        try:
+            predictor(tools, True, round_pk)
+        except TypeError:
+            predictor(tools, True)
     return hinted, statistics.mean(errors)
 
 
@@ -112,6 +139,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", nargs="+", type=Path)
     parser.add_argument("--prior", type=Path, default=None)
+    parser.add_argument("--phase-quantiles", type=Path, default=None)
     parser.add_argument("--capacity", type=int, action="append", required=True)
     args = parser.parse_args()
 
@@ -125,11 +153,15 @@ def main() -> None:
             baselines.setdefault(capacity, []).append(
                 simulate(timeline, capacity, "session_lru")["long_tool_resumes"]["recomputed"]
             )
-        for name, predictor in make_predictors(args.prior).items():
+        for name, predictor in make_predictors(args.prior, args.phase_quantiles).items():
             hinted, error = hinted_timeline(timeline, phases, predictor)
             errors.setdefault(name, []).append(error)
             for capacity in args.capacity:
                 for policy in POLICIES:
+                    if policy == "toolkv_survival" and not any(
+                        r.get("wait_quantiles") for s in hinted for r in s["rounds"]
+                    ):
+                        continue
                     recomputed = simulate(hinted, capacity, policy)["long_tool_resumes"]["recomputed"]
                     rows.setdefault((capacity, name, policy), []).append(recomputed)
 
