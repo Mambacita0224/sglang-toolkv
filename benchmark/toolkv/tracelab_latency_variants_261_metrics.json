@@ -1,0 +1,18 @@
+{
+  "train_calls": 331790,
+  "holdout_calls": 96731,
+  "holdout_sessions": 697,
+  "replay_tool_calls_missing_features": 3,
+  "results": [
+    {
+      "predictor": "lgbm_tac",
+      "p50_mean_abs_log_error": 1.3637943374496952,
+      "p50_within_2x": 0.4093930591020459,
+      "p90_coverage": 0.8879676629002078,
+      "spearman_p50": 0.5230778550890851,
+      "mean_log_pinball": 0.4804833150877713,
+      "spearman_p90": 0.4711540150221406,
+      "spearman_p90_calls_over_10s": 0.2576794421409894
+    }
+  ]
+}

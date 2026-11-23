@@ -16,6 +16,10 @@ prediction:
                    offline screen (predictor_screen.py) found ranks better.
 * ``constant``  -- every session gets the same expected wait, so ranking falls
                    back to recompute cost alone (removes the timing signal).
+* ``lgbm_*``, ``tooldist_*``, ``lgbm_tac_p90`` -- per-round quantiles exported
+                   by a trained model (``--phase-quantiles``); see
+                   ``QUANTILE_SOURCES``.  The full quantiles also feed
+                   ``--score-mode survival``.
 
 All waits are in replay seconds, i.e. already multiplied by ``--time-scale``.
 """
@@ -28,9 +32,18 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
-# Model modes read phase quantiles exported by train_latency_model.py:
-# "lgbm" uses session-history features, "tooldist" only the tool name.
-QUANTILE_MODES = ("lgbm_p50", "lgbm_p90", "tooldist_p50", "tooldist_p90")
+# Model modes read phase quantiles exported by train_latency_model.py and
+# train_latency_variants.py; each mode maps to a source key in that file.
+# "lgbm" uses every feature including session history, "tooldist" only the
+# tool name, "lgbm_tac" tool name + arguments + context (no session history).
+QUANTILE_SOURCES = {
+    "lgbm_p50": "lgbm",
+    "lgbm_p90": "lgbm",
+    "tooldist_p50": "tool_empirical",
+    "tooldist_p90": "tool_empirical",
+    "lgbm_tac_p90": "lgbm_tac",
+}
+QUANTILE_MODES = tuple(QUANTILE_SOURCES)
 HINT_MODES = ("oracle", "noisy", "predicted", "prior_p90", "constant", *QUANTILE_MODES)
 
 
@@ -162,8 +175,7 @@ class HintSource:
         """[[p, seconds], ...] for the round's tool phase, in replay seconds."""
         if self.mode not in QUANTILE_MODES:
             return None
-        source = "lgbm" if self.mode.startswith("lgbm") else "tool_empirical"
-        knots = self.phase_quantiles[str(round_pk)][source]
+        knots = self.phase_quantiles[str(round_pk)][QUANTILE_SOURCES[self.mode]]
         return [[p, max(seconds, 0.001) * self.time_scale] for p, seconds in knots]
 
     def expected_wait_s(self, tools: list[dict], round_pk=None) -> float:

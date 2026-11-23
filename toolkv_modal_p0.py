@@ -58,7 +58,7 @@ RESULTS_DIR = REPO_ROOT / "toolkv_p0_results"
 POLICIES = ("lru", "tlru", "session_refs", "toolkv")
 HINT_MODES = (
     "oracle", "noisy", "predicted", "prior_p90", "constant",
-    "lgbm_p50", "lgbm_p90", "tooldist_p50", "tooldist_p90",
+    "lgbm_p50", "lgbm_p90", "tooldist_p50", "tooldist_p90", "lgbm_tac_p90",
 )
 SCORE_MODES = ("exp", "remaining", "survival")
 SEEDS = (1, 2, 3)

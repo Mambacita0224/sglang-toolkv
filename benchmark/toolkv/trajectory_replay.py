@@ -15,7 +15,7 @@ from pathlib import Path
 import aiohttp
 from transformers import AutoTokenizer
 
-from latency_predictor import HINT_MODES, HintSource, log_error
+from latency_predictor import HINT_MODES, QUANTILE_MODES, HintSource, log_error
 from replay import generate, json_request, percentile
 
 
@@ -536,7 +536,7 @@ def parse_args():
     )
     args = parser.parse_args()
     if args.score_mode == "survival" and args.policy == "toolkv":
-        if args.hint_mode not in ("lgbm_p50", "lgbm_p90", "tooldist_p50", "tooldist_p90"):
+        if args.hint_mode not in QUANTILE_MODES:
             parser.error("--score-mode survival needs a quantile hint mode")
     args.base_url = args.base_url.rstrip("/")
     if args.time_scale <= 0:
