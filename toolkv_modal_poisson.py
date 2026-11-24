@@ -44,13 +44,16 @@ def load_tag(mean_interarrival_s: float) -> str:
     return f"p234_poisson_{value}s_cap200k_s1"
 
 
-def experiment_jobs() -> list[dict]:
-    specs = (
-        f"lru@{SEED}#{CAP_TOKENS}",
-        f"session_refs@{SEED}#{CAP_TOKENS}",
-        f"toolkv:oracle@{SEED}#{CAP_TOKENS}",
-        f"toolkv:lgbm_p90@{SEED}#{CAP_TOKENS}",
-    )
+def experiment_jobs(group: int) -> list[dict]:
+    if group == 3:
+        specs = (f"toolkv:lgbm_p50@{SEED}#{CAP_TOKENS}",)
+    else:
+        specs = (
+            f"lru@{SEED}#{CAP_TOKENS}",
+            f"session_refs@{SEED}#{CAP_TOKENS}",
+            f"toolkv:oracle@{SEED}#{CAP_TOKENS}",
+            f"toolkv:lgbm_p90@{SEED}#{CAP_TOKENS}",
+        )
     return [p0.parse_job(spec) for spec in specs]
 
 
@@ -153,16 +156,17 @@ def main(group: int, dry_run: bool = False, skip_existing: bool = True) -> None:
     groups = {
         1: (2.0, 8.0),
         2: (16.0,),
+        3: (2.0, 8.0, 16.0),
     }
     if group not in groups:
-        raise SystemExit("--group must be 1 or 2")
+        raise SystemExit("--group must be 1, 2, or 3")
 
     arguments = []
     for mean_s in groups[group]:
         namespace = load_tag(mean_s)
         out_dir = p0.RESULTS_DIR / namespace
         out_dir.mkdir(parents=True, exist_ok=True)
-        for job in experiment_jobs():
+        for job in experiment_jobs(group):
             output = out_dir / f"{p0.job_tag(job)}.json"
             if skip_existing and output.exists():
                 continue
