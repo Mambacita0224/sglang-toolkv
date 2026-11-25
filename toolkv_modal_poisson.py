@@ -32,6 +32,7 @@ APP_NAME = "sglang-toolkv-poisson"
 TRACE_NAME = "tracelab_complete_sessions_261_replayable_max300s.json"
 PRIOR_NAME = "tracelab_latency_prior_261_holdout.json"
 QUANTILES_NAME = "tracelab_phase_quantiles_261.json"
+P95_QUANTILES_NAME = "tracelab_phase_quantiles_261_p95.json"
 MEAN_INTERARRIVALS_S = (2.0, 8.0, 16.0)
 CAP_TOKENS = 200_000
 SEED = 1
@@ -52,13 +53,18 @@ def load_tag(mean_interarrival_s: float) -> str:
     return f"p234_poisson_{value}s_cap200k_s1"
 
 
-def experiment_jobs() -> list[dict]:
-    specs = (
-        f"lru@{SEED}#{CAP_TOKENS}",
-        f"session_refs@{SEED}#{CAP_TOKENS}",
-        f"toolkv:oracle@{SEED}#{CAP_TOKENS}",
-        f"toolkv:lgbm_p90@{SEED}#{CAP_TOKENS}",
-    )
+def experiment_jobs(group: int) -> list[dict]:
+    if group == 4:
+        specs = (f"toolkv:lgbm_p95@{SEED}#{CAP_TOKENS}",)
+    elif group == 3:
+        specs = (f"toolkv:lgbm_p50@{SEED}#{CAP_TOKENS}",)
+    else:
+        specs = (
+            f"lru@{SEED}#{CAP_TOKENS}",
+            f"session_refs@{SEED}#{CAP_TOKENS}",
+            f"toolkv:oracle@{SEED}#{CAP_TOKENS}",
+            f"toolkv:lgbm_p90@{SEED}#{CAP_TOKENS}",
+        )
     return [p0.parse_job(spec) for spec in specs]
 
 
@@ -186,13 +192,19 @@ def main(
     groups = {
         1: (2.0, 8.0),
         2: (16.0,),
+        3: (2.0, 8.0, 16.0),
+        4: (2.0, 8.0, 16.0),
     }
     if jobs:
         candidates = explicit_jobs(jobs, mean_s, namespace, prior_name, quantiles_name)
     elif group in groups:
-        candidates = [(job, m, load_tag(m)) for m in groups[group] for job in experiment_jobs()]
+        candidates = [(job, m, load_tag(m)) for m in groups[group] for job in experiment_jobs(group)]
+        for job, _, _ in candidates:
+            job["quantiles_name"] = (
+                P95_QUANTILES_NAME if job["hint_mode"] == "lgbm_p95" else quantiles_name
+            )
     else:
-        raise SystemExit("pass --jobs, or --group 1 or 2")
+        raise SystemExit("pass --jobs, or --group 1, 2, 3 or 4")
 
     arguments = []
     for job, m, ns in candidates:
