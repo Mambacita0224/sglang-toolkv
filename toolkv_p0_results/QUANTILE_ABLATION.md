@@ -16,7 +16,7 @@ hint 数据（都排除了 261 条 replay session）：
 | 部分 | 谁跑 | 内容 | 次数 | 约花费 | 状态 |
 |---|---|---|---:|---:|---|
 | A | Yuhang | `{prior,lgbm}_p{50,75,90,95,99}~remaining` | 30 | $104 | 完成 |
-| 1 | Yuhang | `lgbm_p{50..99}`（exp）、`lgbm_p90~survival`、`lgbm_tac_p90~remaining` | 21 | $76 | 运行中 |
+| 1 | Yuhang | `lgbm_p{50..99}`（exp）、`lgbm_p90~survival`、`lgbm_tac_p90~remaining` | 21 | $73 | 完成 |
 | 2 | 队友 | `lgbm_tac_p{50,75,95,99}~remaining`、`lgbm_tac_p90~survival` | 15 | $55 | 待跑 |
 
 ## A 部分结果（remaining 打分）
@@ -39,6 +39,28 @@ hint 数据（都排除了 261 条 replay session）：
 
 - remaining 打分下，lgbm 对分位数基本不敏感（14%–16%），约能拿到 oracle 收益的一半。
 - 按工具统计的 prior，分位数越高越差：p99 普遍高估约 4 倍，在全部 resume 上反而输给 session_refs。
+
+## 第一部分结果（exp / survival 打分）
+
+相对 session_refs 的 recomputed token 减少量（3 个 seed）。最后一列是同一 hint 用 remaining 打分（A 部分）的结果，
+括号里是离线筛选（predictor_screen.py，seed 1）的预测值：
+
+| hint | exp：长暂停 resume | exp：全部 resume | remaining：长暂停 resume |
+|---|---:|---:|---:|
+| oracle | 23.8% [21.0, 26.8] | 20.9% | 32.4% |
+| lgbm_p50 | 0.2% [-2.7, 3.0]（离线 0.7%） | -5.0% | 16.1% |
+| lgbm_p75 | 5.1%（离线 5.7%） | 2.2% | 15.9% |
+| lgbm_p90 | 10.2%（离线 11.5%） | 6.0% | 14.7% |
+| lgbm_p95 | 11.7%（离线 11.9%） | 6.8% | 15.8% |
+| lgbm_p99 | 13.8%（离线 15.0%） | 7.6% | 13.8% |
+| lgbm_p90~survival | 12.8%（离线 13.1%） | 7.0% | — |
+| lgbm_tac_p90~remaining | — | 4.1% | 13.7%（离线 14.9%） |
+
+- **分位数怎么选取决于打分函数**：exp 打分下从 p50 的 0% 单调升到 p99 的 13.8%；
+  remaining 打分下 p50 到 p99 都在 14%–16%。exp 需要故意高估（尾部分位数），才能接近 remaining 的效果。
+- 最好的几种组合（lgbm_p50~remaining 16.1%、lgbm_p99 exp 13.8%、survival 12.8%、lgbm_tac_p90~remaining 13.7%）
+  置信区间重叠，大约拿到 oracle-remaining 收益的一半。
+- GPU 结果和离线筛选在 exp 和 survival 上相差不超过 1.5 个百分点，离线筛选可以用来挑选配置。
 
 ## 第二部分：怎么跑
 
