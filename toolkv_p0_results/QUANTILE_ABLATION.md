@@ -17,7 +17,7 @@ hint 数据（都排除了 261 条 replay session）：
 |---|---|---|---:|---:|---|
 | A | Yuhang | `{prior,lgbm}_p{50,75,90,95,99}~remaining` | 30 | $104 | 完成 |
 | 1 | Yuhang | `lgbm_p{50..99}`（exp）、`lgbm_p90~survival`、`lgbm_tac_p90~remaining` | 21 | $73 | 完成 |
-| 2 | 队友 | `lgbm_tac_p{50,75,95,99}~remaining`、`lgbm_tac_p90~survival` | 15 | $55 | 待跑 |
+| 2 | 队友 | `lgbm_tac_p{50,75,95,99}~remaining`、`lgbm_tac_p90~survival` | 15 | $55 | 完成 |
 
 ## A 部分结果（remaining 打分）
 
@@ -61,6 +61,32 @@ hint 数据（都排除了 261 条 replay session）：
 - 最好的几种组合（lgbm_p50~remaining 16.1%、lgbm_p99 exp 13.8%、survival 12.8%、lgbm_tac_p90~remaining 13.7%）
   置信区间重叠，大约拿到 oracle-remaining 收益的一半。
 - GPU 结果和离线筛选在 exp 和 survival 上相差不超过 1.5 个百分点，离线筛选可以用来挑选配置。
+
+## 第二部分结果（lgbm_tac 的分位数）
+
+相对 session_refs 的 recomputed token 减少量（配对 bootstrap，3 个 seed）。最后一列是 lgbm 同一分位数、
+同一打分的结果（A 部分和第一部分），方便对比：
+
+| hint | 长暂停 resume（>10 s） | 全部 resume | lgbm 同配置：长暂停 / 全部 |
+|---|---:|---:|---:|
+| lgbm_tac_p50~remaining | 17.6% [14.3, 21.0] | 8.0% [4.3, 11.6] | 16.1% / 4.9% |
+| lgbm_tac_p75~remaining | 12.0% | 1.3% | 15.9% / 6.0% |
+| lgbm_tac_p90~remaining | 13.7% | 4.1% | 14.7% / 5.5% |
+| lgbm_tac_p95~remaining | 13.4% | 4.2% | 15.8% / 6.3% |
+| lgbm_tac_p99~remaining | 10.5% | -1.1% | 13.8% / 4.1% |
+| lgbm_tac_p90~survival | 12.6% | 6.2% | 12.8% / 7.0% |
+
+（lgbm_tac_p90~remaining 是第一部分跑的，这里一起列出。）
+
+- **lgbm_tac_p50~remaining 是整个消融里（不算 oracle）两个指标都最高的组合。** 和 lgbm_p50~remaining 配对：
+  全部 resume 少重算 3.2% [0.5, 5.9]（3/3 seed），长暂停少重算 1.7% [-0.8, 4.1]，不显著。
+- **lgbm_tac 在 remaining 下对分位数比 lgbm 敏感，低分位数更好。** p75 / p90 / p95 都比 p50 多重算
+  4.7%–6.8%（长暂停，配对，3 个 seed 都输）；p99 最差，全部 resume 上只有 1/3 seed 赢 session_refs。
+  p75 低于 p90 / p95，不单调，3 个 seed 下可能是噪声。
+- **survival 打分下 lgbm_tac 和 lgbm 几乎一样**（长暂停 12.6% vs 12.8%）。
+- 最好的组合仍然只拿到 oracle-remaining（32.4%）收益的一半左右。p50 是从 5 个分位数里事后挑出的最好值，
+  领先幅度又小，写结论时要说明。
+- 和 lgbm 的配对比较是在下面的分析命令后面加 `--baseline 'toolkv:lgbm_p50~remaining' --baseline 'toolkv:lgbm_tac_p50~remaining'` 得到的。
 
 ## 第二部分：怎么跑
 
