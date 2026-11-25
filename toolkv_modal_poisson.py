@@ -24,6 +24,7 @@ APP_NAME = "sglang-toolkv-poisson"
 TRACE_NAME = "tracelab_complete_sessions_261_replayable_max300s.json"
 PRIOR_NAME = "tracelab_latency_prior_261_holdout.json"
 QUANTILES_NAME = "tracelab_phase_quantiles_261.json"
+P95_QUANTILES_NAME = "tracelab_phase_quantiles_261_p95.json"
 MEAN_INTERARRIVALS_S = (2.0, 8.0, 16.0)
 CAP_TOKENS = 200_000
 SEED = 1
@@ -45,7 +46,9 @@ def load_tag(mean_interarrival_s: float) -> str:
 
 
 def experiment_jobs(group: int) -> list[dict]:
-    if group == 3:
+    if group == 4:
+        specs = (f"toolkv:lgbm_p95@{SEED}#{CAP_TOKENS}",)
+    elif group == 3:
         specs = (f"toolkv:lgbm_p50@{SEED}#{CAP_TOKENS}",)
     else:
         specs = (
@@ -117,7 +120,7 @@ def run_poisson_job(job: dict, mean_interarrival_s: float, namespace: str) -> di
         "--latency-prior",
         f"benchmark/toolkv/{PRIOR_NAME}",
         "--phase-quantiles",
-        f"benchmark/toolkv/{QUANTILES_NAME}",
+        f"benchmark/toolkv/{P95_QUANTILES_NAME if job['hint_mode'] == 'lgbm_p95' else QUANTILES_NAME}",
     ]
 
     try:
@@ -157,9 +160,10 @@ def main(group: int, dry_run: bool = False, skip_existing: bool = True) -> None:
         1: (2.0, 8.0),
         2: (16.0,),
         3: (2.0, 8.0, 16.0),
+        4: (2.0, 8.0, 16.0),
     }
     if group not in groups:
-        raise SystemExit("--group must be 1, 2, or 3")
+        raise SystemExit("--group must be 1, 2, 3, or 4")
 
     arguments = []
     for mean_s in groups[group]:

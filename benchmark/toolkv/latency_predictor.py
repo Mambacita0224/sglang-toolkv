@@ -39,9 +39,18 @@ from pathlib import Path
 QUANTILE_SOURCES = {
     "lgbm_p50": "lgbm",
     "lgbm_p90": "lgbm",
+    "lgbm_p95": "lgbm",
     "tooldist_p50": "tool_empirical",
     "tooldist_p90": "tool_empirical",
     "lgbm_tac_p90": "lgbm_tac",
+}
+QUANTILE_TARGETS = {
+    "lgbm_p50": 0.5,
+    "lgbm_p90": 0.9,
+    "lgbm_p95": 0.95,
+    "tooldist_p50": 0.5,
+    "tooldist_p90": 0.9,
+    "lgbm_tac_p90": 0.9,
 }
 QUANTILE_MODES = tuple(QUANTILE_SOURCES)
 HINT_MODES = ("oracle", "noisy", "predicted", "prior_p90", "constant", *QUANTILE_MODES)
@@ -93,7 +102,7 @@ class ToolLatencyPredictor:
         self._global_count = 0
 
     @classmethod
-    def from_file(cls, path: Path | None, **kwargs) -> "ToolLatencyPredictor":
+    def from_file(cls, path: Path | None, **kwargs) -> ToolLatencyPredictor:
         prior = json.loads(Path(path).read_text()) if path else None
         return cls(prior=prior, **kwargs)
 
@@ -159,14 +168,20 @@ class HintSource:
         self.constant_s = constant_s
         self.rng = random.Random(seed)
         self.predictor = ToolLatencyPredictor.from_file(prior_path)
-        prior = json.loads(Path(prior_path).read_text()) if prior_path else {"tools": {}}
-        self.prior_p90 = {name: float(stats["p90_s"]) for name, stats in prior["tools"].items()}
+        prior = (
+            json.loads(Path(prior_path).read_text()) if prior_path else {"tools": {}}
+        )
+        self.prior_p90 = {
+            name: float(stats["p90_s"]) for name, stats in prior["tools"].items()
+        }
         if mode == "prior_p90" and not self.prior_p90:
             raise ValueError("--hint-mode prior_p90 needs --latency-prior")
         values = sorted(self.prior_p90.values())
         self.prior_p90_fallback = values[len(values) // 2] if values else constant_s
         self.phase_quantiles = (
-            json.loads(Path(phase_quantiles_path).read_text()) if phase_quantiles_path else {}
+            json.loads(Path(phase_quantiles_path).read_text())
+            if phase_quantiles_path
+            else {}
         )
         if mode in QUANTILE_MODES and not self.phase_quantiles:
             raise ValueError(f"--hint-mode {mode} needs --phase-quantiles")
@@ -187,12 +202,19 @@ class HintSource:
         elif self.mode == "predicted":
             value = self.predictor.predict_phase_s(tools, self.time_scale)
         elif self.mode in QUANTILE_MODES:
-            target = 0.9 if self.mode.endswith("p90") else 0.5
-            value = next(s for p, s in self.wait_quantiles(round_pk) if abs(p - target) < 1e-9)
+            target = QUANTILE_TARGETS[self.mode]
+            value = next(
+                s for p, s in self.wait_quantiles(round_pk) if abs(p - target) < 1e-9
+            )
         elif self.mode == "prior_p90":
             value = max(
                 float(tool.get("emitted_offset_ms") or 0.0) / 1000.0 * self.time_scale
-                + max(self.prior_p90.get(str(tool.get("tool_name")), self.prior_p90_fallback), 0.01)
+                + max(
+                    self.prior_p90.get(
+                        str(tool.get("tool_name")), self.prior_p90_fallback
+                    ),
+                    0.01,
+                )
                 * self.time_scale
                 for tool in tools
             )

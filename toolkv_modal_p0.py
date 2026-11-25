@@ -33,9 +33,9 @@ from __future__ import annotations
 import glob
 import json
 import os
-from pathlib import Path
 import subprocess
 import time
+from pathlib import Path
 from urllib.error import URLError
 from urllib.request import urlopen
 
@@ -57,8 +57,17 @@ RESULTS_DIR = REPO_ROOT / "toolkv_p0_results"
 
 POLICIES = ("lru", "tlru", "session_refs", "toolkv")
 HINT_MODES = (
-    "oracle", "noisy", "predicted", "prior_p90", "constant",
-    "lgbm_p50", "lgbm_p90", "tooldist_p50", "tooldist_p90", "lgbm_tac_p90",
+    "oracle",
+    "noisy",
+    "predicted",
+    "prior_p90",
+    "constant",
+    "lgbm_p50",
+    "lgbm_p90",
+    "lgbm_p95",
+    "tooldist_p50",
+    "tooldist_p90",
+    "lgbm_tac_p90",
 )
 SCORE_MODES = ("exp", "remaining", "survival")
 SEEDS = (1, 2, 3)
@@ -205,14 +214,23 @@ def stop_server(process: subprocess.Popen) -> None:
 
 def server_command(job: dict) -> list[str]:
     command = [
-        "python3", "-m", "sglang.launch_server",
-        "--model-path", MODEL,
-        "--host", "127.0.0.1",
-        "--port", str(PORT),
-        "--max-running-requests", "30",
-        "--context-length", "32768",
-        "--chunked-prefill-size", "8192",
-        "--random-seed", str(42 + job["seed"]),
+        "python3",
+        "-m",
+        "sglang.launch_server",
+        "--model-path",
+        MODEL,
+        "--host",
+        "127.0.0.1",
+        "--port",
+        str(PORT),
+        "--max-running-requests",
+        "30",
+        "--context-length",
+        "32768",
+        "--chunked-prefill-size",
+        "8192",
+        "--random-seed",
+        str(42 + job["seed"]),
     ]
     policy = job["policy"]
     command += ["--radix-eviction-policy", "tlru" if policy == "tlru" else "lru"]
@@ -231,15 +249,24 @@ def run_gsm8k(environment: dict) -> dict:
     out_dir = "/tmp/sgl-eval-out"
     subprocess.run(
         [
-            SGL_EVAL, "run", "gsm8k",
-            "--base-url", f"http://127.0.0.1:{PORT}/v1",
-            "--num-examples", "200",
-            "--temperature", "0",
-            "--max-tokens", "2048",
+            SGL_EVAL,
+            "run",
+            "gsm8k",
+            "--base-url",
+            f"http://127.0.0.1:{PORT}/v1",
+            "--num-examples",
+            "200",
+            "--temperature",
+            "0",
+            "--max-tokens",
+            "2048",
             # Qwen3's template reads enable_thinking; off keeps the check short.
-            "--chat-template-kwarg", "enable_thinking=false",
-            "--seed", "0",
-            "--out-dir", out_dir,
+            "--chat-template-kwarg",
+            "enable_thinking=false",
+            "--seed",
+            "0",
+            "--out-dir",
+            out_dir,
         ],
         env=environment,
         check=True,
@@ -267,28 +294,51 @@ def run_job(
     server_env: str = "",
     quantiles_name: str = "",
 ) -> dict:
-    environment = {**os.environ, "HF_HOME": HF_CACHE, "PYTHONPATH": f"{REMOTE_REPO}/python"}
+    environment = {
+        **os.environ,
+        "HF_HOME": HF_CACHE,
+        "PYTHONPATH": f"{REMOTE_REPO}/python",
+    }
     extra_env = dict(item.split("=", 1) for item in server_env.split(",") if item)
     command = server_command(job)
     print(f">>> {job_tag(job)}: {extra_env} {' '.join(command)}", flush=True)
-    process = subprocess.Popen(command, cwd=REMOTE_REPO, env={**environment, **extra_env})
+    process = subprocess.Popen(
+        command, cwd=REMOTE_REPO, env={**environment, **extra_env}
+    )
     output = f"/tmp/{job_tag(job)}.json"
     replay = [
-        "python3", "benchmark/toolkv/trajectory_replay.py",
-        "--base-url", f"http://127.0.0.1:{PORT}",
-        "--tokenizer", MODEL,
-        "--policy", job["policy"],
-        "--trace", f"benchmark/toolkv/{trace_name}",
-        "--max-active-sessions", "30",
-        "--time-scale", str(time_scale),
-        "--timeout", "7200",
-        "--seed", str(job["seed"]),
-        "--arrival-stagger-s", str(stagger_s if job["seed"] else 0.0),
-        "--shared-prefix", shared_prefix,
-        "--output", output,
+        "python3",
+        "benchmark/toolkv/trajectory_replay.py",
+        "--base-url",
+        f"http://127.0.0.1:{PORT}",
+        "--tokenizer",
+        MODEL,
+        "--policy",
+        job["policy"],
+        "--trace",
+        f"benchmark/toolkv/{trace_name}",
+        "--max-active-sessions",
+        "30",
+        "--time-scale",
+        str(time_scale),
+        "--timeout",
+        "7200",
+        "--seed",
+        str(job["seed"]),
+        "--arrival-stagger-s",
+        str(stagger_s if job["seed"] else 0.0),
+        "--shared-prefix",
+        shared_prefix,
+        "--output",
+        output,
     ]
     if job["hint_mode"] != "none":
-        replay += ["--hint-mode", job["hint_mode"], "--score-mode", job.get("score_mode", "exp")]
+        replay += [
+            "--hint-mode",
+            job["hint_mode"],
+            "--score-mode",
+            job.get("score_mode", "exp"),
+        ]
     if prior_name:
         replay += ["--latency-prior", f"benchmark/toolkv/{prior_name}"]
     if quantiles_name:
@@ -320,7 +370,14 @@ def run_job(
 @app.function(image=image, cpu=4, memory=16 * 1024, timeout=30 * 60)
 def unit_tests() -> str:
     completed = subprocess.run(
-        ["python3", "-m", "pytest", "-q", "test/registered/unit/mem_cache/test_session_unified_radix_cache.py"],
+        [
+            "python3",
+            "-m",
+            "pytest",
+            "-q",
+            "test/registered/unit/mem_cache/test_session_unified_radix_cache.py",
+        ],
+        check=False,
         cwd=REMOTE_REPO,
         env={**os.environ, "PYTHONPATH": f"{REMOTE_REPO}/python"},
         capture_output=True,
@@ -333,6 +390,7 @@ def unit_tests() -> str:
 def overhead_bench() -> str:
     completed = subprocess.run(
         ["python3", "benchmark/toolkv/bench_retention_overhead.py"],
+        check=False,
         cwd=REMOTE_REPO,
         env={**os.environ, "PYTHONPATH": f"{REMOTE_REPO}/python"},
         capture_output=True,
@@ -365,7 +423,11 @@ def main(
     if overhead:
         print(overhead_bench.remote())
         return
-    cap_list = [int(c) if c not in ("", "none") else None for c in caps.split(",")] if caps else [None]
+    cap_list = (
+        [int(c) if c not in ("", "none") else None for c in caps.split(",")]
+        if caps
+        else [None]
+    )
     if jobs:
         selected = [parse_job(spec) for spec in jobs.split(",") if spec.strip()]
     elif matrix:
@@ -375,18 +437,31 @@ def main(
     out_dir = RESULTS_DIR / namespace
     out_dir.mkdir(parents=True, exist_ok=True)
     if skip_existing:
-        selected = [job for job in selected if not (out_dir / f"{job_tag(job)}.json").exists()]
+        selected = [
+            job for job in selected if not (out_dir / f"{job_tag(job)}.json").exists()
+        ]
     print(f"{len(selected)} jobs:")
     for job in selected:
         print("  ", job_tag(job))
     if dry_run or not selected:
         return
     arguments = [
-        (job, time_scale, trace_name, stagger_s, prior_name, namespace, shared_prefix, server_env,
-         quantiles_name)
+        (
+            job,
+            time_scale,
+            trace_name,
+            stagger_s,
+            prior_name,
+            namespace,
+            shared_prefix,
+            server_env,
+            quantiles_name,
+        )
         for job in selected
     ]
-    for result in run_job.starmap(arguments, return_exceptions=True, order_outputs=False):
+    for result in run_job.starmap(
+        arguments, return_exceptions=True, order_outputs=False
+    ):
         if isinstance(result, Exception):
             print(f"!!! job failed: {result!r}")
             continue
