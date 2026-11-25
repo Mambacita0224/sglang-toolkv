@@ -11,12 +11,13 @@ prediction:
 * ``predicted`` -- an online per-tool-name estimator that only sees tool
                    latencies that have already completed (optionally warmed by
                    a held-out prior exported from TraceLab).
-* ``prior_p90`` -- the held-out prior's per-tool p90 latency (static); a
+* ``prior_pQ``  -- the held-out prior's per-tool Q-th percentile latency
+                   (static), Q in QUANTILE_LEVELS; p90 is a
                    deliberate over-estimate for heavy-tailed tools, which the
                    offline screen (predictor_screen.py) found ranks better.
 * ``constant``  -- every session gets the same expected wait, so ranking falls
                    back to recompute cost alone (removes the timing signal).
-* ``lgbm_*``, ``tooldist_*``, ``lgbm_tac_p90`` -- per-round quantiles exported
+* ``lgbm_pQ``, ``lgbm_tac_pQ``, ``tooldist_*`` -- per-round quantiles exported
                    by a trained model (``--phase-quantiles``); see
                    ``QUANTILE_SOURCES``.  The full quantiles also feed
                    ``--score-mode survival``.
@@ -26,6 +27,7 @@ All waits are in replay seconds, i.e. already multiplied by ``--time-scale``.
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import random
@@ -36,15 +38,31 @@ from pathlib import Path
 # train_latency_variants.py; each mode maps to a source key in that file.
 # "lgbm" uses every feature including session history, "tooldist" only the
 # tool name, "lgbm_tac" tool name + arguments + context (no session history).
+QUANTILE_LEVELS = (50, 75, 90, 95, 99)
 QUANTILE_SOURCES = {
-    "lgbm_p50": "lgbm",
-    "lgbm_p90": "lgbm",
+    **{f"lgbm_p{q}": "lgbm" for q in QUANTILE_LEVELS},
+    **{f"lgbm_tac_p{q}": "lgbm_tac" for q in QUANTILE_LEVELS},
     "tooldist_p50": "tool_empirical",
     "tooldist_p90": "tool_empirical",
-    "lgbm_tac_p90": "lgbm_tac",
 }
 QUANTILE_MODES = tuple(QUANTILE_SOURCES)
-HINT_MODES = ("oracle", "noisy", "predicted", "prior_p90", "constant", *QUANTILE_MODES)
+# prior_pQ: max over the phase's tools of (emission offset + per-tool pQ latency).
+PRIOR_MODES = tuple(f"prior_p{q}" for q in QUANTILE_LEVELS)
+HINT_MODES = ("oracle", "noisy", "predicted", "constant", *PRIOR_MODES, *QUANTILE_MODES)
+
+
+def mode_quantile(mode: str) -> float:
+    """Target probability of a ``*_pQ`` hint mode, e.g. lgbm_tac_p95 -> 0.95."""
+    return int(mode.rsplit("_p", 1)[1]) / 100.0
+
+
+def read_json(path: Path) -> dict:
+    """Load a result or data file; large replay results are committed as .json.gz."""
+    path = Path(path)
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt") as handle:
+            return json.load(handle)
+    return json.loads(path.read_text())
 
 
 def tool_latency_s(tool: dict) -> float:
@@ -160,11 +178,14 @@ class HintSource:
         self.rng = random.Random(seed)
         self.predictor = ToolLatencyPredictor.from_file(prior_path)
         prior = json.loads(Path(prior_path).read_text()) if prior_path else {"tools": {}}
-        self.prior_p90 = {name: float(stats["p90_s"]) for name, stats in prior["tools"].items()}
-        if mode == "prior_p90" and not self.prior_p90:
-            raise ValueError("--hint-mode prior_p90 needs --latency-prior")
-        values = sorted(self.prior_p90.values())
-        self.prior_p90_fallback = values[len(values) // 2] if values else constant_s
+        key = f"p{round(mode_quantile(mode) * 100)}_s" if mode in PRIOR_MODES else "p90_s"
+        self.prior_table = {
+            name: float(stats[key]) for name, stats in prior["tools"].items() if key in stats
+        }
+        if mode in PRIOR_MODES and len(self.prior_table) != len(prior["tools"]):
+            raise ValueError(f"--hint-mode {mode} needs a --latency-prior with {key} for every tool")
+        values = sorted(self.prior_table.values())
+        self.prior_fallback = values[len(values) // 2] if values else constant_s
         self.phase_quantiles = (
             json.loads(Path(phase_quantiles_path).read_text()) if phase_quantiles_path else {}
         )
@@ -187,12 +208,16 @@ class HintSource:
         elif self.mode == "predicted":
             value = self.predictor.predict_phase_s(tools, self.time_scale)
         elif self.mode in QUANTILE_MODES:
-            target = 0.9 if self.mode.endswith("p90") else 0.5
-            value = next(s for p, s in self.wait_quantiles(round_pk) if abs(p - target) < 1e-9)
-        elif self.mode == "prior_p90":
+            target = mode_quantile(self.mode)
+            knots = self.wait_quantiles(round_pk)
+            matches = [s for p, s in knots if abs(p - target) < 1e-9]
+            if not matches:
+                raise ValueError(f"--phase-quantiles has no p={target} knot for {self.mode}")
+            value = matches[0]
+        elif self.mode in PRIOR_MODES:
             value = max(
                 float(tool.get("emitted_offset_ms") or 0.0) / 1000.0 * self.time_scale
-                + max(self.prior_p90.get(str(tool.get("tool_name")), self.prior_p90_fallback), 0.01)
+                + max(self.prior_table.get(str(tool.get("tool_name")), self.prior_fallback), 0.01)
                 * self.time_scale
                 for tool in tools
             )

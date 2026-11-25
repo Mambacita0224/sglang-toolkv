@@ -33,7 +33,10 @@ SELECT
     count(*) AS n,
     avg(ln(greatest(latency_s, 0.01))) AS log_mean,
     quantile_cont(latency_s, 0.5) AS p50_s,
-    quantile_cont(latency_s, 0.9) AS p90_s
+    quantile_cont(latency_s, 0.75) AS p75_s,
+    quantile_cont(latency_s, 0.9) AS p90_s,
+    quantile_cont(latency_s, 0.95) AS p95_s,
+    quantile_cont(latency_s, 0.99) AS p99_s
 FROM lat
 GROUP BY tool_name
 """
@@ -57,8 +60,11 @@ def main() -> None:
     with duckdb.connect(str(args.db), read_only=True) as connection:
         rows = connection.execute(QUERY, [excluded]).fetchall()
     tools = {
-        name: {"n": n, "log_mean": log_mean, "p50_s": p50, "p90_s": p90}
-        for name, n, log_mean, p50, p90 in rows
+        name: {
+            "n": n, "log_mean": log_mean,
+            "p50_s": p50, "p75_s": p75, "p90_s": p90, "p95_s": p95, "p99_s": p99,
+        }
+        for name, n, log_mean, p50, p75, p90, p95, p99 in rows
         if n >= args.min_count
     }
     total = sum(stats["n"] for stats in tools.values())

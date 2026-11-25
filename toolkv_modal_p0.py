@@ -56,9 +56,11 @@ REPO_ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = REPO_ROOT / "toolkv_p0_results"
 
 POLICIES = ("lru", "tlru", "session_refs", "toolkv")
+# Keep in sync with benchmark/toolkv/latency_predictor.py (checked in the replay's argparse).
+QUANTILE_LEVELS = (50, 75, 90, 95, 99)
 HINT_MODES = (
-    "oracle", "noisy", "predicted", "prior_p90", "constant",
-    "lgbm_p50", "lgbm_p90", "tooldist_p50", "tooldist_p90", "lgbm_tac_p90",
+    "oracle", "noisy", "predicted", "constant", "tooldist_p50", "tooldist_p90",
+    *(f"{source}_p{q}" for source in ("prior", "lgbm", "lgbm_tac") for q in QUANTILE_LEVELS),
 )
 SCORE_MODES = ("exp", "remaining", "survival")
 SEEDS = (1, 2, 3)

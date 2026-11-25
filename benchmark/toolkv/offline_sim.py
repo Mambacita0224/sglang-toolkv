@@ -22,7 +22,7 @@ import json
 import math
 from pathlib import Path
 
-from latency_predictor import expected_remaining_wait
+from latency_predictor import expected_remaining_wait, read_json
 
 POLICIES = (
     "lru",
@@ -38,7 +38,7 @@ SCOPES = ("all_rounds", "all_resumes", "long_tool_resumes")
 
 
 def load_timeline(path: Path, timing_from: str | None) -> tuple[list[dict], int]:
-    data = json.loads(path.read_text())
+    data = read_json(path)
     if "results" in data:
         result = data["results"][timing_from or next(iter(data["results"]))]
     else:

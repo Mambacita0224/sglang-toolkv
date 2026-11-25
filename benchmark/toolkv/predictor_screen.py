@@ -19,14 +19,14 @@ import math
 import statistics
 from pathlib import Path
 
-from latency_predictor import ToolLatencyPredictor, phase_wait_s
+from latency_predictor import QUANTILE_LEVELS, ToolLatencyPredictor, phase_wait_s, read_json
 from offline_sim import Cache, simulate  # noqa: F401  (Cache documents the model)
 
 POLICIES = ("toolkv_oracle", "toolkv_remaining", "toolkv_survival")
 
 
 def load_rows(path: Path) -> tuple[list[dict], list[dict]]:
-    data = json.loads(path.read_text())
+    data = read_json(path)
     return data["sessions"], data
 
 
@@ -99,18 +99,25 @@ def make_predictors(prior_path: Path | None, quantiles_path: Path | None = None)
         "gm_online": online(5.0, use_prior=False),
     }
     if phase_quantiles:
-        for source, label in (("lgbm", "lgbm"), ("tool_empirical", "tooldist")):
-            for target in (0.5, 0.9):
-                predictors[f"{label}_p{int(target * 100)}"] = quantile_model(source, target)
+        sample = next(iter(phase_quantiles.values()))
+        for source, label in (("lgbm", "lgbm"), ("lgbm_tac", "lgbm_tac"), ("tool_empirical", "tooldist")):
+            if source not in sample:
+                continue
+            levels = {round(p * 100) for p, _ in sample[source]}
+            for q in QUANTILE_LEVELS:
+                if q in levels:
+                    predictors[f"{label}_p{q}"] = quantile_model(source, q / 100)
     if prior:
         predictors.update(
             {
                 "gm_prior_w5 (batch1)": online(5.0, use_prior=True),
                 "gm_prior_w50": online(50.0, use_prior=True),
-                "prior_p50": quantile_predictor("p50_s"),
-                "prior_p90": quantile_predictor("p90_s"),
             }
         )
+        stats = next(iter(prior["tools"].values()))
+        for q in QUANTILE_LEVELS:
+            if f"p{q}_s" in stats:
+                predictors[f"prior_p{q}"] = quantile_predictor(f"p{q}_s")
     return predictors
 
 

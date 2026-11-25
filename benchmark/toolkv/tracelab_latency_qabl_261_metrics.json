@@ -1,0 +1,152 @@
+{
+  "alphas": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "train_calls": 331790,
+  "holdout_calls": 96731,
+  "holdout_sessions": 697,
+  "replay_tool_calls_missing_features": 3,
+  "results": [
+    {
+      "predictor": "lgbm",
+      "p50_mean_abs_log_error": 0.8488759828921464,
+      "p50_within_2x": 0.6499157457278432,
+      "p90_coverage": 0.8987087903567625,
+      "spearman_p50": 0.8018083936319085,
+      "mean_log_pinball": 0.24669795935217495,
+      "per_quantile": {
+        "p10": {
+          "coverage": 0.18398445172695413,
+          "coverage_calls_over_10s": 0.003185089064527545,
+          "log_pinball": 0.17431276013438696
+        },
+        "p25": {
+          "coverage": 0.3147594876513217,
+          "coverage_calls_over_10s": 0.03774920372773387,
+          "log_pinball": 0.3219323182213744
+        },
+        "p50": {
+          "coverage": 0.5434142105426388,
+          "coverage_calls_over_10s": 0.14273917659549368,
+          "log_pinball": 0.4244379914460732
+        },
+        "p75": {
+          "coverage": 0.7675822642172623,
+          "coverage_calls_over_10s": 0.3207502654240887,
+          "log_pinball": 0.3712172838054194
+        },
+        "p90": {
+          "coverage": 0.8987087903567625,
+          "coverage_calls_over_10s": 0.5480712516220361,
+          "log_pinball": 0.2323856141972761
+        },
+        "p95": {
+          "coverage": 0.9424693221407822,
+          "coverage_calls_over_10s": 0.685383980181668,
+          "log_pinball": 0.1531507931548041
+        },
+        "p99": {
+          "coverage": 0.979096670147109,
+          "coverage_calls_over_10s": 0.8445204671463962,
+          "log_pinball": 0.04944895450589037
+        }
+      }
+    },
+    {
+      "predictor": "lgbm_tac",
+      "p50_mean_abs_log_error": 1.3657935954602975,
+      "p50_within_2x": 0.412670188460783,
+      "p90_coverage": 0.8885155741179146,
+      "spearman_p50": 0.5216264297380853,
+      "mean_log_pinball": 0.3801343631535114,
+      "per_quantile": {
+        "p10": {
+          "coverage": 0.1995637386153353,
+          "coverage_calls_over_10s": 0.00141559513979002,
+          "log_pinball": 0.31080283230453415
+        },
+        "p25": {
+          "coverage": 0.33038012632971847,
+          "coverage_calls_over_10s": 0.014037985136251032,
+          "log_pinball": 0.530466111983634
+        },
+        "p50": {
+          "coverage": 0.5377696912055081,
+          "coverage_calls_over_10s": 0.09449097558098384,
+          "log_pinball": 0.6828967977301488
+        },
+        "p75": {
+          "coverage": 0.7498526842480694,
+          "coverage_calls_over_10s": 0.2402972749793559,
+          "log_pinball": 0.5612112413729393
+        },
+        "p90": {
+          "coverage": 0.8885155741179146,
+          "coverage_calls_over_10s": 0.4649050371593724,
+          "log_pinball": 0.319777540534148
+        },
+        "p95": {
+          "coverage": 0.9363182433759601,
+          "coverage_calls_over_10s": 0.6162557508552554,
+          "log_pinball": 0.19735642119667535
+        },
+        "p99": {
+          "coverage": 0.980905810960292,
+          "coverage_calls_over_10s": 0.8192756871534741,
+          "log_pinball": 0.05842959695250014
+        }
+      }
+    },
+    {
+      "predictor": "tool_empirical",
+      "p50_mean_abs_log_error": 1.6065083762486478,
+      "p50_within_2x": 0.28606134538048816,
+      "p90_coverage": 0.9058109602919436,
+      "spearman_p50": 0.4119594287204663,
+      "mean_log_pinball": 0.4301636319386299,
+      "per_quantile": {
+        "p10": {
+          "coverage": 0.18522500542742243,
+          "coverage_calls_over_10s": 0.0,
+          "log_pinball": 0.3148562269814587
+        },
+        "p25": {
+          "coverage": 0.31657896641200856,
+          "coverage_calls_over_10s": 0.004482717942668397,
+          "log_pinball": 0.5885300919650326
+        },
+        "p50": {
+          "coverage": 0.5423287260547291,
+          "coverage_calls_over_10s": 0.017223074200778576,
+          "log_pinball": 0.8032541881243239
+        },
+        "p75": {
+          "coverage": 0.7690605907103204,
+          "coverage_calls_over_10s": 0.07856553025834612,
+          "log_pinball": 0.6588571290014114
+        },
+        "p90": {
+          "coverage": 0.9058109602919436,
+          "coverage_calls_over_10s": 0.42644803586174357,
+          "log_pinball": 0.3613540419616757
+        },
+        "p95": {
+          "coverage": 0.9494577746534203,
+          "coverage_calls_over_10s": 0.6328889937477882,
+          "log_pinball": 0.22384474727080086
+        },
+        "p99": {
+          "coverage": 0.9881940639505432,
+          "coverage_calls_over_10s": 0.8694113483543706,
+          "log_pinball": 0.0604489982657062
+        }
+      }
+    }
+  ]
+}

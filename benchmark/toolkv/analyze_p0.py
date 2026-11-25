@@ -17,6 +17,8 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
+from latency_predictor import read_json
+
 SCOPES = ("all_rounds", "all_resumes", "long_tool_resumes")
 # Two-sided 95% t quantiles by degrees of freedom; normal beyond the table.
 T95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262}
@@ -32,7 +34,7 @@ def percentile(values: list[float], quantile: float) -> float | None:
 def load_runs(paths: list[Path]) -> list[dict]:
     runs = []
     for path in paths:
-        data = json.loads(path.read_text())
+        data = read_json(path)
         if "job" in data:
             runs.append(_run_record(data, data["job"], path))
         elif "results" in data:

@@ -4,8 +4,16 @@ The launcher is intentionally separate from ``toolkv_modal_p0.py`` so prior
 uniform-burst experiments and their result namespaces remain untouched.
 
 Usage:
-    modal run toolkv_modal_poisson.py --dry-run
-    modal run toolkv_modal_poisson.py
+    modal run toolkv_modal_poisson.py --group 1 --dry-run
+    modal run toolkv_modal_poisson.py --group 1
+
+Explicit jobs (same spec as toolkv_modal_p0.py, ``policy[:hint[~score]]@seed#cap``),
+saved under ``<namespace>_s<seed>``:
+
+    modal run toolkv_modal_poisson.py --mean-s 8 --namespace p234_poisson_8s_cap200k_qabl \
+        --prior-name tracelab_latency_prior_261_holdout_q.json \
+        --quantiles-name tracelab_phase_quantiles_261_qabl.json \
+        --jobs "session_refs@2#200000,toolkv:lgbm_p95~remaining@1#200000"
 """
 
 from __future__ import annotations
@@ -112,9 +120,9 @@ def run_poisson_job(job: dict, mean_interarrival_s: float, namespace: str) -> di
         ]
     replay += [
         "--latency-prior",
-        f"benchmark/toolkv/{PRIOR_NAME}",
+        f"benchmark/toolkv/{job.get('prior_name', PRIOR_NAME)}",
         "--phase-quantiles",
-        f"benchmark/toolkv/{QUANTILES_NAME}",
+        f"benchmark/toolkv/{job.get('quantiles_name', QUANTILES_NAME)}",
     ]
 
     try:
@@ -137,6 +145,7 @@ def run_poisson_job(job: dict, mean_interarrival_s: float, namespace: str) -> di
             "replay_wall_s": time.time() - started,
             "arrival_process": "poisson",
             "poisson_mean_interarrival_s": mean_interarrival_s,
+            "namespace": namespace,
         }
     finally:
         p0.stop_server(process)
@@ -148,25 +157,51 @@ def run_poisson_job(job: dict, mean_interarrival_s: float, namespace: str) -> di
     return result
 
 
+def explicit_jobs(
+    jobs: str, mean_s: float, namespace: str, prior_name: str, quantiles_name: str
+) -> list[tuple[dict, float, str]]:
+    if not namespace:
+        raise SystemExit("--jobs needs --namespace")
+    arguments = []
+    for spec in jobs.split(","):
+        job = p0.parse_job(spec)
+        if job["max_total_tokens"] is None:
+            raise SystemExit(f"{spec}: Poisson jobs must set a cap with #tokens")
+        job.update(prior_name=prior_name, quantiles_name=quantiles_name)
+        arguments.append((job, mean_s, f"{namespace}_s{job['seed']}"))
+    return arguments
+
+
 @app.local_entrypoint()
-def main(group: int, dry_run: bool = False, skip_existing: bool = True) -> None:
+def main(
+    group: int = 0,
+    jobs: str = "",
+    mean_s: float = 8.0,
+    namespace: str = "",
+    prior_name: str = PRIOR_NAME,
+    quantiles_name: str = QUANTILES_NAME,
+    dry_run: bool = False,
+    skip_existing: bool = True,
+) -> None:
     groups = {
         1: (2.0, 8.0),
         2: (16.0,),
     }
-    if group not in groups:
-        raise SystemExit("--group must be 1 or 2")
+    if jobs:
+        candidates = explicit_jobs(jobs, mean_s, namespace, prior_name, quantiles_name)
+    elif group in groups:
+        candidates = [(job, m, load_tag(m)) for m in groups[group] for job in experiment_jobs()]
+    else:
+        raise SystemExit("pass --jobs, or --group 1 or 2")
 
     arguments = []
-    for mean_s in groups[group]:
-        namespace = load_tag(mean_s)
-        out_dir = p0.RESULTS_DIR / namespace
+    for job, m, ns in candidates:
+        out_dir = p0.RESULTS_DIR / ns
         out_dir.mkdir(parents=True, exist_ok=True)
-        for job in experiment_jobs():
-            output = out_dir / f"{p0.job_tag(job)}.json"
-            if skip_existing and output.exists():
-                continue
-            arguments.append((job, mean_s, namespace))
+        output = out_dir / f"{p0.job_tag(job)}.json"
+        if skip_existing and (output.exists() or output.with_suffix(".json.gz").exists()):
+            continue
+        arguments.append((job, m, ns))
 
     print(f"{len(arguments)} jobs:")
     for job, mean_s, namespace in arguments:
@@ -183,7 +218,7 @@ def main(group: int, dry_run: bool = False, skip_existing: bool = True) -> None:
         if isinstance(result, Exception):
             print(f"!!! job failed: {result!r}")
             continue
-        namespace = load_tag(float(result["job"]["poisson_mean_interarrival_s"]))
+        namespace = result["job"]["namespace"]
         out_dir = p0.RESULTS_DIR / namespace
         path = out_dir / f"{result['job']['tag']}.json"
         path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
