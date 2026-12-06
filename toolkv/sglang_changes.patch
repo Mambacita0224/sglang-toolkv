@@ -1,0 +1,748 @@
+diff --git a/sglang/docs/docs/advanced_features/session_radix_cache.mdx b/sglang/docs/docs/advanced_features/session_radix_cache.mdx
+index e1f2d0e..d41cfb6 100644
+--- a/sglang/docs/docs/advanced_features/session_radix_cache.mdx
++++ b/sglang/docs/docs/advanced_features/session_radix_cache.mdx
+@@ -44,13 +44,55 @@ curl -X POST http://localhost:30000/close_session \
+ 
+ Closing removes the session's references but does not immediately free its KV. The KV remains reusable and returns to the normal eviction order.
+ 
++## Prioritize KV while a tool runs
++
++After the model selects a tool, you can tell SGLang how soon you expect the session to resume and how many prompt tokens would need to be recomputed after a cache miss:
++
++```bash Command
++curl -X POST http://localhost:30000/update_session_retention \
++  -H "Content-Type: application/json" \
++  -d '{
++    "session_id": "agent-42",
++    "expected_resume_seconds": 2.5,
++    "recompute_tokens": 8192
++  }'
++```
++
++The hint affects eviction order but does not pin memory. SGLang computes the session value when eviction starts:
++
++```text
++score = recompute_tokens / expected_resume_seconds
++        * exp(-elapsed_wait / expected_resume_seconds)
++```
++
++The score decays while the tool remains outstanding. Pass `"score_mode": "remaining"` to rank by time left instead, so a session gains value as its expected return approaches:
++
++```text
++score = recompute_tokens / max(expected_resume_seconds - elapsed_wait,
++                               0.05 * expected_resume_seconds)
++```
++
++With `"score_mode": "survival"`, send the wait distribution instead of a single estimate as `"resume_quantiles": [[0.1, 0.5], [0.5, 4.0], [0.9, 60.0]]` (probability, seconds). SGLang ranks by `recompute_tokens / E[wait - elapsed | wait > elapsed]`, using a piecewise-linear CDF through the knots with an exponential tail, so a heavy-tailed tool that has already run long loses priority while a memoryless one keeps it. `expected_resume_seconds` is still required.
++
++The default is `"exp"`. Scores from sessions that share a prefix are added on that prefix, so shared-prefix fanout is included without a separate client hint. Lower-scored referenced Full-attention KV is evicted before higher-scored KV.
++
++Clear the hint immediately before resuming the model, or close the session when the task ends:
++
++```bash Command
++curl -X POST http://localhost:30000/update_session_retention \
++  -H "Content-Type: application/json" \
++  -d '{"session_id": "agent-42"}'
++```
++
++Retention hints currently refine Full-attention eviction. SWA and Mamba continue to use their session-reference eviction behavior.
++
+ ## Eviction behavior
+ 
+ The cache tracks references independently for each UnifiedRadixCache component. Device and host eviction use the same session preference.
+ 
+ | Component | Referenced data | Eviction order |
+ | --- | --- | --- |
+-| Full attention | The reusable prefix path from the registered leaf to the root | Unreferenced nodes first, then referenced nodes with fewer session references, then the configured policy such as LRU |
++| Full attention | The reusable prefix path from the registered leaf to the root | Unreferenced nodes first, then lower tool-retention score, fewer session references, and the configured policy such as LRU |
+ | Sliding-window attention (SWA) | The reusable tail covering the sliding window plus page-alignment allowance | Two LRU passes: unreferenced nodes first, then referenced nodes if more space is required |
+ | Mamba | The reusable state on the registered leaf | Two LRU passes: unreferenced nodes first, then referenced nodes if more space is required |
+ 
+diff --git a/sglang/python/sglang/srt/entrypoints/engine.py b/sglang/python/sglang/srt/entrypoints/engine.py
+index 2685c3e..9e6e81d 100644
+--- a/sglang/python/sglang/srt/entrypoints/engine.py
++++ b/sglang/python/sglang/srt/entrypoints/engine.py
+@@ -91,6 +91,7 @@ from sglang.srt.managers.io_struct import (
+     RpcReqInput,
+     RpcReqOutput,
+     UnloadLoRAAdapterReqInput,
++    UpdateSessionRetentionReqInput,
+     UpdateWeightFromDiskReqInput,
+     UpdateWeightsFromDistributedReqInput,
+     UpdateWeightsFromIPCReqInput,
+@@ -1584,6 +1585,31 @@ class Engine(EngineScoreMixin, EngineBase):
+         obj = CloseSessionReqInput(session_id=session_id)
+         self.loop.run_until_complete(self.tokenizer_manager.close_session(obj, None))
+ 
++    def update_session_retention(
++        self,
++        session_id: str,
++        expected_resume_seconds: Optional[float] = None,
++        recompute_tokens: Optional[int] = None,
++        score_mode: Optional[str] = None,
++        resume_quantiles: Optional[List[List[float]]] = None,
++    ) -> None:
++        """Set or clear a tool-aware KV retention hint for a session.
++
++        ``score_mode`` is ``"exp"`` (default), ``"remaining"`` or
++        ``"survival"``; the last needs ``resume_quantiles`` as
++        ``[[probability, seconds], ...]``. See the session radix cache docs.
++        """
++        obj = UpdateSessionRetentionReqInput(
++            session_id=session_id,
++            expected_resume_seconds=expected_resume_seconds,
++            recompute_tokens=recompute_tokens,
++            score_mode=score_mode,
++            resume_quantiles=resume_quantiles,
++        )
++        self.loop.run_until_complete(
++            self.tokenizer_manager.update_session_retention(obj, None)
++        )
++
+     def start_profile(self, **kwargs):
+         req = ProfileReq(req_type=ProfileReqType.START_PROFILE, **kwargs)
+         self.loop.run_until_complete(self.tokenizer_manager.start_profile(req))
+diff --git a/sglang/python/sglang/srt/entrypoints/http_server.py b/sglang/python/sglang/srt/entrypoints/http_server.py
+index 4500dfe..cd24fe3 100644
+--- a/sglang/python/sglang/srt/entrypoints/http_server.py
++++ b/sglang/python/sglang/srt/entrypoints/http_server.py
+@@ -155,6 +155,7 @@ from sglang.srt.managers.io_struct import (
+     SetInternalStateReq,
+     SlowDownReqInput,
+     UnloadLoRAAdapterReqInput,
++    UpdateSessionRetentionReqInput,
+     UpdateWeightFromDiskReqInput,
+     UpdateWeightsFromDistributedReqInput,
+     UpdateWeightsFromIPCReqInput,
+@@ -1700,6 +1701,18 @@ async def close_session(obj: Annotated[CloseSessionReqInput, Body()], request: R
+         return _create_error_response(e)
+ 
+ 
++@app.api_route("/update_session_retention", methods=["POST"])
++async def update_session_retention(
++    obj: Annotated[UpdateSessionRetentionReqInput, Body()], request: Request
++):
++    """Set or clear a tool-aware KV retention hint for an active session."""
++    try:
++        await _global_state.tokenizer_manager.update_session_retention(obj, request)
++        return Response(status_code=200)
++    except Exception as e:
++        return _create_error_response(e)
++
++
+ @app.api_route("/configure_logging", methods=["GET", "POST"])
+ @auth_level(AuthLevel.ADMIN_OPTIONAL)
+ async def configure_logging(
+diff --git a/sglang/python/sglang/srt/environ.py b/sglang/python/sglang/srt/environ.py
+index bd4646c..288bbad 100644
+--- a/sglang/python/sglang/srt/environ.py
++++ b/sglang/python/sglang/srt/environ.py
+@@ -776,6 +776,9 @@ class Envs:
+     SGLANG_OPT_UNIFIED_CACHE_FREE_OUT_OF_WINDOW_SLOTS = EnvBool(True)
+     # Decode batches between SWA out-of-window evictions.
+     SGLANG_SWA_EVICTION_INTERVAL = EnvInt(128)
++    # Ablation: rank a shared radix node by its best waiting session's
++    # retention score instead of the sum over all sessions that cover it.
++    SGLANG_USE_RETENTION_MAX_AGGREGATION = EnvBool(False)
+     # The tree-core registry falls back to Python for:
+     # - Session-aware caching.
+     # - C128 or other unsupported components.
+diff --git a/sglang/python/sglang/srt/managers/io_struct.py b/sglang/python/sglang/srt/managers/io_struct.py
+index be5db59..27ac59b 100644
+--- a/sglang/python/sglang/srt/managers/io_struct.py
++++ b/sglang/python/sglang/srt/managers/io_struct.py
+@@ -2512,6 +2512,20 @@ class CloseSessionReqInput(BaseReq, kw_only=True):
+     session_id: str
+ 
+ 
++class UpdateSessionRetentionReqInput(BaseReq, kw_only=True):
++    """Set a tool-wait retention hint, or clear it when values are omitted."""
++
++    session_id: str
++    expected_resume_seconds: Optional[float] = None
++    recompute_tokens: Optional[int] = None
++    # "exp" decays value while the tool runs; "remaining" grows it as the
++    # expected return approaches; "survival" uses resume_quantiles to rank by
++    # expected remaining wait given time already waited. None means "exp".
++    score_mode: Optional[str] = None
++    # [[probability, seconds], ...] knots of the wait distribution; required by "survival".
++    resume_quantiles: Optional[List[List[float]]] = None
++
++
+ class ReleaseUocrDocReqInput(BaseReq, kw_only=True):
+     """Free the KV a split document retained for its next window."""
+ 
+diff --git a/sglang/python/sglang/srt/managers/scheduler.py b/sglang/python/sglang/srt/managers/scheduler.py
+index 8970e5f..afbc6f8 100644
+--- a/sglang/python/sglang/srt/managers/scheduler.py
++++ b/sglang/python/sglang/srt/managers/scheduler.py
+@@ -201,6 +201,7 @@ from sglang.srt.managers.io_struct import (
+     TokenizedGenerateReqInput,
+     UnloadLoRAAdapterReqInput,
+     UnloadLoRAAdapterReqOutput,
++    UpdateSessionRetentionReqInput,
+     UpdateWeightFromDiskReqInput,
+     UpdateWeightsFromDistributedReqInput,
+     UpdateWeightsFromIPCReqInput,
+@@ -1911,6 +1912,7 @@ class Scheduler(
+                 (AbortReq, self.abort_request),
+                 (OpenSessionReqInput, self.open_session),
+                 (CloseSessionReqInput, self.close_session),
++                (UpdateSessionRetentionReqInput, self.update_session_retention),
+                 (ReleaseUocrDocReqInput, self.release_uocr_doc),
+                 (
+                     UpdateWeightFromDiskReqInput,
+@@ -6445,6 +6447,20 @@ class Scheduler(
+         ):
+             self.session_controller.close(recv_req)
+ 
++    def update_session_retention(self, recv_req: UpdateSessionRetentionReqInput):
++        if not self.enable_session_radix_cache:
++            logger.warning(
++                "Ignoring session retention hint because session radix cache is disabled"
++            )
++            return
++        self.tree_cache.update_session_retention(
++            recv_req.session_id,
++            recv_req.expected_resume_seconds,
++            recv_req.recompute_tokens,
++            score_mode=recv_req.score_mode or "exp",
++            resume_quantiles=recv_req.resume_quantiles,
++        )
++
+     def release_uocr_doc(self, recv_req: ReleaseUocrDocReqInput):
+         """Free the window a split document retained for its next window."""
+         if self.uocr_runtime is not None:
+diff --git a/sglang/python/sglang/srt/managers/tokenizer_control_mixin.py b/sglang/python/sglang/srt/managers/tokenizer_control_mixin.py
+index 218e62f..2ec6b13 100644
+--- a/sglang/python/sglang/srt/managers/tokenizer_control_mixin.py
++++ b/sglang/python/sglang/srt/managers/tokenizer_control_mixin.py
+@@ -78,6 +78,7 @@ from sglang.srt.managers.io_struct import (
+     SlowDownReqOutput,
+     UnloadLoRAAdapterReqInput,
+     UnloadLoRAAdapterReqOutput,
++    UpdateSessionRetentionReqInput,
+     UpdateWeightsFromDistributedReqInput,
+     UpdateWeightsFromDistributedReqOutput,
+     UpdateWeightsFromIPCReqInput,
+@@ -91,6 +92,7 @@ from sglang.srt.managers.load_snapshot import LoadSnapshot
+ from sglang.srt.runtime_context import (
+     get_disagg,
+     get_lora,
++    get_memory,
+     get_parallel,
+     get_serving,
+     get_spec,
+@@ -1063,6 +1065,31 @@ class TokenizerControlMixin:
+     ):
+         await self._async_dispatch_to_scheduler(obj)
+ 
++    async def update_session_retention(
++        self: TokenizerManager,
++        obj: UpdateSessionRetentionReqInput,
++        request: Optional[fastapi.Request] = None,
++    ):
++        if not get_memory().enable_session_radix_cache:
++            raise ValueError(
++                "Session retention hints require --enable-session-radix-cache"
++            )
++        has_resume = obj.expected_resume_seconds is not None
++        has_tokens = obj.recompute_tokens is not None
++        if has_resume != has_tokens:
++            raise ValueError(
++                "expected_resume_seconds and recompute_tokens must be set together"
++            )
++        if has_resume and obj.expected_resume_seconds <= 0:
++            raise ValueError("expected_resume_seconds must be greater than 0")
++        if has_tokens and obj.recompute_tokens < 0:
++            raise ValueError("recompute_tokens must be non-negative")
++        if obj.score_mode not in (None, "exp", "remaining", "survival"):
++            raise ValueError("score_mode must be 'exp', 'remaining' or 'survival'")
++        if obj.score_mode == "survival" and not obj.resume_quantiles:
++            raise ValueError("score_mode 'survival' needs resume_quantiles")
++        await self._async_dispatch_to_scheduler(obj)
++
+     def release_uocr_doc(self: TokenizerManager, doc_id: str) -> None:
+         """Tell the scheduler to free a split document's retained window.
+ 
+diff --git a/sglang/python/sglang/srt/mem_cache/base_prefix_cache.py b/sglang/python/sglang/srt/mem_cache/base_prefix_cache.py
+index 20d0204..f7592e5 100644
+--- a/sglang/python/sglang/srt/mem_cache/base_prefix_cache.py
++++ b/sglang/python/sglang/srt/mem_cache/base_prefix_cache.py
+@@ -720,6 +720,17 @@ class BasePrefixCache(ABC, PrefixCacheTrait):
+     def release_radix_session(self, session_id: str) -> None:
+         pass
+ 
++    def update_session_retention(
++        self,
++        session_id: str,
++        expected_resume_seconds: Optional[float],
++        recompute_tokens: Optional[int],
++        *,
++        score_mode: str = "exp",
++        resume_quantiles: Optional[list[list[float]]] = None,
++    ) -> None:
++        pass
++
+     def retained_window_tokens(self) -> int:
+         """KV tokens held outside the prefix tree and streaming-session records"""
+         return 0
+diff --git a/sglang/python/sglang/srt/mem_cache/unified_cache/components/full.py b/sglang/python/sglang/srt/mem_cache/unified_cache/components/full.py
+index 66b2ce2..8dfe7f1 100644
+--- a/sglang/python/sglang/srt/mem_cache/unified_cache/components/full.py
++++ b/sglang/python/sglang/srt/mem_cache/unified_cache/components/full.py
+@@ -56,6 +56,7 @@ class FullComponent(TreeComponent):
+             if cache.enable_session_radix_cache
+             else None
+         )
++        self._session_retention_scores = {}
+ 
+     def _ensure_eviction_strategy(self) -> None:
+         if self.session_ref_eviction_strategy is None:
+@@ -202,10 +203,20 @@ class FullComponent(TreeComponent):
+ 
+     def _session_ref_eviction_strategy(self, node: UnifiedTreeNode):
+         ref = self.session_ref(node)
+-        return ref > 0, ref, self.tree_core.eviction_strategy.get_priority(node)
++        return (
++            ref > 0,
++            self._session_retention_scores.get(node, 0.0),
++            ref,
++            self.tree_core.eviction_strategy.get_priority(node),
++        )
+ 
+     def _evict_device_start(self, request_cnt: int) -> None:
+         self._ensure_eviction_strategy()
++        self._session_retention_scores = (
++            self.cache.session_refs.build_retention_scores(self)
++            if self.cache.enable_session_radix_cache
++            else {}
++        )
+         self._evict_device_request_cnt = request_cnt
+         self._evict_device_last_node = None
+         self._evict_device_heap = [
+@@ -244,6 +255,7 @@ class FullComponent(TreeComponent):
+     def _evict_device_end(self) -> None:
+         self._evict_device_heap = []
+         self._evict_device_last_node = None
++        self._session_retention_scores = {}
+ 
+     def drive_host_eviction(
+         self,
+@@ -255,6 +267,11 @@ class FullComponent(TreeComponent):
+     ) -> None:
+         """Evict host leaves to free KV host pool space."""
+         self._ensure_eviction_strategy()
++        self._session_retention_scores = (
++            self.cache.session_refs.build_retention_scores(self)
++            if self.cache.enable_session_radix_cache
++            else {}
++        )
+         heap = [
+             (self.session_ref_eviction_strategy(n), n)
+             for n in self.tree_core.evictable_host_leaves
+@@ -276,6 +293,7 @@ class FullComponent(TreeComponent):
+                     heap,
+                     (self.session_ref_eviction_strategy(x.parent), x.parent),
+                 )
++        self._session_retention_scores = {}
+ 
+     def acquire_component_lock(
+         self,
+diff --git a/sglang/python/sglang/srt/mem_cache/unified_cache/session_ref_tracker.py b/sglang/python/sglang/srt/mem_cache/unified_cache/session_ref_tracker.py
+index af0762c..2a3ce2c 100644
+--- a/sglang/python/sglang/srt/mem_cache/unified_cache/session_ref_tracker.py
++++ b/sglang/python/sglang/srt/mem_cache/unified_cache/session_ref_tracker.py
+@@ -6,10 +6,13 @@ tag each request's KV by session_id for each tree component; ``release_radix_ses
+ from __future__ import annotations
+ 
+ import logging
++import math
++import time
+ from collections import OrderedDict
+ from dataclasses import dataclass
+ from typing import TYPE_CHECKING, Optional
+ 
++from sglang.srt.environ import envs
+ from sglang.srt.mem_cache.unified_cache.unified_tree_core_interface import NodeId
+ 
+ if TYPE_CHECKING:
+@@ -25,6 +28,89 @@ logger = logging.getLogger(__name__)
+ # out of this LRU after 8192 later closes, an extremely late finish can tag
+ # again; explicit register_session clears the tombstone for intentional id reuse.
+ _CLOSED_SESSION_TOMBSTONE_LIMIT = 8192
++SCORE_MODES = ("exp", "remaining", "survival")
++
++
++def expected_remaining_wait(
++    quantiles: tuple[tuple[float, float], ...], elapsed: float
++) -> float:
++    """E[T - elapsed | T > elapsed] for a wait T given as (probability, seconds) knots.
++
++    The CDF is piecewise linear through (0, 0) and the knots, with an
++    exponential tail past the last knot fitted to the last two knots, so a
++    heavy-tailed tool's expected remaining wait grows as it stays outstanding.
++    """
++    xs = [0.0] + [seconds for _, seconds in quantiles]
++    survival = [1.0] + [1.0 - p for p, _ in quantiles]
++    tail_s = survival[-1]
++    if len(xs) >= 3 and survival[-2] > tail_s > 0:
++        theta = max(xs[-1] - xs[-2], 1e-3) / math.log(survival[-2] / tail_s)
++    else:
++        theta = max(xs[-1], 1e-3)
++    if elapsed >= xs[-1]:
++        return theta
++    area = tail_s * theta
++    s_now = tail_s
++    for k in range(len(xs) - 1, 0, -1):
++        left, right = xs[k - 1], xs[k]
++        if right <= elapsed:
++            break
++        start = max(left, elapsed)
++        width = right - left
++        s_start = (
++            survival[k - 1] + (survival[k] - survival[k - 1]) * (start - left) / width
++            if width > 0
++            else survival[k]
++        )
++        area += (s_start + survival[k]) * (right - start) / 2
++        s_now = s_start
++    return area / max(s_now, 1e-9)
++
++
++def validate_resume_quantiles(
++    quantiles: Optional[list[list[float]]],
++) -> tuple[tuple[float, float], ...]:
++    """Knots must be strictly increasing in probability within (0, 1) and non-decreasing in seconds."""
++    if not quantiles:
++        return ()
++    knots = tuple((float(p), float(seconds)) for p, seconds in quantiles)
++    probabilities = [p for p, _ in knots]
++    seconds = [s for _, s in knots]
++    if not all(0.0 < p < 1.0 for p in probabilities):
++        raise ValueError("resume_quantiles probabilities must lie in (0, 1)")
++    if any(b <= a for a, b in zip(probabilities, probabilities[1:])):
++        raise ValueError("resume_quantiles probabilities must be strictly increasing")
++    if seconds[0] < 0 or any(b < a for a, b in zip(seconds, seconds[1:])):
++        raise ValueError("resume_quantiles seconds must be non-negative and non-decreasing")
++    return knots
++
++
++@dataclass(frozen=True, kw_only=True)
++class SessionRetentionHint:
++    """A tool-wait retention hint supplied by the agent orchestrator.
++
++    The score is recomputation value per expected wait second, exponentially
++    decayed while the tool is outstanding.  It is recomputed when an eviction
++    walk starts, so no timer or heap mutation is needed while the tool runs.
++    """
++
++    expected_resume_seconds: float
++    recompute_tokens: int
++    created_at: float
++    score_mode: str = "exp"
++    resume_quantiles: tuple[tuple[float, float], ...] = ()
++
++    def score(self, now: float) -> float:
++        elapsed = max(now - self.created_at, 0.0)
++        expected = self.expected_resume_seconds
++        if self.score_mode == "survival":
++            remaining = expected_remaining_wait(self.resume_quantiles, elapsed)
++            return self.recompute_tokens / max(remaining, 1e-3)
++        if self.score_mode == "remaining":
++            # Floor at 5% of the estimate so an overdue tool stays finite and
++            # keeps its rank instead of overtaking every on-time session.
++            return self.recompute_tokens / max(expected - elapsed, 0.05 * expected)
++        return self.recompute_tokens / expected * math.exp(-elapsed / expected)
+ 
+ 
+ @dataclass(kw_only=True)
+@@ -44,6 +130,7 @@ class UnifiedSessionRefTracker:
+         self._closed_session_ids: OrderedDict[str, None] = OrderedDict()
+         self._session_incarnation_counter: int = 0
+         self._session_generations: dict[str, int] = {}
++        self._retention_hints: dict[str, SessionRetentionHint] = {}
+         for component in self.components:
+             component.reset_session_state()
+ 
+@@ -107,6 +194,7 @@ class UnifiedSessionRefTracker:
+ 
+         self._remember_closed_session(session_id)
+         self._session_generations.pop(session_id, None)
++        self._retention_hints.pop(session_id, None)
+ 
+         indexed = 0
+         for component in self.components:
+@@ -118,3 +206,70 @@ class UnifiedSessionRefTracker:
+             indexed,
+         )
+         return 0
++
++    def update_retention_hint(
++        self,
++        session_id: str,
++        expected_resume_seconds: Optional[float],
++        recompute_tokens: Optional[int],
++        *,
++        score_mode: str = "exp",
++        resume_quantiles: Optional[list[list[float]]] = None,
++    ) -> None:
++        """Set or clear the hint used to rank referenced session KV.
++
++        Passing ``None`` for either value clears the hint. Unknown sessions are
++        ignored so a late tool completion cannot resurrect closed-session state.
++        """
++        if expected_resume_seconds is None or recompute_tokens is None:
++            self._retention_hints.pop(session_id, None)
++            return
++        if session_id not in self._session_generations:
++            logger.warning("Ignoring retention hint for unknown session %s", session_id)
++            return
++        if expected_resume_seconds <= 0:
++            raise ValueError("expected_resume_seconds must be greater than 0")
++        if recompute_tokens < 0:
++            raise ValueError("recompute_tokens must be non-negative")
++        if score_mode not in SCORE_MODES:
++            raise ValueError(f"score_mode must be one of {SCORE_MODES}")
++        knots = validate_resume_quantiles(resume_quantiles)
++        if score_mode == "survival" and not knots:
++            raise ValueError("score_mode 'survival' needs resume_quantiles")
++        self._retention_hints[session_id] = SessionRetentionHint(
++            expected_resume_seconds=expected_resume_seconds,
++            recompute_tokens=recompute_tokens,
++            created_at=time.monotonic(),
++            score_mode=score_mode,
++            resume_quantiles=knots,
++        )
++
++    def build_retention_scores(self, component: TreeComponent) -> dict[object, float]:
++        """Aggregate tool-aware scores over every session covering each node.
++
++        Summation naturally accounts for shared-prefix fanout: a node useful to
++        several waiting sessions receives each session's value once.
++        """
++        use_max = envs.SGLANG_USE_RETENTION_MAX_AGGREGATION.get()
++        now = time.monotonic()
++        scores: dict[object, float] = {}
++        root = self.tree_core.root_node
++        for session_id, leaves in component._session_leaves.items():
++            hint = self._retention_hints.get(session_id)
++            if hint is None:
++                continue
++            session_score = hint.score(now)
++            visited = set()
++            for leaf in leaves:
++                node = leaf
++                while node is not None and node is not root:
++                    if node not in visited:
++                        previous = scores.get(node, 0.0)
++                        scores[node] = (
++                            max(previous, session_score)
++                            if use_max
++                            else previous + session_score
++                        )
++                        visited.add(node)
++                    node = node.parent
++        return scores
+diff --git a/sglang/python/sglang/srt/mem_cache/unified_radix_cache.py b/sglang/python/sglang/srt/mem_cache/unified_radix_cache.py
+index 39ef5f9..c9d15b3 100644
+--- a/sglang/python/sglang/srt/mem_cache/unified_radix_cache.py
++++ b/sglang/python/sglang/srt/mem_cache/unified_radix_cache.py
+@@ -4178,6 +4178,23 @@ class UnifiedRadixCache(BasePrefixCache):
+     def release_radix_session(self, session_id: str) -> int:
+         return self.session_refs.release_radix_session(session_id)
+ 
++    def update_session_retention(
++        self,
++        session_id: str,
++        expected_resume_seconds: Optional[float],
++        recompute_tokens: Optional[int],
++        *,
++        score_mode: str = "exp",
++        resume_quantiles: Optional[list[list[float]]] = None,
++    ) -> None:
++        self.session_refs.update_retention_hint(
++            session_id,
++            expected_resume_seconds,
++            recompute_tokens,
++            score_mode=score_mode,
++            resume_quantiles=resume_quantiles,
++        )
++
+     # ---- Streaming session API (delegates to self.session) ----
+ 
+     def release_session(self, session_id: str) -> None:
+diff --git a/sglang/test/registered/unit/mem_cache/test_session_unified_radix_cache.py b/sglang/test/registered/unit/mem_cache/test_session_unified_radix_cache.py
+index 6445e9b..f244395 100644
+--- a/sglang/test/registered/unit/mem_cache/test_session_unified_radix_cache.py
++++ b/sglang/test/registered/unit/mem_cache/test_session_unified_radix_cache.py
+@@ -4,6 +4,7 @@ from sglang.test.ci.ci_register import register_cpu_ci
+ 
+ register_cpu_ci(est_time=12, suite="base-a-test-cpu")
+ 
++import math
+ import unittest
+ from array import array
+ from types import SimpleNamespace
+@@ -21,6 +22,10 @@ from sglang.srt.mem_cache.cache_init_params import CacheInitParams
+ from sglang.srt.mem_cache.memory_pool import MHATokenToKVPool, ReqToTokenPool
+ from sglang.srt.mem_cache.radix_cache import RadixKey
+ from sglang.srt.mem_cache.unified_cache.components import ComponentType
++from sglang.srt.mem_cache.unified_cache.session_ref_tracker import (
++    SessionRetentionHint,
++    expected_remaining_wait,
++)
+ from sglang.srt.mem_cache.unified_cache.unified_tree_core import UnifiedTreeCore
+ from sglang.srt.mem_cache.unified_radix_cache import UnifiedRadixCache
+ from sglang.test.test_utils import CustomTestCase
+@@ -150,6 +155,149 @@ class TestSessionUnifiedRadixCache(CustomTestCase):
+         self.assertEqual(match_len(self.cache, [1, 2, 3, 4]), 4)
+         self.assertEqual(self.full.session_ref(referenced), 1)
+ 
++    def test_tool_retention_hint_orders_referenced_sessions(self):
++        insert(self.cache, [1, 2, 3])
++        insert(self.cache, [7, 8, 9])
++        register(self.cache, [1, 2, 3], "slow-low-value")
++        register(self.cache, [7, 8, 9], "soon-high-value")
++        self.cache.update_session_retention("slow-low-value", 30.0, 3)
++        self.cache.update_session_retention("soon-high-value", 1.0, 3000)
++
++        self.cache.evict(EvictParams(num_tokens=3))
++
++        self.assertEqual(match_len(self.cache, [1, 2, 3]), 0)
++        self.assertEqual(match_len(self.cache, [7, 8, 9]), 3)
++
++    def test_retention_hint_clear_restores_default_ordering(self):
++        insert(self.cache, [1, 2, 3])
++        register(self.cache, [1, 2, 3], "s1")
++        self.cache.update_session_retention("s1", 1.0, 3000)
++        self.assertTrue(self.cache.session_refs._retention_hints)
++
++        self.cache.update_session_retention("s1", None, None)
++
++        self.assertFalse(self.cache.session_refs._retention_hints)
++
++    def test_remaining_score_grows_toward_expected_return(self):
++        exp_hint = SessionRetentionHint(
++            expected_resume_seconds=10.0, recompute_tokens=1000, created_at=0.0
++        )
++        remaining_hint = SessionRetentionHint(
++            expected_resume_seconds=10.0,
++            recompute_tokens=1000,
++            created_at=0.0,
++            score_mode="remaining",
++        )
++
++        self.assertAlmostEqual(exp_hint.score(0.0), remaining_hint.score(0.0))
++        self.assertLess(exp_hint.score(8.0), exp_hint.score(0.0))
++        self.assertAlmostEqual(remaining_hint.score(8.0), 500.0)
++        # Overdue tools are capped at the 5% floor instead of diverging.
++        self.assertAlmostEqual(remaining_hint.score(30.0), 2000.0)
++
++    def test_remaining_mode_keeps_session_about_to_return(self):
++        insert(self.cache, [1, 2, 3])
++        insert(self.cache, [7, 8, 9])
++        register(self.cache, [1, 2, 3], "fresh-long-wait")
++        register(self.cache, [7, 8, 9], "almost-back")
++        self.cache.update_session_retention(
++            "fresh-long-wait", 100.0, 3000, score_mode="remaining"
++        )
++        self.cache.update_session_retention(
++            "almost-back", 100.0, 3000, score_mode="remaining"
++        )
++        tracker = self.cache.session_refs
++        hint = tracker._retention_hints["almost-back"]
++        tracker._retention_hints["almost-back"] = SessionRetentionHint(
++            expected_resume_seconds=hint.expected_resume_seconds,
++            recompute_tokens=hint.recompute_tokens,
++            created_at=hint.created_at - 90.0,
++            score_mode="remaining",
++        )
++
++        self.cache.evict(EvictParams(num_tokens=3))
++
++        self.assertEqual(match_len(self.cache, [1, 2, 3]), 0)
++        self.assertEqual(match_len(self.cache, [7, 8, 9]), 3)
++
++    def test_shared_prefix_score_sums_sessions_unless_max_ablation(self):
++        insert(self.cache, [1, 2, 3, 4, 5])
++        insert(self.cache, [1, 2, 3, 6, 7])
++        register(self.cache, [1, 2, 3, 4, 5], "a")
++        register(self.cache, [1, 2, 3, 6, 7], "b")
++        self.cache.update_session_retention("a", 1.0, 100)
++        self.cache.update_session_retention("b", 1.0, 300)
++        shared = self.cache.tree_core.node_by_id(
++            self.cache.match_prefix(
++                MatchPrefixParams(key=RadixKey(array("q", [1, 2, 3])))
++            ).last_device_node
++        )
++        tracker = self.cache.session_refs
++
++        summed = tracker.build_retention_scores(self.full)
++        with envs.SGLANG_USE_RETENTION_MAX_AGGREGATION.override(True):
++            maxed = tracker.build_retention_scores(self.full)
++
++        self.assertAlmostEqual(summed[shared], 400.0, delta=1.0)
++        self.assertAlmostEqual(maxed[shared], 300.0, delta=1.0)
++
++    def test_expected_remaining_wait_tracks_tail_shape(self):
++        # Exponential waits are memoryless: remaining wait stays near the mean.
++        memoryless = tuple(
++            (p, -10.0 * math.log(1.0 - p)) for p in (0.1, 0.25, 0.5, 0.75, 0.9)
++        )
++        for elapsed in (0.0, 5.0, 30.0):
++            self.assertAlmostEqual(
++                expected_remaining_wait(memoryless, elapsed), 10.0, delta=0.5
++            )
++        # Heavy-tailed waits: the longer a tool has run, the longer it will run.
++        heavy = ((0.1, 0.2), (0.25, 0.5), (0.5, 2.0), (0.75, 20.0), (0.9, 120.0))
++        waits = [expected_remaining_wait(heavy, t) for t in (0.0, 1.0, 5.0, 30.0)]
++        self.assertEqual(waits, sorted(waits))
++        self.assertGreater(waits[-1], 2 * waits[0])
++
++    def test_survival_mode_demotes_long_outstanding_heavy_tail_session(self):
++        heavy = [[0.1, 0.2], [0.25, 0.5], [0.5, 2.0], [0.75, 20.0], [0.9, 120.0]]
++        insert(self.cache, [1, 2, 3])
++        insert(self.cache, [7, 8, 9])
++        register(self.cache, [1, 2, 3], "just-started")
++        register(self.cache, [7, 8, 9], "running-long")
++        for session_id in ("just-started", "running-long"):
++            self.cache.update_session_retention(
++                session_id, 2.0, 3000, score_mode="survival", resume_quantiles=heavy
++            )
++        tracker = self.cache.session_refs
++        hint = tracker._retention_hints["running-long"]
++        tracker._retention_hints["running-long"] = SessionRetentionHint(
++            expected_resume_seconds=hint.expected_resume_seconds,
++            recompute_tokens=hint.recompute_tokens,
++            created_at=hint.created_at - 60.0,
++            score_mode="survival",
++            resume_quantiles=hint.resume_quantiles,
++        )
++
++        self.cache.evict(EvictParams(num_tokens=3))
++
++        self.assertEqual(match_len(self.cache, [7, 8, 9]), 0)
++        self.assertEqual(match_len(self.cache, [1, 2, 3]), 3)
++
++    def test_survival_mode_requires_valid_quantiles(self):
++        insert(self.cache, [1, 2, 3])
++        register(self.cache, [1, 2, 3], "s1")
++        with self.assertRaises(ValueError):
++            self.cache.update_session_retention("s1", 1.0, 10, score_mode="survival")
++        with self.assertRaises(ValueError):
++            self.cache.update_session_retention(
++                "s1", 1.0, 10, score_mode="survival",
++                resume_quantiles=[[0.5, 2.0], [0.25, 1.0]],
++            )
++
++    def test_invalid_score_mode_is_rejected(self):
++        insert(self.cache, [1, 2, 3])
++        register(self.cache, [1, 2, 3], "s1")
++        with self.assertRaises(ValueError):
++            self.cache.update_session_retention("s1", 1.0, 10, score_mode="bogus")
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

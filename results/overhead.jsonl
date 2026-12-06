@@ -1,0 +1,4 @@
+{"sessions": 30, "nodes": 601, "score_build_ms_p50": 0.1318399999945541, "score_build_ms_max": 0.24083499999960623, "evict_ms_p50_toolkv": 1.23980900001186, "evict_ms_p50_session_refs": 1.0178099999933465}
+{"sessions": 100, "nodes": 2001, "score_build_ms_p50": 0.4532625000024382, "score_build_ms_max": 0.8274109999888424, "evict_ms_p50_toolkv": 3.8610649999952784, "evict_ms_p50_session_refs": 3.1332339999892156}
+{"sessions": 300, "nodes": 6001, "score_build_ms_p50": 1.4793535000023894, "score_build_ms_max": 4.1075840000104336, "evict_ms_p50_toolkv": 10.049299000002065, "evict_ms_p50_session_refs": 9.875938000021733}
+{"sessions": 1000, "nodes": 20001, "score_build_ms_p50": 5.641545000003134, "score_build_ms_max": 20.893518999997696, "evict_ms_p50_toolkv": 44.80394300000512, "evict_ms_p50_session_refs": 37.1347870000136}
